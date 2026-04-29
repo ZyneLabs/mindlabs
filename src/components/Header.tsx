@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
-import { flags, Language } from '@/lib/translations';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -37,9 +35,7 @@ const Logo = ({ color = '#ffffff' }: { color?: string }) => (
 );
 
 export default function Header() {
-  const { language, setLanguage, t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLangOpen, setIsLangOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -64,66 +60,34 @@ export default function Header() {
     document.body.classList.remove('_lock');
   };
 
-  const handleLangChange = (lang: Language) => {
-    setLanguage(lang);
-    setIsLangOpen(false);
-  };
-
   return (
     <header className={cn('header-wrapper', isScrolled && 'scrolled')}>
       <div className="container">
         <div className="header">
           <a href="#" className="header__logo">
-            <Logo color={isScrolled ? '#1F1F23' : '#ffffff'} />
+            <Logo color="#1F1F23" />
           </a>
           
           <ul className="header__menu--desktop">
-            <li><a href="#" className="header__menu-link anchor">{t('nav.overview')}</a></li>
-            <li><a href="#schnell-section" className="header__menu-link anchor">{t('nav.onsite')}</a></li>
-            <li><a href="#slider-2" className="header__menu-link anchor">{t('nav.backoffice')}</a></li>
-            <li><a href="#features" className="header__menu-link anchor">{t('nav.features')}</a></li>
+            <li><a href="#" className="header__menu-link anchor !text-black">Start</a></li>
+            <li><a href="#slider-1" className="header__menu-link anchor !text-black">Onsite</a></li>
+            <li><a href="#slider-2" className="header__menu-link anchor !text-black">Backoffice</a></li>
+            <li><a href="#features" className="header__menu-link anchor !text-black">Services</a></li>
           </ul>
 
           <div className="header__actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div className="header__menu-burger">
-              <div className={cn('parent-element header__popup-button language-switcher', isLangOpen && '_active')}>
-                <button 
-                  className="header__menu-burger-popup header__menu-popup" 
-                  onClick={() => setIsLangOpen(!isLangOpen)}
-                  aria-label="Change language"
-                >
-                  <div className="header__flag-icon" dangerouslySetInnerHTML={{ __html: flags[language] }} />
-                  <svg className={cn('header__menu-burger-chevron', isLangOpen && 'rotated')} width="14" height="8" viewBox="0 0 14 8" fill="none">
-                    <path d="M1 1L7 7L13 1" stroke={isScrolled ? "black" : "white"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                </button>
-                {isLangOpen && (
-                  <div className="popup header-popup" style={{ display: 'block', opacity: 1 }}>
-                    {(['de', 'en', 'tr'] as Language[]).map((lang) => (
-                      <button 
-                        key={lang}
-                        className="lang-option" 
-                        onClick={() => handleLangChange(lang)}
-                        style={{ background: '#fff', display: 'flex', gap: '8px' }}
-                      >
-                        <div className="lang-flag" dangerouslySetInnerHTML={{ __html: flags[lang] }} />
-                        <span className="header-popup__text">{lang.toUpperCase()}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <a href="#contact" className="button anchor">
-                {t('nav.booking')}
+              <a href="#contact-section" className="button anchor">
+                Demo anfordern
                 <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
                   <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
                 </svg>
               </a>
             </div>
 
+
             <div className="icon-menu-wrapper" onClick={toggleMenu}>
-              <div className={cn('icon-menu', isMenuOpen && '_active')}><span></span></div>
+              <div className={cn('icon-menu', isMenuOpen && '_active')} style={{ filter: 'invert(1)' }}><span></span></div>
             </div>
           </div>
         </div>
@@ -138,23 +102,25 @@ export default function Header() {
              </svg>
              <div className="icon-menu--close" onClick={closeMenu}>
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                  <path d="M33.6875 33.75C33.3125 34.125 32.625 34.125 32.25 33.75L24 25.4375L15.6875 33.75C15.3125 34.125 14.625 34.125 14.25 33.75C13.875 33.375 13.875 32.6875 14.25 32.3125L22.5625 24L14.25 15.75C13.875 15.375 13.875 14.6875 14.25 14.3125C14.625 13.9375 15.3125 13.9375 15.6875 14.3125L24 22.625L32.25 14.3125C32.625 13.9375 33.3125 13.9375 33.6875 14.3125C34.0625 14.6875 34.0625 15.375 33.6875 15.75L25.375 24L33.6875 32.3125C34.0625 32.6875 34.0625 33.375 33.6875 33.75Z" fill="white"></path>
+                   <path d="M33.6875 33.75C33.3125 34.125 32.625 34.125 32.25 33.75L24 25.4375L15.6875 33.75C15.3125 34.125 14.625 34.125 14.25 33.75C13.875 33.375 13.875 32.6875 14.25 32.3125L22.5625 24L14.25 15.75C13.875 15.375 13.875 14.6875 14.25 14.3125C14.625 13.9375 15.3125 13.9375 15.6875 14.3125L24 22.625L32.25 14.3125C32.625 13.9375 33.3125 13.9375 33.6875 14.3125C34.0625 14.6875 34.0625 15.375 33.6875 15.75L25.375 24L33.6875 32.3125C34.0625 32.6875 34.0625 33.375 33.6875 33.75Z" fill="white"></path>
                 </svg>
              </div>
            </li>
-           <li><a href="#" onClick={closeMenu} className="header__menu-link anchor">{t('nav.overview')}</a></li>
-           <li><a href="#schnell-section" onClick={closeMenu} className="header__menu-link anchor">{t('nav.onsite')}</a></li>
-           <li><a href="#slider-2" onClick={closeMenu} className="header__menu-link anchor">{t('nav.backoffice')}</a></li>
-           <li><a href="#features" onClick={closeMenu} className="header__menu-link anchor">{t('nav.features')}</a></li>
-           <li><a href="#contact-section" onClick={closeMenu} className="header__menu-link anchor">{t('nav.contact')}</a></li>
+           <li><a href="#" onClick={closeMenu} className="header__menu-link anchor">Start</a></li>
+           <li><a href="#slider-1" onClick={closeMenu} className="header__menu-link anchor">Onsite</a></li>
+           <li><a href="#slider-2" onClick={closeMenu} className="header__menu-link anchor">Backoffice</a></li>
+           <li><a href="#features" onClick={closeMenu} className="header__menu-link anchor">Services</a></li>
+           <li><a href="#contact-section" onClick={closeMenu} className="header__menu-link anchor">Kontakt</a></li>
            <li>
              <a className="button button--blue anchor" href="#contact-section" onClick={closeMenu}>
-               {t('nav.booking')}
+               Demo anfordern
                <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
                  <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
                </svg>
              </a>
            </li>
+
+
         </ul>
       </nav>
     </header>

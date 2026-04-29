@@ -6,6 +6,7 @@ import ImageSection from "@/components/ImageSection";
 import SchnellSection from "@/components/SchnellSection";
 import NavSection from "@/components/NavSection";
 import MapSection from "@/components/MapSection";
+
 import ContactSection from "@/components/ContactSection";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
@@ -22,6 +23,7 @@ export default function Home() {
         <SchnellSection />
         <NavSection />
         <MapSection />
+
         <ContactSection />
         <Testimonials />
       </main>

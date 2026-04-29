@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -37,8 +36,8 @@ function SlideContent({ slide }: { slide: SlideData }) {
         <div className="schnell-section__icon">
           {slide.icon}
         </div>
-        <h5 className="h5" dangerouslySetInnerHTML={{ __html: slide.title }} />
-        <p className="p3" dangerouslySetInnerHTML={{ __html: slide.text }} />
+        <h5 className="h5">{slide.title}</h5>
+        <p className="p3">{slide.text}</p>
         <a href="#features" className="button button--lime anchor">
           {slide.button}
           <div className="button--svg">
@@ -53,16 +52,15 @@ function SlideContent({ slide }: { slide: SlideData }) {
 }
 
 export default function SchnellSection() {
-  const { t } = useTranslation();
   const [isMobile, setIsMobile] = useState(false);
   const slider1Ref = useRef<HTMLDivElement>(null);
   const slider2Ref = useRef<HTMLDivElement>(null);
 
   const slides1: SlideData[] = [
     {
-      title: t('schnell-section-title-1'),
-      text: t('schnell-section-text-1'),
-      button: t('schnell-section-button-1'),
+      title: 'RTK-Aufmaße - 1 cm genau und direkt abrechenbar',
+      text: 'Mit präzisen RTK-Aufmaßen erfassen Sie Ihre Leistungen zentimetergenau und in Echtzeit. Alle Daten sind sofort dokumentiert und direkt abrechenbar.',
+      button: 'Alle Features',
       img: '/images/img1.webp',
       imgMobile: '/images/img1-no-dots05x.webp',
       icon: (
@@ -73,9 +71,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-2'),
-      text: t('schnell-section-text-2'),
-      button: t('schnell-section-button-2'),
+      title: 'Mobile Zeiterfassung',
+      text: 'Vergiss Papier-Stundenzettel und das Chaos am Wochenende. Mit Racons mobiler Zeiterfassung können Arbeitszeiten direkt auf der Baustelle erfasst werden - auch ohne Internetverbindung.',
+      button: 'Alle Features',
       img: '/images/img2.webp',
       imgMobile: '/images/img2-no-dots05x.webp',
       icon: (
@@ -86,9 +84,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-3'),
-      text: t('schnell-section-text-3'),
-      button: t('schnell-section-button-3'),
+      title: 'Foto- & Aufgabendokumentation',
+      text: 'Mit dem Smartphone lassen sich Baufortschritte, Sicherheitsmängel oder Aufgaben direkt in der App erfassen und dokumentieren. Fotos können mit Kommentaren versehen und gezielt Projekten zugeordnet werden.',
+      button: 'Alle Features',
       img: '/images/img3.webp',
       imgMobile: '/images/img3-no-dots05x.webp',
       icon: (
@@ -99,9 +97,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-4'),
-      text: t('schnell-section-text-4'),
-      button: t('schnell-section-button-4'),
+      title: 'Digitale Unterschriften direkt vor Ort',
+      text: 'Mit Racon können Mitarbeiter, Subunternehmer oder Bauleiter ihre Tagesberichte, Lieferungen oder Sicherheitseinweisungen direkt auf dem Gerät digital unterschreiben - rechtssicher und sicher.',
+      button: 'Alle Features',
       img: '/images/img4.webp',
       imgMobile: '/images/img4-no-dots05x.webp',
       icon: (
@@ -115,9 +113,9 @@ export default function SchnellSection() {
 
   const slides2: SlideData[] = [
     {
-      title: t('schnell-section-title-6'),
-      text: t('schnell-section-text-6'),
-      button: t('schnell-section-button-6'),
+      title: 'Project Dashboard & KPIs',
+      text: 'Das Racon-Dashboard bietet eine klare Übersicht über laufende Projekte, Fristen, offene Aufgaben und zentrale Kennzahlen. Ansichten lassen sich filtern, sortieren und individuell anpassen.',
+      button: 'Alle Features',
       img: '/images/img1-1.webp',
       imgMobile: '/images/img1-1-no-dots05x.webp',
       icon: (
@@ -128,9 +126,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-7'),
-      text: t('schnell-section-text-7'),
-      button: t('schnell-section-button-7'),
+      title: 'Subunternehmerverwaltung und direkte Abrechnung',
+      text: 'Verwalten Sie Ihre Subunternehmer effizient - hinterlegen Sie Stammdaten, Verträge, Qualifikationsnachweise und Sicherheitsdokumente zentral im System.',
+      button: 'Alle Features',
       img: '/images/img2-1.webp',
       imgMobile: '/images/img2-1-no-dots05x.webp',
       icon: (
@@ -141,9 +139,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-8'),
-      text: t('schnell-section-text-8'),
-      button: t('schnell-section-button-8'),
+      title: 'Fuhrparkverwaltung',
+      text: 'Mit Racon behalten Sie Fahrzeuge, Maschinen und Geräte in Echtzeit im Blick. Standort, Wartung und Einsatz - alles übersichtlich, automatisch dokumentiert und jederzeit verfügbar.',
+      button: 'Alle Features',
       img: '/images/img3-1.webp',
       imgMobile: '/images/img3-1-no-dots05x.webp',
       icon: (
@@ -154,9 +152,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: t('schnell-section-title-9'),
-      text: t('schnell-section-text-9'),
-      button: t('schnell-section-button-9'),
+      title: 'Mobile Inventarverwaltung mit QR-Code',
+      text: 'Mit Racon lassen sich Geräte, Materialien und Werkzeuge ganz einfach per Smartphone und QR-Code erfassen, verfolgen und verwalten. So behalten Sie jederzeit den Überblick - mobil und effizient.',
+      button: 'Alle Features',
       img: '/images/img4-1.webp',
       imgMobile: '/images/img4-1-no-dots05x.webp',
       icon: (
@@ -288,10 +286,10 @@ export default function SchnellSection() {
             <div className="schnell-section__wrapper">
               <div className="schnell-section__title-wrapper">
                 <h3 className="h3">
-                  {t('schnell-section-main-title-1')} <br />
-                  <span className="h3--light">{t('schnell-section-main-title-light-1')}</span>
+                  Features fürs Baustellenteam <br />
+                  <span className="h3--light">Schnell, einfach & mobil</span>
                 </h3>
-                <p className="p2">{t('schnell-section-main-description-1')}</p>
+                <p className="p2">Alle wichtigen Funktionen in der Smartphone-App - für schnellen und intuitiven Einsatz direkt vor Ort.</p>
               </div>
             </div>
             {renderSlides(slides1, 'swiper-pagination__first', 'mySwiper')}
@@ -307,10 +305,10 @@ export default function SchnellSection() {
               <div></div>
               <div className="schnell-section__title-wrapper">
                 <h3 className="h3">
-                  {t('schnell-section-main-title-2')} <br />
-                  <span className="h3--light">{t('schnell-section-main-title-light-2')}</span>
+                  Features fürs Backoffice <br />
+                  <span className="h3--light">Optimiert für den Arbeitsplatz</span>
                 </h3>
-                <p className="p2">{t('schnell-section-main-description-2')}</p>
+                <p className="p2">Projekte, Teams und Ressourcen verwalten - klar strukturiert und stets aktuell.</p>
               </div>
             </div>
             {renderSlides(slides2, 'swiper-pagination', 'mySwiper-1')}

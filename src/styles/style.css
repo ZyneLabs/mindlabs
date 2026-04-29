@@ -2475,6 +2475,8 @@ body.ie ._ibg img {
   justify-content: center;
 }
 
+
+
 .mit-section {
   padding: 0;
   position: relative;
@@ -3740,6 +3742,8 @@ body.ie ._ibg img {
     border-radius: 0 40px 40px 0;
   }
 
+
+
   .mit-section__container {
     padding-bottom: 60px;
   }
@@ -4284,6 +4288,8 @@ body.ie ._ibg img {
   .contact-section__form-flex {
     grid-template-columns: 1fr 1fr;
   }
+
+
 
   .mit-section__container {
     gap: 70px;

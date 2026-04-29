@@ -5,7 +5,6 @@ import "@/styles/style.css";
 import "@/styles/css2.css";
 import "@/styles/swiper-bundle.min.css";
 import "@/styles/swiper-bundle.min_1.css";
-import { LanguageProvider } from "@/lib/LanguageContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,7 +23,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Racon360® - Die All-in-One Software für die smarte Baustelle",
+  title: "BOLD - Intelligente Baustellenvernetzung",
   description: "Verwalte jeden Aspekt deiner Baustelle mit einer intelligenten, vernetzten Lösung - effizient, transparent und zukunftssicher.",
   icons: {
     icon: "/favicon.svg",
@@ -41,9 +40,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${sora.variable} ${roboto.variable} flex flex-col antialiased`}
       >
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        {children}
       </body>
     </html>
   );

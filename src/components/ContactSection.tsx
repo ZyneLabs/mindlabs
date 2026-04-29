@@ -1,11 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
 import { clsx } from 'clsx';
 
 export default function ContactSection() {
-  const { t, language } = useTranslation();
   const [status, setStatus] = useState<{ type: 'success' | 'error' | 'loading' | null, message: string }>({ type: null, message: '' });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -15,7 +13,7 @@ export default function ContactSection() {
     
     setStatus({ 
       type: 'loading', 
-      message: language === 'de' ? 'Wird gesendet...' : (language === 'tr' ? 'Gönderiliyor...' : 'Sending...') 
+      message: 'Wird gesendet...' 
     });
 
     try {
@@ -29,7 +27,7 @@ export default function ContactSection() {
       if (data.success) {
         setStatus({
           type: 'success',
-          message: language === 'de' ? 'Vielen Dank! Ihre Nachricht wurde gesendet.' : (language === 'tr' ? 'Teşekkürler! Mesajınız gönderildi.' : 'Thank you! Your message has been sent.')
+          message: 'Vielen Dank! Ihre Nachricht wurde gesendet.'
         });
         form.reset();
       } else {
@@ -37,13 +35,13 @@ export default function ContactSection() {
           type: 'error',
           message: data.errors 
             ? Object.values(data.errors).join(', ') 
-            : (language === 'de' ? 'Hoppla! Es gab ein Problem.' : 'Oops! There was a problem.')
+            : 'Hoppla! Es gab ein Problem.'
         });
       }
     } catch (error) {
       setStatus({
         type: 'error',
-        message: language === 'de' ? 'Hoppla! Es gab ein Problem beim Senden.' : 'Oops! There was a problem submitting your form.'
+        message: 'Hoppla! Es gab ein Problem beim Senden.'
       });
     }
   };
@@ -58,18 +56,18 @@ export default function ContactSection() {
                 <g clipPath="url(#clip0_67_355)">
                   <path opacity="0.05" d="M249.304 169.875H205.777C194.362 169.875 185.081 160.614 185.081 149.172V105.629C185.081 94.2101 175.824 84.926 164.385 84.926H120.858C109.443 84.926 100.162 75.6652 100.162 64.2225V20.7035C100.162 9.28407 90.9049 0 79.4664 0H0V0.742725C8.7935 3.13337 15.29 11.1409 15.29 20.7035V64.2458C15.29 75.6652 24.5476 84.9492 35.9861 84.9492H79.5128C90.9281 84.9492 100.209 94.2101 100.209 105.653V149.195C100.209 160.614 109.466 169.898 120.905 169.898H164.432C175.847 169.898 185.128 179.159 185.128 190.602V234.144C185.128 245.564 194.385 254.848 205.824 254.848H249.35C259.582 254.848 268.051 262.275 269.722 272.046H270.046V190.625C270.046 179.206 260.789 169.922 249.35 169.922L249.304 169.875Z" fill="white"></path>
                   <path opacity="0.2" d="M216.056 0H164.408C175.824 0 185.104 9.26086 185.104 20.7035V64.2458C185.104 75.6652 194.362 84.9492 205.8 84.9492H249.327C260.742 84.9492 270.023 94.2101 270.023 105.653V0H216.079H216.056Z" fill="white"></path>
-                  <path opacity="0.15" d="M249.304 84.926H205.777C194.362 84.926 185.081 75.6652 185.081 64.2225V20.7035C185.081 9.28407 175.824 0 164.385 0H79.4895C90.9048 0 100.186 9.26086 100.186 20.7035V64.2458C100.186 75.6652 109.443 84.9492 120.882 84.9492H164.408C175.824 84.9492 185.104 94.2101 185.104 105.653V149.195C185.104 160.614 194.362 169.898 205.8 169.898H249.327C260.742 169.898 270.023 179.159 270.023 190.602V105.676C270.023 94.2565 260.766 84.9724 249.327 84.9724L249.304 84.926Z" fill="white"></path>
+                  <path opacity="0.15" d="M249.304 84.926H205.777C194.362 84.926 185.081 75.6652 185.081 64.2225V20.7035C185.081 94.2101 175.824 0 164.385 0H79.4895C90.9048 0 100.186 9.26086 100.186 20.7035V64.2458C100.186 75.6652 109.443 84.9492 120.882 84.9492H164.408C175.824 84.9492 185.104 94.2101 185.104 105.653V149.195C185.104 160.614 194.362 169.898 205.8 169.898H249.327C260.742 169.898 270.023 179.159 270.023 190.602V105.676C270.023 94.2565 260.766 84.9724 249.327 84.9724L249.304 84.926Z" fill="white"></path>
                 </g>
               </svg>
             </div>
             <div>
               <h3 className="h3">
-                {t('contact-section.title')} <br />
-                <span className="h3--lime">{t('contact-section.subtitle')}</span>
+                Lass uns gemeinsam etwas <br />
+                <span className="h3--lime">Aufbauen</span>
               </h3>
               <p className="p1">
-                {t('contact-section.description')} <br /><br />
-                <span>{t('contact-section.cta')}</span>
+                Ob du mehr über die Features erfahren, eine individuelle Demo anfragen oder einfach nur Hallo sagen möchtest - wir sind für dich da. <br /><br />
+                <span>Melde dich und bring deine Bauabläufe aufs nächste Level.</span>
               </p>
             </div>
             <div>
@@ -101,10 +99,10 @@ export default function ContactSection() {
           <div className="contact-section__content contact-section__content--second">
             <form className="contact-section__from" id="contactForm" onSubmit={handleSubmit}>
               <div>
-                <label htmlFor="wie">{t('contact-form.label.help')}</label>
+                <label htmlFor="wie">Wie können wir helfen?</label>
                 <div style={{ position: 'relative', marginTop: '6px' }}>
                   <select name="wie" id="wie" className="custom-select" required>
-                    <option value="">{t('contact-form.placeholder.select')}</option>
+                    <option value="">Thema auswählen</option>
                     <option value="Demotermin">Demotermin</option>
                     <option value="Informationen">Weitere Informationen</option>
                     <option value="Support">Hilfe und Support</option>
@@ -116,35 +114,35 @@ export default function ContactSection() {
               </div>
               <div className="contact-section__form-flex">
                 <div>
-                  <label htmlFor="vorname">{t('contact-form.label.firstname')}</label>
+                  <label htmlFor="vorname">Vorname</label>
                   <input type="text" name="vorname" id="vorname" required />
                 </div>
                 <div>
-                  <label htmlFor="nachname">{t('contact-form.label.lastname')}</label>
+                  <label htmlFor="nachname">Nachname</label>
                   <input type="text" name="nachname" id="nachname" required />
                 </div>
                 <div>
-                  <label htmlFor="mail">{t('contact-form.label.email')}</label>
+                  <label htmlFor="mail">E-Mail</label>
                   <input type="email" name="mail" id="mail" required />
                 </div>
                 <div>
-                  <label htmlFor="telefon">{t('contact-form.label.phone')}</label>
+                  <label htmlFor="telefon">Telefon</label>
                   <input type="tel" name="telefon" id="telefon" />
                 </div>
               </div>
               <div>
-                <label htmlFor="firma">{t('contact-form.label.company')}</label>
+                <label htmlFor="firma">Unternehmen</label>
                 <input type="text" name="firma" id="firma" />
               </div>
               <div>
-                <label htmlFor="nachricht">{t('contact-form.label.message')}</label>
+                <label htmlFor="nachricht">Nachricht</label>
                 <input type="text" name="nachricht" id="nachricht" required />
               </div>
               <p className="contact-section__from-text">
-                {t('contact-form.privacy')}
+                Mit dem Klick auf „Anfrage senden“ willige ich ein, dass Racon meine angegebenen Daten speichert und verarbeitet, um die angeforderten Inhalte bereitzustellen.
               </p>
               <button type="submit" className="button button--lime" disabled={status.type === 'loading'}>
-                {status.type === 'loading' ? status.message : t('contact-form.submit')}
+                {status.type === 'loading' ? status.message : 'Anfrage senden'}
                 <span className="button--svg">
                   <svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>

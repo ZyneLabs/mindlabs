@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
 
 const Logo = ({ color = '#ffffff' }: { color?: string }) => (
   <svg id="Ebene_1" xmlns="http://www.w3.org/2000/svg" version="1.1" width="220" height="96" viewBox="0 0 1191 268.2">
@@ -30,8 +29,6 @@ const Logo = ({ color = '#ffffff' }: { color?: string }) => (
 );
 
 export default function Footer() {
-  const { t } = useTranslation();
-
   return (
     <footer className="footer">
       <div className="footer__container container">
@@ -40,29 +37,29 @@ export default function Footer() {
             <a href="#" className="footer__logo">
               <Logo />
             </a>
-            <p className="p3" style={{ marginTop: '20px', opacity: 0.8 }}>{t('hero.description')}</p>
+            <p className="p3" style={{ marginTop: '20px', opacity: 0.8 }}>Verwalte jeden Aspekt deiner Baustelle mit einer intelligenten, vernetzten Lösung - effizient, transparent und zukunftssicher.</p>
           </div>
           <div className="footer__nav" style={{ display: 'flex', gap: '60px', flexWrap: 'wrap' }}>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>{t('footer.explore')}</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Entdecken</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">{t('nav.overview')}</a></li>
-                <li><a href="#features" className="p3">{t('nav.features')}</a></li>
-                <li><a href="#contact-section" className="p3">{t('nav.contact')}</a></li>
+                <li><a href="#" className="p3">Übersicht</a></li>
+                <li><a href="#features" className="p3">Features</a></li>
+                <li><a href="#contact-section" className="p3">Kontakt</a></li>
               </ul>
             </div>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>{t('footer.company')}</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Unternehmen</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">{t('footer.about')}</a></li>
-                <li><a href="#contact-section" className="p3">{t('footer.contact')}</a></li>
+                <li><a href="#" className="p3">Über uns</a></li>
+                <li><a href="#contact-section" className="p3">Kontakt</a></li>
               </ul>
             </div>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>{t('footer.legal')}</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Rechtliches</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">{t('nav.privacy')}</a></li>
-                <li><a href="#" className="p3">{t('nav.imprint')}</a></li>
+                <li><a href="#" className="p3">Datenschutz</a></li>
+                <li><a href="#" className="p3">Impressum</a></li>
               </ul>
             </div>
           </div>

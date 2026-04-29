@@ -1,17 +1,14 @@
 'use client';
 
 import React from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
 
 export default function MapSection() {
-  const { t } = useTranslation();
-
   const trackers = [
     {
       id: 'first',
       label: 'T-23-E',
       title: 'Bosch GBH',
-      subtitle: 'tracked by EYE BEACON',
+      subtitle: 'Verfolgt von EYE BEACON',
       img: '/images/eye-beacon-side-840xAuto1.webp',
       icon: '/images/Rectangle164.webp',
       alt: 'perforator'
@@ -19,8 +16,8 @@ export default function MapSection() {
     {
       id: 'second',
       label: 'F-D-19',
-      title: '12V Minibagger',
-      subtitle: 'tracked by FMC880',
+      title: '12V Mini Bagger',
+      subtitle: 'Verfolgt von FMC880',
       img: '/images/eye-beacon-side-840xAuto2.webp',
       icon: '/images/Rectangle1641.webp',
       alt: 'crane'
@@ -28,8 +25,8 @@ export default function MapSection() {
     {
       id: 'third',
       label: 'X-D-20',
-      title: 'Truck',
-      subtitle: 'tracked by FMC650',
+      title: 'LKW',
+      subtitle: 'Verfolgt von FMC650',
       img: '/images/eye-beacon-side-840xAuto3.webp',
       icon: '/images/Rectangle1642.webp',
       alt: 'manipulator'
@@ -37,8 +34,8 @@ export default function MapSection() {
     {
       id: 'fourth',
       label: 'A-3-90',
-      title: 'Vehicle',
-      subtitle: 'tracked by FMC003',
+      title: 'Auto',
+      subtitle: 'Verfolgt von FMC003',
       img: '/images/eye-beacon-side-840xAuto4.webp',
       icon: '/images/Rectangle1644.webp',
       alt: 'big truck'
@@ -67,15 +64,15 @@ export default function MapSection() {
 
       <div className="map-section__content-wrapper">
         <h4 className="h4">
-          {t('map-section.title')} <br />
-          <span className="h4--lime">{t('map-section.subtitle')}</span>
+          Intelligentes Tracking <br />
+          <span className="h4--lime">für Geräte, Werkzeuge und Fahrzeuge</span>
         </h4>
 
         <img loading="lazy" className="map-section__item-img" src="/images/map-img-1.webp" width="924" height="230" alt="parts of parts" />
 
         <p className="p2">
-          {t('map-section.description')} <br /><br />
-          <span>{t('map-section.future')}</span>
+          Behalte deine Flotte und Geräte jederzeit im Blick. Mit GPS/Galileo und BLE-Beacons trackt BOLD Maschinen und Werkzeuge in Echtzeit -vom Bagger bis zum Handgerät. <br /><br />
+          <span>Bald integrieren wir smarte Fahrtenschreiber und Fahrerkarten für volle Transparenz bei Bewegung, Nutzung und Compliance.</span>
         </p>
       </div>
     </section>

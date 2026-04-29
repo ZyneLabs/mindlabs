@@ -1,68 +1,65 @@
 'use client';
 
 import React from 'react';
-import { useTranslation } from '@/lib/LanguageContext';
 
 export default function NavSection() {
-  const { t } = useTranslation();
-
   const items = [
     {
       id: 'dashboard',
-      title: t('dashboard.title'),
-      subtitle: t('dashboard.subtitle'),
-      description: t('dashboard.description'),
-      features: [t('dashboard.feature1'), t('dashboard.feature2')],
+      title: 'Zentrales Projekt-Dashboard',
+      subtitle: 'Volle Kontrolle auf einen Blick',
+      description: 'Behalten Sie den Überblick mit einem zentralen Dashboard, das alle wichtigen Kennzahlen, Projektfortschritte und anstehenden Aufgaben in Echtzeit anzeigt.',
+      features: ['Echtzeit-Datenvisualisierung', 'Sofortiger Zugriff auf offene Aufgaben', 'Anpassbare Ansichten für verschiedene Rollen'],
       img: '/images/cards1.webp',
       imgMobile: '/images/cards11x.webp',
       reverse: true
     },
     {
       id: 'personalmanagement',
-      title: t('personalmanagement.title'),
-      subtitle: t('personalmanagement.subtitle'),
-      description: t('personalmanagement.description'),
-      features: [t('personalmanagement.feature1'), t('personalmanagement.feature2'), t('personalmanagement.feature3')],
+      title: 'Personal- & Teammanagement',
+      subtitle: 'Organisieren, Zuweisen, Befähigen',
+      description: 'Verwalten Sie Ihr gesamtes Team effizient – von der digitalen Personalakte über die Einsatzplanung bis hin zur Qualifikationsverwaltung.',
+      features: ['Digitale Personalakten & Dokumentenmanagement', 'Intelligente Schicht- und Einsatzplanung', 'Schnelle Teambildung für Baustellenprojekte'],
       img: '/images/cards2.webp',
       imgMobile: '/images/cards21x.webp',
       reverse: false
     },
     {
       id: 'kontakt',
-      title: t('kontakt.title'),
-      subtitle: t('kontakt.subtitle'),
-      description: t('kontakt.description'),
-      features: [t('kontakt.feature1'), t('kontakt.feature2'), t('kontakt.feature3')],
+      title: 'Adress- & Kontaktverwaltung',
+      subtitle: 'Der zentrale Hub für alle Partner',
+      description: 'Strukturieren und verwalten Sie Geschäftspartner, Subunternehmer und Behörden an einem zentralen Ort für reibungslose Kommunikation.',
+      features: ['Zentralisierte Partnerdatenbank', 'Einfacher Zugriff für alle berechtigten Teams', 'Effiziente Zusammenarbeit über Projekte hinweg'],
       img: '/images/cards3.webp',
       imgMobile: '/images/cards31x.webp',
       reverse: true
     },
     {
       id: 'bauvorhaben',
-      title: t('bauvorhaben.title'),
-      subtitle: t('bauvorhaben.subtitle'),
-      description: t('bauvorhaben.description'),
-      features: [t('bauvorhaben.feature1'), t('bauvorhaben.feature2')],
+      title: 'Bauvorhaben & Projektsteuerung',
+      subtitle: 'Planen, Verfolgen, Abschließen',
+      description: 'Alle Bauvorhaben im Griff – mit leistungsstarken Tools für die Koordination, Dokumentation und Abnahme vor Ort.',
+      features: ['Echtzeit-Statusverfolgung der Projekte', 'Integriertes Ticket-System für Mängel & Aufgaben', 'Lückenlose digitale Baudokumentation'],
       img: '/images/cards4.webp',
       imgMobile: '/images/cards41x.webp',
       reverse: false
     },
     {
       id: 'einkauf',
-      title: t('einkauf.title'),
-      subtitle: t('einkauf.subtitle'),
-      description: t('einkauf.description'),
-      features: [t('einkauf.feature1'), t('einkauf.feature2'), t('einkauf.feature3'), t('einkauf.feature4')],
+      title: 'Einkauf & Beschaffung',
+      subtitle: 'Mehr Transparenz, weniger Aufwand',
+      description: 'Optimieren Sie Ihren Beschaffungsprozess durch digitale Angebotsvergleiche, Lagerverwaltung und effiziente Subunternehmersteuerung.',
+      features: ['Subunternehmer-Tracking mit Compliance-Check', 'Intelligente Lieferantenbewertung', 'Standortübergreifende Inventarverwaltung'],
       img: '/images/cards5.webp',
       imgMobile: '/images/cards51x.webp',
       reverse: true
     },
     {
       id: 'fuhrpark',
-      title: t('fuhrpark.title'),
-      subtitle: t('fuhrpark.subtitle'),
-      description: t('fuhrpark.description'),
-      features: [t('fuhrpark.feature1'), t('fuhrpark.feature2'), t('fuhrpark.feature3')],
+      title: 'Fuhrpark- & Maschinenmanagement',
+      subtitle: 'Überwachen, Warten, Optimieren',
+      description: 'Verwalten Sie Fahrzeuge, Maschinen und Werkzeuge mit einer integrierten Lösung für maximale Auslastung und Sicherheit.',
+      features: ['Echtzeit-Tracking aller Betriebsmittel', 'Automatische Wartungserinnerungen & Dokumentation', 'KI-basierte Analyse von Tankkarten & Betriebskosten'],
       img: '/images/cards6.webp',
       imgMobile: '/images/cards61x.webp',
       reverse: false
@@ -73,15 +70,19 @@ export default function NavSection() {
     <section className="nav-section">
       <div className="container nav-section__container">
         <div className="nav-section__title-wrapper">
-          <h3 className="h3">{t('nav-section.title')}</h3>
-          <p className="p1">{t('nav-section.description')}</p>
+          <h3 className="h3">Intelligente Module für das moderne Baugewerbe</h3>
+          <p className="p1">Entdecke den vollen Funktionsumfang von BOLD, entwickelt um Arbeitsabläufe zu optimieren und dein gesamtes Team nahtlos zu vernetzen.</p>
         </div>
         <div className="nav-section__content-wrapper">
           <div className="nav-section__content-left">
             <div className="nav-section__link-wrapper">
               {items.map((item) => (
                 <a key={item.id} className="nav-section__link p1" href={`#${item.id}`}>
-                  {t(`nav-section.link.${item.id}`)}
+                  {item.id === 'dashboard' ? 'Dashboard' : 
+                   item.id === 'personalmanagement' ? 'Personal' :
+                   item.id === 'kontakt' ? 'Kontakte' :
+                   item.id === 'bauvorhaben' ? 'Projekte' :
+                   item.id === 'einkauf' ? 'Einkauf' : 'Fuhrpark'}
                 </a>
               ))}
             </div>
