@@ -8,15 +8,15 @@ export default function Features() {
       <div className="container">
         <div className="features__title-wrapper">
           <h3 className="h3">
-            Alle Features, eine Plattform <br />
-            <span style={{ color: '#d7e866' }}>für hocheffiziente Baustellen</span>
+            Industries We Serve <br />
+            <span style={{ color: '#d7e866' }}>Tailored IT & Cybersecurity Solutions</span>
           </h3>
-          <p className="p1">Racon bringt Struktur in deine Workflows - alle wichtigen Tools für Büro und Baustelle in einem System. Von Planung bis Tracking: entwickelt für echte Anforderungen.</p>
+          <p className="p1">We support diverse industries with tailored IT and cybersecurity solutions that address regulatory frameworks, operational demands, and digital transformation goals.</p>
         </div>
         <div className="features__grid">
           <div className="features__grid-content">
-            <h5 className="h5">Maßgeschneidert <br /> für die Baubranche</h5>
-            <p className="p2">Für Bauunternehmen - von Projektleitern bis zu Teams vor Ort, entwickelt von Ingenieuren mit praktischer Erfahrung.</p>
+            <h5 className="h5">Government & <br /> Public Sector</h5>
+            <p className="p2">Supporting government entities with secure infrastructure and compliant digital ecosystems since 2018.</p>
 
             <svg className="features__grid-img--mobile" width="234" height="260" viewBox="0 0 234 260" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="19" y="51.3334" width="3" height="1" fill="white" fillOpacity="0.2"></rect>
@@ -77,8 +77,8 @@ export default function Features() {
           </div>
 
           <div className="features__grid-content">
-            <h5 className="h5">All-in-One Plattform</h5>
-            <p className="p2">Projekte, Teams, Geräte und Dokumente unter Kontrolle.</p>
+            <h5 className="h5">Banking & Finance</h5>
+            <p className="p2">Resilient cybersecurity frameworks and data intelligence for the financial sector.</p>
 
             <svg width="195" height="118" viewBox="0 0 195 118" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g clipPath="url(#clip0_713_28652)">
@@ -99,21 +99,21 @@ export default function Features() {
           </div>
 
           <div className="features__grid-content">
-            <h5 className="h5">Web & iOS & Android Apps</h5>
-            <p className="p2">Flexibel im Büro und vor Ort - überall einsetzbar.</p>
+            <h5 className="h5">Corporate Enterprises</h5>
+            <p className="p2">Scalable IT solutions for MNCs to operate smarter, safer, and more efficiently.</p>
             <img width="484" height="216" src="/images/features1.webp" loading="lazy" alt="racon sections" />
           </div>
 
           <div className="features__grid-content">
-            <h5 className="h5">Modular & Skalierbar</h5>
-            <p className="p2">Wähle die Features, die du jetzt brauchst und erweitere, wenn dein Unternehmen wächst.</p>
+            <h5 className="h5">Retail & eCommerce</h5>
+            <p className="p2">Digital workplace solutions and high-performance hardware for modern retail environments.</p>
             <img width="384" height="404" loading="lazy" className="features__grid-img--mobile" src="/images/features2.webp" alt="racon logo mobile version" />
             <img width="796" height="480" loading="lazy" className="features__grid-img--desktop" src="/images/features2-desktop.webp" alt="racon logo desktop version" />
           </div>
 
           <div className="features__grid-content">
-            <h5 className="h5">Steigert Klarheit und Effizienz</h5>
-            <p className="p2">Echtzeitdaten, automatisierte Workflows und intelligente Tools - weniger Chaos, mehr Ergebnisse.</p>
+            <h5 className="h5">Healthcare & Education</h5>
+            <p className="p2">Secure, agile, and future-ready technology experiences for clinics and learning institutions.</p>
 
             <svg className="features__grid-img--mobile" width="340" height="260" viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="19" y="51.3333" width="3" height="1" fill="white" fillOpacity="0.2"></rect>

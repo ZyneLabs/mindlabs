@@ -7,8 +7,8 @@ export default function MapSection() {
     {
       id: 'first',
       label: 'T-23-E',
-      title: 'Bosch GBH',
-      subtitle: 'Verfolgt von EYE BEACON',
+      title: 'Enterprise Server',
+      subtitle: 'Tracked by EYE BEACON',
       img: '/images/eye-beacon-side-840xAuto1.webp',
       icon: '/images/Rectangle164.webp',
       alt: 'perforator'
@@ -16,8 +16,8 @@ export default function MapSection() {
     {
       id: 'second',
       label: 'F-D-19',
-      title: '12V Mini Bagger',
-      subtitle: 'Verfolgt von FMC880',
+      title: 'Mobile Workstation',
+      subtitle: 'Tracked by FMC880',
       img: '/images/eye-beacon-side-840xAuto2.webp',
       icon: '/images/Rectangle1641.webp',
       alt: 'crane'
@@ -25,8 +25,8 @@ export default function MapSection() {
     {
       id: 'third',
       label: 'X-D-20',
-      title: 'LKW',
-      subtitle: 'Verfolgt von FMC650',
+      title: 'Logistics Fleet',
+      subtitle: 'Tracked by FMC650',
       img: '/images/eye-beacon-side-840xAuto3.webp',
       icon: '/images/Rectangle1642.webp',
       alt: 'manipulator'
@@ -34,8 +34,8 @@ export default function MapSection() {
     {
       id: 'fourth',
       label: 'A-3-90',
-      title: 'Auto',
-      subtitle: 'Verfolgt von FMC003',
+      title: 'Corporate Vehicle',
+      subtitle: 'Tracked by FMC003',
       img: '/images/eye-beacon-side-840xAuto4.webp',
       icon: '/images/Rectangle1644.webp',
       alt: 'big truck'
@@ -64,15 +64,15 @@ export default function MapSection() {
 
       <div className="map-section__content-wrapper">
         <h4 className="h4">
-          Intelligentes Tracking <br />
-          <span className="h4--lime">für Geräte, Werkzeuge und Fahrzeuge</span>
+          Intelligent Asset Tracking <br />
+          <span className="h4--lime">for Hardware, Infrastructure, and Fleet</span>
         </h4>
 
         <img loading="lazy" className="map-section__item-img" src="/images/map-img-1.webp" width="924" height="230" alt="parts of parts" />
 
         <p className="p2">
-          Behalte deine Flotte und Geräte jederzeit im Blick. Mit GPS/Galileo und BLE-Beacons trackt BOLD Maschinen und Werkzeuge in Echtzeit -vom Bagger bis zum Handgerät. <br /><br />
-          <span>Bald integrieren wir smarte Fahrtenschreiber und Fahrerkarten für volle Transparenz bei Bewegung, Nutzung und Compliance.</span>
+          Keep your IT assets and fleet in view at all times. With GPS/Galileo and BLE-beacons, MindLabs tracks machines and hardware in real-time - from enterprise servers to mobile devices. <br /><br />
+          <span>We integrate smart tracking and monitoring for full transparency across movement, usage, and compliance.</span>
         </p>
       </div>
     </section>

@@ -4,16 +4,16 @@ import React from 'react';
 
 export default function ImageSection() {
   const steps = [
-    { title: 'Planen', text: 'Projekte, Teams und Ressourcen digital vorbereiten' },
-    { title: 'Beschaffen', text: 'Materialien, Geräte und Subunternehmer koordinieren' },
-    { title: 'Umsetzen', text: 'Effizientes Management: Zeiterfassung, Aufgaben, Kommunikation' },
-    { title: 'Dokumentieren', text: 'Rechtssicher, einfach und digital das Bautagebuch führen' },
-    { title: 'Analysieren', text: 'Daten und Fortschritte analysieren, Prozesse verbessern' }
+    { title: 'Advisory', text: 'Strategic consulting and digital roadmap development' },
+    { title: 'Design', text: 'Architecting secure and scalable IT ecosystems' },
+    { title: 'Deploy', text: 'Professional implementation and seamless integration' },
+    { title: 'Manage', text: '24/7 managed services and proactive IT support' },
+    { title: 'Optimize', text: 'Continuous automation and performance improvement' }
   ];
 
   return (
     <section className="img-section">
-      <h2 style={{ display: 'none' }}>Informació</h2>
+      <h2 style={{ display: 'none' }}>Process</h2>
       <div className="img-section__scroll-inner">
         <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="442" viewBox="0 0 1440 442" fill="none">
           <g clipPath="url(#clip0_2001_6127)">

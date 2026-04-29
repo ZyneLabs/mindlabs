@@ -37,35 +37,36 @@ export default function Footer() {
             <a href="#" className="footer__logo">
               <Logo />
             </a>
-            <p className="p3" style={{ marginTop: '20px', opacity: 0.8 }}>Verwalte jeden Aspekt deiner Baustelle mit einer intelligenten, vernetzten Lösung - effizient, transparent und zukunftssicher.</p>
+            <p className="p3" style={{ marginTop: '20px', opacity: 0.8 }}>Design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter and safer.</p>
           </div>
           <div className="footer__nav" style={{ display: 'flex', gap: '60px', flexWrap: 'wrap' }}>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>Entdecken</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Explore</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">Übersicht</a></li>
-                <li><a href="#features" className="p3">Features</a></li>
-                <li><a href="#contact-section" className="p3">Kontakt</a></li>
+                <li><a href="#" className="p3">Solutions</a></li>
+                <li><a href="#features" className="p3">Industries</a></li>
+                <li><a href="#contact-section" className="p3">Contact</a></li>
               </ul>
             </div>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>Unternehmen</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Company</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">Über uns</a></li>
-                <li><a href="#contact-section" className="p3">Kontakt</a></li>
+                <li><a href="#" className="p3">About Us</a></li>
+                <li><a href="#" className="p3">Partners</a></li>
+                <li><a href="#contact-section" className="p3">Contact</a></li>
               </ul>
             </div>
             <div className="footer__nav-group">
-              <h4 className="h5" style={{ marginBottom: '16px' }}>Rechtliches</h4>
+              <h4 className="h5" style={{ marginBottom: '16px' }}>Legal</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><a href="#" className="p3">Datenschutz</a></li>
-                <li><a href="#" className="p3">Impressum</a></li>
+                <li><a href="#" className="p3">Privacy Policy</a></li>
+                <li><a href="#" className="p3">Terms of Service</a></li>
               </ul>
             </div>
           </div>
         </div>
         <div className="footer__bottom" style={{ marginTop: '60px', paddingTop: '30px', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <p className="p3">© {new Date().getFullYear()} Racon Technologies UG. All rights reserved.</p>
+          <p className="p3">© {new Date().getFullYear()} MindLabs Technologies. All rights reserved.</p>
           <div className="footer__social">
             {/* Social links if any */}
           </div>

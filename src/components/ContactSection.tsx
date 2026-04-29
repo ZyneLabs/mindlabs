@@ -13,7 +13,7 @@ export default function ContactSection() {
     
     setStatus({ 
       type: 'loading', 
-      message: 'Wird gesendet...' 
+      message: 'Sending...' 
     });
 
     try {
@@ -27,7 +27,7 @@ export default function ContactSection() {
       if (data.success) {
         setStatus({
           type: 'success',
-          message: 'Vielen Dank! Ihre Nachricht wurde gesendet.'
+          message: 'Thank you! Your message has been sent.'
         });
         form.reset();
       } else {
@@ -35,13 +35,13 @@ export default function ContactSection() {
           type: 'error',
           message: data.errors 
             ? Object.values(data.errors).join(', ') 
-            : 'Hoppla! Es gab ein Problem.'
+            : 'Oops! There was a problem.'
         });
       }
     } catch (error) {
       setStatus({
         type: 'error',
-        message: 'Hoppla! Es gab ein Problem beim Senden.'
+        message: 'Oops! There was a problem sending your message.'
       });
     }
   };
@@ -62,21 +62,21 @@ export default function ContactSection() {
             </div>
             <div>
               <h3 className="h3">
-                Lass uns gemeinsam etwas <br />
-                <span className="h3--lime">Aufbauen</span>
+                Let's Build Something <br />
+                <span className="h3--lime">Great Together</span>
               </h3>
               <p className="p1">
-                Ob du mehr über die Features erfahren, eine individuelle Demo anfragen oder einfach nur Hallo sagen möchtest - wir sind für dich da. <br /><br />
-                <span>Melde dich und bring deine Bauabläufe aufs nächste Level.</span>
+                Whether you want to learn more about our solutions, request a custom demo, or simply say hello - we're here for you. <br /><br />
+                <span>Get in touch and take your business to the next level.</span>
               </p>
             </div>
             <div>
               <div className="contact-section__img-wrapper">
-                <img loading="lazy" className="contact-section__content-img" width="176" height="176" src="/images/Rectangle157.webp" alt="Recep Ogras" />
+                <img loading="lazy" className="contact-section__content-img" width="176" height="176" src="/images/Rectangle157.webp" alt="MindLabs Office" />
                 <div className="contact-section__content-text">
-                  <h5>Recep Ogras</h5>
-                  <p>Executive Manager</p>
-                  <p>Building Infrastructure Construction Technologies GmbH (Bicon Tech)</p>
+                  <h5>MindLabs Technologies</h5>
+                  <p>Middle East HQ</p>
+                  <p>2312 B2B Tower, Business Bay, Dubai, UAE</p>
                 </div>
               </div>
               <div className="contact-section__contacts-wrapper">
@@ -84,13 +84,13 @@ export default function ContactSection() {
                   <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 11.0312C15.7188 11.3438 16.125 12.125 15.9062 12.9062L15.25 15.75C15.125 16.5 14.4688 17 13.6875 17C6.125 17 0 10.875 0 3.3125C0 2.53125 0.5 1.875 1.25 1.71875L4.09375 1.0625C4.875 0.875 5.65625 1.28125 5.96875 2L7.3125 5.125C7.59375 5.78125 7.375 6.5625 6.84375 7.03125L5.78125 7.875C6.59375 9.25 7.75 10.4062 9.15625 11.2188L10 10.1875C10.4688 9.625 11.25 9.40625 11.9375 9.71875L15 11.0312ZM14.4688 12.5625C14.5 12.5 14.4688 12.4375 14.4062 12.375L11.3438 11.0625C11.2812 11.0312 11.2188 11.0625 11.1875 11.0938L9.9375 12.625C9.71875 12.9062 9.3125 12.9688 9 12.8125C6.90625 11.7812 5.1875 10.0625 4.15625 7.96875C4 7.65625 4.09375 7.28125 4.34375 7.0625L5.875 5.8125C5.9375 5.78125 5.9375 5.71875 5.90625 5.65625L4.59375 2.59375C4.5625 2.5625 4.53125 2.5 4.46875 2.5L4.4375 2.53125L1.59375 3.1875C1.53125 3.1875 1.46875 3.25 1.46875 3.3125C1.46875 10.0312 6.96875 15.5 13.6875 15.5C13.75 15.5 13.8125 15.4375 13.8125 15.4062L14.4688 12.5625Z" fill="#D7E866"></path>
                   </svg>
-                  <a href="tel:+4961512734670">+49 (0) 6151 2734670</a>
+                  <a href="tel:+97142400446">+971 4 240 0446</a>
                 </div>
                 <div className="contact-section__contacts-text">
                   <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 0C15.0938 0 16 0.90625 16 2V10C16 11.125 15.0938 12 14 12H2C0.875 12 0 11.125 0 10V2C0 0.90625 0.875 0 2 0H14ZM2 1.5C1.71875 1.5 1.5 1.75 1.5 2V2.71875L6.6875 7.03125C7.40625 7.625 8.5625 7.625 9.28125 7.03125L14.5 2.71875V2C14.5 1.75 14.25 1.5 14 1.5H2ZM14 10.5C14.25 10.5 14.5 10.2812 14.5 10V4.65625L10.2188 8.21875C9.59375 8.71875 8.8125 9 8 9C7.15625 9 6.375 8.71875 5.75 8.21875L1.5 4.65625V10C1.5 10.2812 1.71875 10.5 2 10.5H14Z" fill="#D7E866"></path>
                   </svg>
-                  <a href="mailto:office@racon360.com">office@racon360.com</a>
+                  <a href="mailto:office@mindlabs-me.com">office@mindlabs-me.com</a>
                 </div>
               </div>
             </div>
@@ -99,13 +99,13 @@ export default function ContactSection() {
           <div className="contact-section__content contact-section__content--second">
             <form className="contact-section__from" id="contactForm" onSubmit={handleSubmit}>
               <div>
-                <label htmlFor="wie">Wie können wir helfen?</label>
+                <label htmlFor="wie">How can we help?</label>
                 <div style={{ position: 'relative', marginTop: '6px' }}>
                   <select name="wie" id="wie" className="custom-select" required>
-                    <option value="">Thema auswählen</option>
-                    <option value="Demotermin">Demotermin</option>
-                    <option value="Informationen">Weitere Informationen</option>
-                    <option value="Support">Hilfe und Support</option>
+                    <option value="">Select a subject</option>
+                    <option value="Demo">Request a Demo</option>
+                    <option value="Information">General Inquiry</option>
+                    <option value="Support">Support</option>
                   </select>
                   <svg className="contact-section__form-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M4 6L8 10L12 6" stroke="#1F1F23" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -114,35 +114,35 @@ export default function ContactSection() {
               </div>
               <div className="contact-section__form-flex">
                 <div>
-                  <label htmlFor="vorname">Vorname</label>
+                  <label htmlFor="vorname">First Name</label>
                   <input type="text" name="vorname" id="vorname" required />
                 </div>
                 <div>
-                  <label htmlFor="nachname">Nachname</label>
+                  <label htmlFor="nachname">Last Name</label>
                   <input type="text" name="nachname" id="nachname" required />
                 </div>
                 <div>
-                  <label htmlFor="mail">E-Mail</label>
+                  <label htmlFor="mail">Email</label>
                   <input type="email" name="mail" id="mail" required />
                 </div>
                 <div>
-                  <label htmlFor="telefon">Telefon</label>
+                  <label htmlFor="telefon">Phone</label>
                   <input type="tel" name="telefon" id="telefon" />
                 </div>
               </div>
               <div>
-                <label htmlFor="firma">Unternehmen</label>
+                <label htmlFor="firma">Company</label>
                 <input type="text" name="firma" id="firma" />
               </div>
               <div>
-                <label htmlFor="nachricht">Nachricht</label>
+                <label htmlFor="nachricht">Message</label>
                 <input type="text" name="nachricht" id="nachricht" required />
               </div>
               <p className="contact-section__from-text">
-                Mit dem Klick auf „Anfrage senden“ willige ich ein, dass Racon meine angegebenen Daten speichert und verarbeitet, um die angeforderten Inhalte bereitzustellen.
+                By clicking "Send Request", I agree that MindLabs processes my data to provide the requested content.
               </p>
               <button type="submit" className="button button--lime" disabled={status.type === 'loading'}>
-                {status.type === 'loading' ? status.message : 'Anfrage senden'}
+                {status.type === 'loading' ? status.message : 'Send Request'}
                 <span className="button--svg">
                   <svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>

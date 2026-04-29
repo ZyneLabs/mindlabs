@@ -11,10 +11,26 @@ export default function Testimonials() {
   const testimonials = [
     {
       id: 1,
-      quote: "Mit BOLD haben wir endlich die Transparenz, die uns gefehlt hat. Die Vernetzung von Baustelle und Büro spart uns täglich Zeit und Nerven.",
-      author: "Michael Schmidt",
-      role: "Bauleiter",
-      company: "Schmidt Hochbau GmbH",
+      quote: "MindLabs has been a crucial partner in securing our digital infrastructure. Their expertise in cybersecurity and cloud ecosystems is unparalleled in the region.",
+      author: "Director of IT",
+      role: "Govt & PSC",
+      company: "Dubai World Trade Center",
+      image: "/images/Rectangle30.webp"
+    },
+    {
+      id: 2,
+      quote: "The team at MindLabs understands the unique operational realities of real estate. Their scalable IT solutions have significantly improved our efficiency.",
+      author: "CTO",
+      role: "Real Estate",
+      company: "Danube Group",
+      image: "/images/Rectangle30.webp"
+    },
+    {
+      id: 3,
+      quote: "Transitioning to intelligent, automated ecosystems was seamless with MindLabs. Their AI & RPA solutions delivered measurable efficiency for our operations.",
+      author: "Head of Operations",
+      role: "FoodTech",
+      company: "Kitopi",
       image: "/images/Rectangle30.webp"
     }
   ];

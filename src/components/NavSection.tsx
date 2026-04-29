@@ -5,61 +5,61 @@ import React from 'react';
 export default function NavSection() {
   const items = [
     {
-      id: 'dashboard',
-      title: 'Zentrales Projekt-Dashboard',
-      subtitle: 'Volle Kontrolle auf einen Blick',
-      description: 'Behalten Sie den Überblick mit einem zentralen Dashboard, das alle wichtigen Kennzahlen, Projektfortschritte und anstehenden Aufgaben in Echtzeit anzeigt.',
-      features: ['Echtzeit-Datenvisualisierung', 'Sofortiger Zugriff auf offene Aufgaben', 'Anpassbare Ansichten für verschiedene Rollen'],
+      id: 'cybersecurity',
+      title: 'Cybersecurity Solutions',
+      subtitle: 'Resilience is not optional',
+      description: 'Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.',
+      features: ['Endpoint Protection & XDR', 'Zero Trust Architecture', 'Vulnerability Assessment (VAPT)'],
       img: '/images/cards1.webp',
       imgMobile: '/images/cards11x.webp',
       reverse: true
     },
     {
-      id: 'personalmanagement',
-      title: 'Personal- & Teammanagement',
-      subtitle: 'Organisieren, Zuweisen, Befähigen',
-      description: 'Verwalten Sie Ihr gesamtes Team effizient – von der digitalen Personalakte über die Einsatzplanung bis hin zur Qualifikationsverwaltung.',
-      features: ['Digitale Personalakten & Dokumentenmanagement', 'Intelligente Schicht- und Einsatzplanung', 'Schnelle Teambildung für Baustellenprojekte'],
+      id: 'infrastructure',
+      title: 'Infrastructure & Cloud',
+      subtitle: 'Secure & Scalable Backbone',
+      description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
+      features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
       img: '/images/cards2.webp',
       imgMobile: '/images/cards21x.webp',
       reverse: false
     },
     {
-      id: 'kontakt',
-      title: 'Adress- & Kontaktverwaltung',
-      subtitle: 'Der zentrale Hub für alle Partner',
-      description: 'Strukturieren und verwalten Sie Geschäftspartner, Subunternehmer und Behörden an einem zentralen Ort für reibungslose Kommunikation.',
-      features: ['Zentralisierte Partnerdatenbank', 'Einfacher Zugriff für alle berechtigten Teams', 'Effiziente Zusammenarbeit über Projekte hinweg'],
+      id: 'ai-automation',
+      title: 'AI & Intelligent Automation',
+      subtitle: 'Transition to Intelligent Ecosystems',
+      description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
+      features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
       img: '/images/cards3.webp',
       imgMobile: '/images/cards31x.webp',
       reverse: true
     },
     {
-      id: 'bauvorhaben',
-      title: 'Bauvorhaben & Projektsteuerung',
-      subtitle: 'Planen, Verfolgen, Abschließen',
-      description: 'Alle Bauvorhaben im Griff – mit leistungsstarken Tools für die Koordination, Dokumentation und Abnahme vor Ort.',
-      features: ['Echtzeit-Statusverfolgung der Projekte', 'Integriertes Ticket-System für Mängel & Aufgaben', 'Lückenlose digitale Baudokumentation'],
+      id: 'enterprise-apps',
+      title: 'Enterprise Applications',
+      subtitle: 'Modernize & Integrate',
+      description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
+      features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
       img: '/images/cards4.webp',
       imgMobile: '/images/cards41x.webp',
       reverse: false
     },
     {
-      id: 'einkauf',
-      title: 'Einkauf & Beschaffung',
-      subtitle: 'Mehr Transparenz, weniger Aufwand',
-      description: 'Optimieren Sie Ihren Beschaffungsprozess durch digitale Angebotsvergleiche, Lagerverwaltung und effiziente Subunternehmersteuerung.',
-      features: ['Subunternehmer-Tracking mit Compliance-Check', 'Intelligente Lieferantenbewertung', 'Standortübergreifende Inventarverwaltung'],
+      id: 'data-intelligence',
+      title: 'Data Intelligence',
+      subtitle: 'Data as a Strategic Asset',
+      description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
+      features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
       img: '/images/cards5.webp',
       imgMobile: '/images/cards51x.webp',
       reverse: true
     },
     {
-      id: 'fuhrpark',
-      title: 'Fuhrpark- & Maschinenmanagement',
-      subtitle: 'Überwachen, Warten, Optimieren',
-      description: 'Verwalten Sie Fahrzeuge, Maschinen und Werkzeuge mit einer integrierten Lösung für maximale Auslastung und Sicherheit.',
-      features: ['Echtzeit-Tracking aller Betriebsmittel', 'Automatische Wartungserinnerungen & Dokumentation', 'KI-basierte Analyse von Tankkarten & Betriebskosten'],
+      id: 'managed-services',
+      title: 'Managed IT & Hardware',
+      subtitle: 'Proactive Support & Systems',
+      description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
+      features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
       img: '/images/cards6.webp',
       imgMobile: '/images/cards61x.webp',
       reverse: false
@@ -70,19 +70,19 @@ export default function NavSection() {
     <section className="nav-section">
       <div className="container nav-section__container">
         <div className="nav-section__title-wrapper">
-          <h3 className="h3">Intelligente Module für das moderne Baugewerbe</h3>
-          <p className="p1">Entdecke den vollen Funktionsumfang von BOLD, entwickelt um Arbeitsabläufe zu optimieren und dein gesamtes Team nahtlos zu vernetzen.</p>
+          <h3 className="h3">End-to-End Technology Solutions</h3>
+          <p className="p1">We provide tailored technology solutions for modern organizations, empowering them to operate smarter, safer, and more efficiently.</p>
         </div>
         <div className="nav-section__content-wrapper">
           <div className="nav-section__content-left">
             <div className="nav-section__link-wrapper">
               {items.map((item) => (
                 <a key={item.id} className="nav-section__link p1" href={`#${item.id}`}>
-                  {item.id === 'dashboard' ? 'Dashboard' : 
-                   item.id === 'personalmanagement' ? 'Personal' :
-                   item.id === 'kontakt' ? 'Kontakte' :
-                   item.id === 'bauvorhaben' ? 'Projekte' :
-                   item.id === 'einkauf' ? 'Einkauf' : 'Fuhrpark'}
+                  {item.id === 'cybersecurity' ? 'Cybersecurity' : 
+                   item.id === 'infrastructure' ? 'Infrastructure' :
+                   item.id === 'ai-automation' ? 'AI & Automation' :
+                   item.id === 'enterprise-apps' ? 'Apps' :
+                   item.id === 'data-intelligence' ? 'Data' : 'Managed IT'}
                 </a>
               ))}
             </div>

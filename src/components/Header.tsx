@@ -69,16 +69,17 @@ export default function Header() {
           </a>
           
           <ul className="header__menu--desktop">
-            <li><a href="#" className="header__menu-link anchor !text-black">Start</a></li>
-            <li><a href="#slider-1" className="header__menu-link anchor !text-black">Onsite</a></li>
-            <li><a href="#slider-2" className="header__menu-link anchor !text-black">Backoffice</a></li>
-            <li><a href="#features" className="header__menu-link anchor !text-black">Services</a></li>
+            <li><a href="#" className="header__menu-link anchor !text-black">Home</a></li>
+            <li><a href="#nav-section" className="header__menu-link anchor !text-black">Solutions</a></li>
+            <li><a href="#features" className="header__menu-link anchor !text-black">Industries</a></li>
+            <li><a href="#testimonials" className="header__menu-link anchor !text-black">About Us</a></li>
+            <li><a href="#imgs-section" className="header__menu-link anchor !text-black">Partners</a></li>
           </ul>
 
           <div className="header__actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div className="header__menu-burger">
               <a href="#contact-section" className="button anchor">
-                Demo anfordern
+                Get in Touch
                 <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
                   <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
                 </svg>
@@ -106,14 +107,14 @@ export default function Header() {
                 </svg>
              </div>
            </li>
-           <li><a href="#" onClick={closeMenu} className="header__menu-link anchor">Start</a></li>
-           <li><a href="#slider-1" onClick={closeMenu} className="header__menu-link anchor">Onsite</a></li>
-           <li><a href="#slider-2" onClick={closeMenu} className="header__menu-link anchor">Backoffice</a></li>
-           <li><a href="#features" onClick={closeMenu} className="header__menu-link anchor">Services</a></li>
-           <li><a href="#contact-section" onClick={closeMenu} className="header__menu-link anchor">Kontakt</a></li>
+           <li><a href="#" onClick={closeMenu} className="header__menu-link anchor">Home</a></li>
+           <li><a href="#nav-section" onClick={closeMenu} className="header__menu-link anchor">Solutions</a></li>
+           <li><a href="#features" onClick={closeMenu} className="header__menu-link anchor">Industries</a></li>
+           <li><a href="#testimonials" onClick={closeMenu} className="header__menu-link anchor">About Us</a></li>
+           <li><a href="#contact-section" onClick={closeMenu} className="header__menu-link anchor">Contact</a></li>
            <li>
              <a className="button button--blue anchor" href="#contact-section" onClick={closeMenu}>
-               Demo anfordern
+               Get in Touch
                <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
                  <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
                </svg>

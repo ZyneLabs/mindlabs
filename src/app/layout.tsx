@@ -23,8 +23,8 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "BOLD - Intelligente Baustellenvernetzung",
-  description: "Verwalte jeden Aspekt deiner Baustelle mit einer intelligenten, vernetzten Lösung - effizient, transparent und zukunftssicher.",
+  title: "MindLabs Technologies | Where Technology Meets Trust",
+  description: "Empowering organizations with secure, scalable, and modern IT solutions. Cybersecurity, IT Infrastructure, Cloud, AI, and more.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de">
+    <html lang="en">
       <body
         className={`${inter.variable} ${sora.variable} ${roboto.variable} flex flex-col antialiased`}
       >
