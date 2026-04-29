@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: var(--font-sora), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --color-brand-blue: #2567e8;
+  --color-brand-dark: #0c0c20;
+}
+
+:root {
+  --foreground: #1d1d1f;
+  --background: #ffffff;
+}
+
+/* Base styles to match original */
+body {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .display {
+  font-family: var(--font-sora), sans-serif;
+}
+
+.p1, .p2, .p3, .button {
+  font-family: var(--font-inter), sans-serif;
+}
