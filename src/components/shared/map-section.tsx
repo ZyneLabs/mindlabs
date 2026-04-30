@@ -1,7 +1,8 @@
 'use client';
 
-import { cn } from "@/lib/utils";
-import React, { useState, useEffect, useRef } from 'react';
+import { cn } from "@/core/lib/utils";
+import { useGsap } from "@/core/hooks/use-gsap";
+import React, { useState, useRef } from 'react';
 import { gsap } from 'gsap';
 
 export default function MapSection() {
@@ -16,21 +17,18 @@ export default function MapSection() {
     { id: 'fifth', label: 'London', region: 'Europe', top: '30%', left: '45%' }
   ];
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".map-text", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        }
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+  useGsap(() => {
+    gsap.from(".map-text", {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 80%",
+      }
+    });
+  }, sectionRef);
 
   return (
     <section 

@@ -1,0 +1,185 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { cn } from "@/core/lib/utils";
+import { Button } from "@/components/ui";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const Logo = ({ isDark }: { isDark: boolean }) => (
+  <div
+    className={cn(
+      "transition-all duration-500",
+      isDark ? "brightness-0 invert-0" : "brightness-0 invert",
+    )}
+  >
+    <img
+      src="/logo.png"
+      alt="MindLabs Logo"
+      width="180"
+      height="auto"
+      className="block max-w-full h-auto"
+    />
+  </div>
+);
+
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+    document.body.style.overflow = !isMenuOpen ? "hidden" : "auto";
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    document.body.style.overflow = "auto";
+  };
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "Industries", href: "/#features" },
+    { name: "About Us", href: "/#about-section" },
+  ];
+
+  return (
+    <header
+      className={cn(
+        "fixed w-full z-[100] transition-all duration-500",
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md shadow-2xl py-2"
+          : "bg-transparent py-5 lg:py-8",
+      )}
+    >
+      <div className="mx-auto max-w-[1248px] px-5">
+        <div className="flex items-center justify-between h-20">
+          <Link
+            href="/"
+            className="flex-shrink-0 transition-transform duration-300 hover:scale-105"
+          >
+            <Logo isDark={isScrolled} />
+          </Link>
+
+          <ul className="hidden lg:flex items-center gap-12">
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
+                    isScrolled
+                      ? "text-brand-dark"
+                      : "text-white/80 hover:text-white",
+                  )}
+                >
+                  {link.name}
+                  <span
+                    className={cn(
+                      "absolute -bottom-2 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full",
+                      isScrolled ? "bg-brand-blue" : "bg-brand-lime",
+                    )}
+                  ></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-6">
+            <div className="hidden sm:block">
+              <Button asChild className={cn(
+                "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 shadow-xl",
+                isScrolled
+                  ? "btn-primary shadow-brand-blue/20"
+                  : "btn-lime shadow-brand-lime/20",
+              )}>
+                <Link href="/contact">
+                  Get in Touch
+                  <ArrowUpRight className="w-4.5 h-4.5" />
+                </Link>
+              </Button>
+            </div>
+
+            <button
+              className={cn(
+                "lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300",
+                isScrolled ? "bg-brand-blue text-white" : "bg-brand-lime text-brand-dark",
+              )}
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={cn(
+          "fixed top-0 left-0 w-full h-full bg-brand-dark z-[101] transition-all duration-500 ease-in-out lg:hidden overflow-hidden flex flex-col",
+          isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible",
+        )}
+      >
+        <div className="flex-1 flex flex-col justify-center items-center p-10">
+          <ul className="flex flex-col gap-10 items-center text-center">
+            {navLinks.map((link, i) => (
+              <li
+                key={link.name}
+                className={cn(
+                  "transition-all duration-500 delay-[" + i * 100 + "ms]",
+                  isMenuOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-10 opacity-0",
+                )}
+              >
+                <Link
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="text-white text-5xl font-bold hover:text-brand-lime transition-colors duration-300"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+            <li
+              className={cn(
+                "mt-10 transition-all duration-500 delay-400",
+                isMenuOpen
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-10 opacity-0",
+              )}
+            >
+              <Button asChild className="btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl hover:bg-white transition-all duration-300 shadow-2xl">
+                <Link href="/contact" onClick={closeMenu}>
+                  Get in Touch
+                </Link>
+              </Button>
+            </li>
+          </ul>
+        </div>
+
+        {/* Mobile Menu Bottom Info */}
+        <div
+          className={cn(
+            "p-10 border-t border-white/5 text-center transition-all duration-500 delay-500",
+            isMenuOpen ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <p className="text-gray-500 text-sm tracking-widest uppercase">
+            office@mindlabs-me.com
+          </p>
+        </div>
+      </div>
+    </header>
+  );
+}

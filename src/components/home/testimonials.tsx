@@ -1,41 +1,12 @@
 'use client';
 
-import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
-import { cn } from '@/lib/utils';
-
+import { TESTIMONIALS } from '@/core/constants';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
 export default function Testimonials() {
-  const testimonials = [
-    {
-      id: 1,
-      quote: "MindLabs has been a crucial partner in securing our digital infrastructure. Their expertise in cybersecurity and cloud ecosystems is unparalleled in the region.",
-      author: "Director of IT",
-      role: "Govt & PSC",
-      company: "Dubai World Trade Center",
-      image: "/images/strategic_expertise_us_1777468846673.png"
-    },
-    {
-      id: 2,
-      quote: "The team at MindLabs understands the unique operational realities of real estate. Their scalable IT solutions have significantly improved our efficiency.",
-      author: "CTO",
-      role: "Real Estate",
-      company: "Danube Group",
-      image: "/images/mission_vision_us_1777468862412.png"
-    },
-    {
-      id: 3,
-      quote: "Transitioning to intelligent, automated ecosystems was seamless with MindLabs. Their AI & RPA solutions delivered measurable efficiency for our operations.",
-      author: "Head of Operations",
-      role: "FoodTech",
-      company: "Kitopi",
-      image: "/images/cybersecurity_hero_card_1777468690258.png"
-    }
-  ];
-
   return (
     <section className="bg-brand-dark py-32 lg:py-48 overflow-hidden relative" id="testimonials">
       {/* Decorative Glows */}
@@ -58,7 +29,7 @@ export default function Testimonials() {
           spaceBetween={50}
           className="!overflow-visible"
         >
-          {testimonials.map((item) => (
+          {TESTIMONIALS.map((item) => (
             <SwiperSlide key={item.id}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                 <div className="lg:col-span-7">
