@@ -69,7 +69,7 @@ export default function Features() {
   ];
 
   return (
-    <section className="bg-brand-dark py-32 lg:py-48" id="features">
+    <section className="bg-brand-dark py-32 lg:py-36" id="features">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">
