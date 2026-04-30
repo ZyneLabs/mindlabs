@@ -5,8 +5,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
-import { cn } from '@/lib/utils';
-
+import { cn } from '@/core/lib/utils';
+import { WHY_CHOOSE_US, MISSION_VISION } from '@/core/constants';
+import { Target, Heart, Shield, Zap, Flag, Eye, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
@@ -14,40 +16,46 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_HEIGHT = 80;
 
+
+
 interface SlideData {
   title: string;
   text: string;
   button: string;
   img: string;
-  imgMobile: string;
-  icon: React.ReactNode;
+  icon: string;
 }
+
+const IconMap: Record<string, React.ReactNode> = {
+  Target: <Target className="w-10 h-10 text-brand-blue" />,
+  Heart: <Heart className="w-10 h-10 text-brand-blue" />,
+  Shield: <Shield className="w-10 h-10 text-brand-blue" />,
+  Zap: <Zap className="w-10 h-10 text-brand-blue" />,
+  Flag: <Flag className="w-10 h-10 text-brand-blue" />,
+  Eye: <Eye className="w-10 h-10 text-brand-blue" />,
+};
 
 function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) {
   return (
     <div className="flex flex-col lg:flex-row w-full h-full items-stretch overflow-hidden">
       <div className="w-full lg:w-1/2 relative h-[350px] lg:h-full overflow-hidden">
-        <picture>
-          <source media="(min-width: 600px)" srcSet={slide.img} type="image/webp" />
-          <source media="(max-width: 601px)" srcSet={slide.imgMobile} type="image/webp" />
-          <img 
-            loading="lazy" 
-            className={cn(
-              "w-full h-full object-cover transition-all duration-1000 ease-out",
-              active ? "scale-100 opacity-100" : "scale-110 opacity-80"
-            )} 
-            src={slide.img} 
-            alt={slide.title} 
-          />
-        </picture>
+        <img 
+          loading="lazy" 
+          className={cn(
+            "w-full h-full object-cover transition-all duration-1000 ease-out",
+            active ? "scale-100 opacity-100" : "scale-110 opacity-80"
+          )} 
+          src={slide.img} 
+          alt={slide.title} 
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
       </div>
       <div className="w-full lg:w-1/2 p-10 lg:p-20 flex flex-col justify-center items-start bg-white relative z-10">
         <div className={cn(
-          "mb-6 p-4 bg-brand-blue/5 rounded-[20px] transition-all duration-700 delay-100",
+          "mb-6 p-4 bg-brand-blue/5 rounded-2xl transition-all duration-700 delay-100",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
-          {slide.icon}
+          {IconMap[slide.icon]}
         </div>
         <h5 className={cn(
           "text-3xl lg:text-5xl font-bold font-serif text-brand-dark mb-6 tracking-tighter transition-all duration-700 delay-200",
@@ -65,12 +73,12 @@ function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) 
           "transition-all duration-700 delay-400",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
-          <a href="#contact-section" className="group btn-primary inline-flex items-center gap-3">
-            {slide.button}
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-1">
-              <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </a>
+          <Button asChild className="btn-primary h-auto group">
+            <a href="#contact-section">
+              {slide.button}
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Button>
         </div>
       </div>
     </div>
@@ -84,89 +92,8 @@ export default function SchnellSection() {
   const [activeSlide1, setActiveSlide1] = useState(0);
   const [activeSlide2, setActiveSlide2] = useState(0);
 
-  const slides1: SlideData[] = [
-    {
-      title: 'Strategic Expertise',
-      text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges.',
-      button: 'Start Journey',
-      img: '/images/strategic_expertise_us_1777468846673.png',
-      imgMobile: '/images/strategic_expertise_us_1777468846673.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <path d="M24 12L12 36H36L24 12Z" fill="#2567E8"></path>
-        </svg>
-      )
-    },
-    {
-      title: 'Client-First Approach',
-      text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust and reliability.',
-      button: 'Start Journey',
-      img: '/images/contact_us_premium_1777468930318.png',
-      imgMobile: '/images/contact_us_premium_1777468930318.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <circle cx="24" cy="24" r="10" fill="#2567E8"></circle>
-        </svg>
-      )
-    },
-    {
-      title: 'Security Focused',
-      text: 'We adopt industry best practices and evolving standards to ensure your data and infrastructure remain protected.',
-      button: 'Start Journey',
-      img: '/images/cybersecurity_hero_card_1777468690258.png',
-      imgMobile: '/images/cybersecurity_hero_card_1777468690258.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <rect x="14" y="14" width="20" height="20" rx="4" fill="#2567E8"></rect>
-        </svg>
-      )
-    },
-    {
-      title: 'Innovation',
-      text: 'Future-ready technologies that keep you ahead of the curve. Whether it’s AI or market intelligence, we’ve got you covered.',
-      button: 'Start Journey',
-      img: '/images/mission_vision_us_1777468862412.png',
-      imgMobile: '/images/mission_vision_us_1777468862412.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <path d="M24 12L36 24L24 36L12 24L24 12Z" fill="#2567E8"></path>
-        </svg>
-      )
-    }
-  ];
-
-  const slides2: SlideData[] = [
-    {
-      title: 'Our Mission',
-      text: 'To equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.',
-      button: 'Read More',
-      img: '/images/our_mission_corporate.png',
-      imgMobile: '/images/our_mission_corporate.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <circle cx="24" cy="24" r="12" fill="#2567E8"></circle>
-        </svg>
-      )
-    },
-    {
-      title: 'Our Vision',
-      text: 'To become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
-      button: 'Read More',
-      img: '/images/mission_vision_us_1777468862412.png',
-      imgMobile: '/images/mission_vision_us_1777468862412.png',
-      icon: (
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <path d="M24 12L36 36H12L24 12Z" fill="#2567E8"></path>
-        </svg>
-      )
-    }
-  ];
+  const slides1 = WHY_CHOOSE_US;
+  const slides2 = MISSION_VISION;
 
   useEffect(() => {
     const checkMobile = () => {

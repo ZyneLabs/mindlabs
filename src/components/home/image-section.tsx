@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
 
 export default function ImageSection() {
   const steps = [

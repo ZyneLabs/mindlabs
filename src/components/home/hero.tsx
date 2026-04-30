@@ -1,50 +1,48 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useRef } from 'react';
 import { gsap } from 'gsap';
+import { useGsap } from '@/core/hooks/use-gsap';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Gentle floating animation for images and shapes
-      gsap.to(".float-item", {
-        y: "random(-20, 20)",
-        x: "random(-10, 10)",
-        duration: "random(3, 5)",
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: {
-          each: 0.2,
-          from: "random",
-        },
+  useGsap(() => {
+    // Gentle floating animation for images and shapes
+    gsap.to(".float-item", {
+      y: "random(-20, 20)",
+      x: "random(-10, 10)",
+      duration: "random(3, 5)",
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      stagger: {
+        each: 0.2,
+        from: "random",
+      },
+    });
+
+    // Interactive parallax on mouse move
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!containerRef.current) return;
+      const { clientX, clientY } = e;
+      const rect = containerRef.current.getBoundingClientRect();
+      const xPos = (clientX - rect.left) / rect.width - 0.5;
+      const yPos = (clientY - rect.top) / rect.height - 0.5;
+
+      gsap.to(".parallax-item", {
+        x: (i) => xPos * (i + 1) * 20,
+        y: (i) => yPos * (i + 1) * 20,
+        duration: 1.5,
+        ease: "power2.out",
       });
+    };
 
-      // Interactive parallax on mouse move
-      const handleMouseMove = (e: MouseEvent) => {
-        if (!containerRef.current) return;
-        const { clientX, clientY } = e;
-        const rect = containerRef.current.getBoundingClientRect();
-        const xPos = (clientX - rect.left) / rect.width - 0.5;
-        const yPos = (clientY - rect.top) / rect.height - 0.5;
-
-        gsap.to(".parallax-item", {
-          x: (i) => xPos * (i + 1) * 20,
-          y: (i) => yPos * (i + 1) * 20,
-          duration: 1.5,
-          ease: "power2.out",
-        });
-      };
-
-      window.addEventListener("mousemove", handleMouseMove);
-      return () => window.removeEventListener("mousemove", handleMouseMove);
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, containerRef);
 
   return (
     <section 
@@ -57,25 +55,25 @@ export default function Hero() {
         
         {/* Main Floating Images */}
         <div className="absolute top-[15%] left-[60%] w-48 h-48 lg:w-80 lg:h-80 z-0 float-item parallax-item opacity-40 lg:opacity-60">
-          <div className="w-full h-full rounded-[60px] lg:rounded-[120px] overflow-hidden border-2 border-white/10 shadow-3xl">
+          <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-white/10 shadow-3xl">
             <img src="/images/mission_vision_us_1777468862412.png" alt="Engineering" className="w-full h-full object-cover" />
           </div>
         </div>
 
         <div className="absolute top-[50%] left-[75%] w-40 h-40 lg:w-64 lg:h-64 z-0 float-item parallax-item opacity-30 lg:opacity-50">
-          <div className="w-full h-full rounded-[50px] lg:rounded-[100px] overflow-hidden border-2 border-white/10 shadow-3xl">
+          <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-white/10 shadow-3xl">
             <img src="/images/strategic_expertise_us_1777468846673.png" alt="Teamwork" className="w-full h-full object-cover" />
           </div>
         </div>
 
         <div className="absolute top-[10%] left-[85%] w-32 h-32 lg:w-48 lg:h-48 z-0 float-item parallax-item opacity-20 lg:opacity-40">
-          <div className="w-full h-full rounded-[40px] lg:rounded-[80px] overflow-hidden border-2 border-white/10 shadow-3xl">
+          <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-white/10 shadow-3xl">
             <img src="/images/govt_public_sector_industry_new_1777473095832.png" alt="Tech" className="w-full h-full object-cover" />
           </div>
         </div>
 
         {/* Decorative Blocks */}
-        <div className="absolute top-[30%] left-[70%] w-16 h-16 bg-brand-blue rounded-3xl float-item parallax-item opacity-40 blur-sm"></div>
+        <div className="absolute top-[30%] left-[70%] w-16 h-16 bg-brand-blue rounded-2xl float-item parallax-item opacity-40 blur-sm"></div>
         <div className="absolute bottom-[20%] left-[65%] w-12 h-12 bg-brand-lime rounded-2xl float-item parallax-item opacity-50"></div>
         <div className="absolute top-[60%] right-[5%] w-24 h-24 lg:w-40 lg:h-40 bg-brand-blue rounded-[40px] lg:rounded-[80px] float-item parallax-item opacity-30"></div>
         <div className="absolute bottom-[10%] right-[10%] w-14 h-14 bg-brand-lime rounded-[30px] float-item parallax-item opacity-40"></div>
@@ -104,19 +102,19 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-wrap gap-8">
-            <a href="#contact-section" className="group bg-brand-lime text-brand-dark px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 hover:shadow-[0_20px_50px_rgba(215,232,102,0.3)] transition-all duration-500 active:scale-95">
-              <span>Start Your Project</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+            <Button asChild className="btn-lime h-auto group">
+              <a href="#contact-section">
+                <span>Start Your Project</span>
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+              </a>
+            </Button>
             
-            <a href="#features" className="group bg-transparent text-white px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 hover:bg-white/5 border border-white/10 transition-all duration-500">
-              Our Impact
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-60 group-hover:opacity-100 transition-opacity">
-                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path>
-              </svg>
-            </a>
+            <Button asChild className="btn-outline h-auto group">
+              <a href="#features">
+                Our Impact
+                <ChevronDown className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
+              </a>
+            </Button>
           </div>
         </div>
       </div>

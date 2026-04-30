@@ -1,12 +1,32 @@
-export interface Service {
-  slug: string;
-  title: string;
-  description: string;
-  icon: string;
-  features: string[];
-  image: string;
-  detailedContent?: string;
-}
+import { Service, Industry, Testimonial } from '../types';
+
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: 1,
+    quote: "MindLabs has been a crucial partner in securing our digital infrastructure. Their expertise in cybersecurity and cloud ecosystems is unparalleled in the region.",
+    author: "Director of IT",
+    role: "Govt & PSC",
+    company: "Dubai World Trade Center",
+    image: "/images/strategic_expertise_us_1777468846673.png"
+  },
+  {
+    id: 2,
+    quote: "The team at MindLabs understands the unique operational realities of real estate. Their scalable IT solutions have significantly improved our efficiency.",
+    author: "CTO",
+    role: "Real Estate",
+    company: "Danube Group",
+    image: "/images/mission_vision_us_1777468862412.png"
+  },
+  {
+    id: 3,
+    quote: "Transitioning to intelligent, automated ecosystems was seamless with MindLabs. Their AI & RPA solutions delivered measurable efficiency for our operations.",
+    author: "Head of Operations",
+    role: "FoodTech",
+    company: "Kitopi",
+    image: "/images/cybersecurity_hero_card_1777468690258.png"
+  }
+];
 
 export const SERVICES: Service[] = [
   {
@@ -60,7 +80,7 @@ export const SERVICES: Service[] = [
     slug: "enterprise-applications",
     title: "Enterprise Applications",
     description: "Modernize applications, integrate platforms, and improve digital experiences through agile engineering.",
-    icon: "App",
+    icon: "AppWindow",
     features: [
       "Dynamics 365 CRM",
       "Dynamics Business Central",
@@ -75,7 +95,7 @@ export const SERVICES: Service[] = [
     slug: "data-intelligence",
     title: "Data Intelligence & Analytics",
     description: "Transform raw information into actionable intelligence that drives informed decision-making.",
-    icon: "BarChart",
+    icon: "BarChart3",
     features: [
       "Data Engineering",
       "Competitive Intelligence",
@@ -105,7 +125,7 @@ export const SERVICES: Service[] = [
     slug: "managed-it-cloud",
     title: "Managed IT and Cloud Services",
     description: "Proactive IT management designed to reduce downtime and improve performance.",
-    icon: "Settings",
+    icon: "Settings2",
     features: [
       "Cloud Migration & Deployment",
       "Backup & Disaster Recovery",
@@ -145,4 +165,102 @@ export const SERVICES: Service[] = [
     image: "/images/mission_vision_us_1777468862412.png",
     detailedContent: "Our advanced physical security solutions provide comprehensive monitoring and control, protecting your facilities with cutting-edge surveillance technology."
   }
+];
+
+export const INDUSTRIES: Industry[] = [
+  {
+    slug: "government-public-sector",
+    title: "Government & Public Sector",
+    description: "Supporting public entities with high-security compliant digital ecosystems and secure data governance.",
+    image: "/images/govt_public_sector_industry_new_1777473095832.png",
+    details: "We support diverse public entities with tailored IT and cybersecurity solutions that address regulatory frameworks and operational demands.",
+    features: ["Security Compliance", "Digital Governance", "Public Service Portals", "Secure Data Storage"]
+  },
+  {
+    slug: "banking-finance",
+    title: "Banking & Finance",
+    description: "Resilient frameworks designed for the high-stakes modern financial landscape.",
+    image: "/images/banking_finance_industry_new_1777473114043.png",
+    details: "Sector-specific expertise to design compliant, scalable, and secure solutions for real-time financial operations.",
+    features: ["FinTech Security", "Compliance Frameworks", "High-Performance Systems", "Fraud Prevention"]
+  },
+  {
+    slug: "corporate-enterprises",
+    title: "Corporate Enterprises",
+    description: "Scalable IT infrastructure and cloud solutions for sustainable organizational growth.",
+    image: "/images/corporate_enterprises_industry_1777472956655.png",
+    details: "Empowering businesses with modern infrastructure that scales with their digital transformation goals.",
+    features: ["Cloud Migration", "Managed IT Services", "Workflow Integration", "Resilient Infrastructure"]
+  },
+  {
+    slug: "healthcare",
+    title: "Healthcare",
+    description: "Future-ready technology ecosystems for modern learning and clinical operations.",
+    image: "/images/healthcare_education_industry_1777472995743.png",
+    details: "Supporting healthcare providers with secure data management and integrated clinical systems.",
+    features: ["Patient Data Security", "Clinical Workflows", "Telehealth Infrastructure", "Compliance Management"]
+  },
+  {
+    slug: "retail-ecommerce",
+    title: "Retail & Ecommerce",
+    description: "Empowering modern retail brands with intelligent automation and customer insights.",
+    image: "/images/retail_ecommerce_industry_new_1777472979277.png",
+    details: "Providing retail-specific technology that bridges physical and digital operations for enhanced customer experiences.",
+    features: ["Omnichannel Security", "Customer Analytics", "Inventory Management", "Digital Transformation"]
+  }
+];
+
+export const WHY_CHOOSE_US = [
+  {
+    title: 'Strategic Expertise',
+    text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges.',
+    button: 'Start Journey',
+    img: '/images/strategic_expertise_us_1777468846673.png',
+    icon: 'Target'
+  },
+  {
+    title: 'Client-First Approach',
+    text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust and reliability.',
+    button: 'Start Journey',
+    img: '/images/contact_us_premium_1777468930318.png',
+    icon: 'Heart'
+  },
+  {
+    title: 'Security Focused',
+    text: 'We adopt industry best practices and evolving standards to ensure your data and infrastructure remain protected.',
+    button: 'Start Journey',
+    img: '/images/cybersecurity_hero_card_1777468690258.png',
+    icon: 'Shield'
+  },
+  {
+    title: 'Innovation',
+    text: 'Future-ready technologies that keep you ahead of the curve. Whether it’s AI or market intelligence, we’ve got you covered.',
+    button: 'Start Journey',
+    img: '/images/mission_vision_us_1777468862412.png',
+    icon: 'Zap'
+  }
+];
+
+export const MISSION_VISION = [
+  {
+    title: 'Our Mission',
+    text: 'To equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.',
+    button: 'Read More',
+    img: '/images/our_mission_corporate.png',
+    icon: 'Flag'
+  },
+  {
+    title: 'Our Vision',
+    text: 'To become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
+    button: 'Read More',
+    img: '/images/mission_vision_us_1777468862412.png',
+    icon: 'Eye'
+  }
+];
+
+export const STATS = [
+  { label: 'Founded', value: '2018' },
+  { label: 'Global Offices', value: '3+' },
+  { label: 'Industries Served', value: '7+' },
+  { label: 'Experts', value: '50+' },
 ];

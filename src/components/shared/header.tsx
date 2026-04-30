@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn } from "@/core/lib/utils";
+import { Button } from "@/components/ui";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const Logo = ({ isDark }: { isDark: boolean }) => (
   <div
@@ -94,69 +96,28 @@ export default function Header() {
 
           <div className="flex items-center gap-6">
             <div className="hidden sm:block">
-              <Link
-                href="/contact"
-                className={cn(
-                  "px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 shadow-xl",
-                  isScrolled
-                    ? "bg-brand-blue text-white hover:bg-brand-dark shadow-brand-blue/20"
-                    : "bg-brand-lime text-brand-dark hover:bg-white shadow-brand-lime/20",
-                )}
-              >
-                Get in Touch
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform group-hover:translate-x-1"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </Link>
+              <Button asChild className={cn(
+                "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 shadow-xl",
+                isScrolled
+                  ? "btn-primary shadow-brand-blue/20"
+                  : "btn-lime shadow-brand-lime/20",
+              )}>
+                <Link href="/contact">
+                  Get in Touch
+                  <ArrowUpRight className="w-4.5 h-4.5" />
+                </Link>
+              </Button>
             </div>
 
             <button
               className={cn(
                 "lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300",
-                isScrolled ? "bg-brand-blue" : "bg-brand-lime",
+                isScrolled ? "bg-brand-blue text-white" : "bg-brand-lime text-brand-dark",
               )}
               onClick={toggleMenu}
               aria-label="Toggle menu"
             >
-              <div className="w-6 h-[14px] relative">
-                <span
-                  className={cn(
-                    "absolute left-0 w-full h-0.5 transition-all duration-300",
-                    isMenuOpen
-                      ? "top-1.5 rotate-[-45deg] bg-white"
-                      : cn("top-0", isScrolled ? "bg-white" : "bg-brand-dark"),
-                  )}
-                ></span>
-                <span
-                  className={cn(
-                    "absolute left-0 top-1.5 w-full h-0.5 transition-all duration-300",
-                    isScrolled ? "bg-white" : "bg-brand-dark",
-                    isMenuOpen && "scale-0 opacity-0",
-                  )}
-                ></span>
-                <span
-                  className={cn(
-                    "absolute left-0 w-full h-0.5 transition-all duration-300",
-                    isMenuOpen
-                      ? "bottom-1.5 rotate-[45deg] bg-white"
-                      : cn(
-                          "bottom-0",
-                          isScrolled ? "bg-white" : "bg-brand-dark",
-                        ),
-                  )}
-                ></span>
-              </div>
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -198,13 +159,11 @@ export default function Header() {
                   : "translate-y-10 opacity-0",
               )}
             >
-              <Link
-                href="/contact"
-                onClick={closeMenu}
-                className="bg-brand-lime text-brand-dark px-14 py-6 rounded-full font-bold text-2xl hover:bg-white transition-all duration-300 shadow-2xl"
-              >
-                Get in Touch
-              </Link>
+              <Button asChild className="btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl hover:bg-white transition-all duration-300 shadow-2xl">
+                <Link href="/contact" onClick={closeMenu}>
+                  Get in Touch
+                </Link>
+              </Button>
             </li>
           </ul>
         </div>
@@ -217,7 +176,7 @@ export default function Header() {
           )}
         >
           <p className="text-gray-500 text-sm tracking-widest uppercase">
-            info@mindlabs.com
+            office@mindlabs-me.com
           </p>
         </div>
       </div>
