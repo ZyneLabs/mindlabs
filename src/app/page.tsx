@@ -1,32 +1,27 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import ImageSection from "@/components/ImageSection";
-import SchnellSection from "@/components/SchnellSection";
-import NavSection from "@/components/NavSection";
-import MapSection from "@/components/MapSection";
-
-import ContactSection from "@/components/ContactSection";
-import AboutSection from "@/components/AboutSection";
-import Testimonials from "@/components/Testimonials";
-import Footer from "@/components/Footer";
+import { ContactFormCard, ContactInfo } from "@/components/contact";
+import { 
+  Hero, 
+  Features, 
+  AboutSection, 
+  ImageSection, 
+  SchnellSection, 
+  NavSection, 
+  Testimonials 
+} from "@/components/home";
+import { MapSection } from "@/components/shared";
 
 export default function Home() {
   return (
-    <div className="wrapper">
-      <Header />
-      <main className="page">
-        <Hero />
-        <Features />
-        <AboutSection />
-        <ImageSection />
-        <SchnellSection />
-        <NavSection />
-        <MapSection />
-        <Testimonials />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Hero />
+      <Features />
+      <AboutSection />
+      <ImageSection />
+      <SchnellSection />
+      <NavSection />
+      <MapSection />
+      <Testimonials />
+      
+    </>
   );
 }

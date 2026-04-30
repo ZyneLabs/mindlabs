@@ -53,11 +53,15 @@
   
   /* Modern Button Styles */
   .btn-primary {
-    @apply bg-brand-blue text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:shadow-xl hover:shadow-brand-blue/30 active:scale-95;
+    @apply bg-brand-blue text-white px-10 py-5 rounded-full font-bold transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,103,232,0.3)] active:scale-95;
   }
   
+  .btn-outline {
+    @apply bg-transparent text-white px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-white/5 border border-white/10 active:scale-95;
+  }
+
   .btn-lime {
-    @apply bg-brand-lime text-brand-dark px-8 py-3 rounded-full font-bold transition-all duration-300 hover:shadow-xl hover:shadow-brand-lime/30 active:scale-95;
+    @apply bg-brand-lime text-brand-dark px-10 py-5 rounded-full font-bold transition-all duration-500 hover:shadow-[0_20px_50px_rgba(215,232,102,0.3)] active:scale-95;
   }
 }
 

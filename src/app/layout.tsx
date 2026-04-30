@@ -25,6 +25,8 @@ export const metadata: Metadata = {
 
 };
 
+import { Header, Footer } from "@/components/shared";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,9 +35,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${sora.variable} ${roboto.variable} flex flex-col antialiased`}
+        className={`${inter.variable} ${sora.variable} ${roboto.variable} antialiased`}
       >
-        {children}
+        <div className="wrapper">
+          <Header />
+          <main className="page">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
