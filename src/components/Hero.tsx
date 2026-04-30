@@ -1,66 +1,130 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { cn } from '@/lib/utils';
+import { gsap } from 'gsap';
 
 export default function Hero() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Gentle floating animation for images and shapes
+      gsap.to(".float-item", {
+        y: "random(-20, 20)",
+        x: "random(-10, 10)",
+        duration: "random(3, 5)",
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        stagger: {
+          each: 0.2,
+          from: "random",
+        },
+      });
+
+      // Interactive parallax on mouse move
+      const handleMouseMove = (e: MouseEvent) => {
+        if (!containerRef.current) return;
+        const { clientX, clientY } = e;
+        const rect = containerRef.current.getBoundingClientRect();
+        const xPos = (clientX - rect.left) / rect.width - 0.5;
+        const yPos = (clientY - rect.top) / rect.height - 0.5;
+
+        gsap.to(".parallax-item", {
+          x: (i) => xPos * (i + 1) * 20,
+          y: (i) => yPos * (i + 1) * 20,
+          duration: 1.5,
+          ease: "power2.out",
+        });
+      };
+
+      window.addEventListener("mousemove", handleMouseMove);
+      return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="hero-section" id="hero-section" style={{ position: 'relative', overflow: 'hidden' }}>
-      <div className="absolute top-[0%] left-1/2 -translate-x-1/2 w-full max-w-[900px] aspect-square pointer-events-none z-0 flex items-center justify-center opacity-80 animate-[pulse_10s_ease-in-out_infinite]">
-        <svg viewBox="0 0 600 600" className="w-full h-full animate-[spin_180s_linear_infinite]" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Triquetra wireframe approximation matching the screenshot */}
-          {/* Top Loop */}
-          {Array.from({ length: 40 }).map((_, i) => (
-            <g key={`loop1-${i}`} transform={`rotate(${i * 1.5 - 30} 300 300)`}>
-              <path d="M300 80 C380 250 420 320 300 350 C180 320 220 250 300 80 Z" stroke="#000" strokeWidth="0.15" className="opacity-20" />
-            </g>
-          ))}
-          {/* Bottom Right Loop */}
-          {Array.from({ length: 40 }).map((_, i) => (
-            <g key={`loop2-${i}`} transform={`rotate(${120 + i * 1.5 - 30} 300 300)`}>
-              <path d="M300 80 C380 250 420 320 300 350 C180 320 220 250 300 80 Z" stroke="#000" strokeWidth="0.15" className="opacity-20" />
-            </g>
-          ))}
-          {/* Bottom Left Loop */}
-          {Array.from({ length: 40 }).map((_, i) => (
-            <g key={`loop3-${i}`} transform={`rotate(${240 + i * 1.5 - 30} 300 300)`}>
-              <path d="M300 80 C380 250 420 320 300 350 C180 320 220 250 300 80 Z" stroke="#000" strokeWidth="0.15" className="opacity-20" />
-            </g>
-          ))}
-          {/* Inner defining lines to give depth */}
-          <path d="M300 60 C400 250 450 350 300 380 C150 350 200 250 300 60 Z" stroke="#000" strokeWidth="1" className="opacity-10" />
-          <path d="M300 60 C400 250 450 350 300 380 C150 350 200 250 300 60 Z" transform="rotate(120 300 300)" stroke="#000" strokeWidth="1" className="opacity-10" />
-          <path d="M300 60 C400 250 450 350 300 380 C150 350 200 250 300 60 Z" transform="rotate(240 300 300)" stroke="#000" strokeWidth="1" className="opacity-10" />
-        </svg>
+    <section 
+      className="relative overflow-hidden pt-32 pb-24 lg:pt-56 lg:pb-64 bg-brand-dark text-white" 
+      id="hero-section"
+      ref={containerRef}
+    >
+      {/* Floating Squircles & Shapes (Integrated into Hero Background) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        
+        {/* Main Floating Images */}
+        <div className="absolute top-[15%] left-[60%] w-48 h-48 lg:w-80 lg:h-80 z-0 float-item parallax-item opacity-40 lg:opacity-60">
+          <div className="w-full h-full rounded-[60px] lg:rounded-[120px] overflow-hidden border-2 border-white/10 shadow-3xl">
+            <img src="/images/mission_vision_us_1777468862412.png" alt="Engineering" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div className="absolute top-[50%] left-[75%] w-40 h-40 lg:w-64 lg:h-64 z-0 float-item parallax-item opacity-30 lg:opacity-50">
+          <div className="w-full h-full rounded-[50px] lg:rounded-[100px] overflow-hidden border-2 border-white/10 shadow-3xl">
+            <img src="/images/strategic_expertise_us_1777468846673.png" alt="Teamwork" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div className="absolute top-[10%] left-[85%] w-32 h-32 lg:w-48 lg:h-48 z-0 float-item parallax-item opacity-20 lg:opacity-40">
+          <div className="w-full h-full rounded-[40px] lg:rounded-[80px] overflow-hidden border-2 border-white/10 shadow-3xl">
+            <img src="/images/govt_public_sector_industry_new_1777473095832.png" alt="Tech" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        {/* Decorative Blocks */}
+        <div className="absolute top-[30%] left-[70%] w-16 h-16 bg-brand-blue rounded-3xl float-item parallax-item opacity-40 blur-sm"></div>
+        <div className="absolute bottom-[20%] left-[65%] w-12 h-12 bg-brand-lime rounded-2xl float-item parallax-item opacity-50"></div>
+        <div className="absolute top-[60%] right-[5%] w-24 h-24 lg:w-40 lg:h-40 bg-brand-blue rounded-[40px] lg:rounded-[80px] float-item parallax-item opacity-30"></div>
+        <div className="absolute bottom-[10%] right-[10%] w-14 h-14 bg-brand-lime rounded-[30px] float-item parallax-item opacity-40"></div>
       </div>
 
-      <div className="container">
-        <div className="hero-section__content">
-          <h1 className="display !text-black">
-            MindLabs Technologies <br />
-            <span className="text-blue-600">Where Technology Meets Trust</span>
+      {/* Hero Content */}
+      <div className="mx-auto max-w-[1248px] px-5 relative z-10">
+        <div className="max-w-[850px]">
+          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-xl border border-white/10 px-5 py-2.5 rounded-full mb-10 shadow-xl">
+            <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse"></span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Engineering Future Ecosystems</span>
+          </div>
+          
+          <h1 className="text-5xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.05] tracking-tight text-white mb-10">
+            Secure. Scalable. <br />
+            <span className="text-brand-blue relative whitespace-nowrap">
+              Modern IT Solutions.
+              <svg className="absolute -bottom-4 left-0 w-full h-4 text-brand-lime/30" viewBox="0 0 400 20" preserveAspectRatio="none">
+                <path d="M0 10 Q100 0 200 10 T400 10" stroke="currentColor" strokeWidth="8" fill="none" />
+              </svg>
+            </span>
           </h1>
-          <p className="p2 !text-gray-800 font-medium">
-            Empowering organizations with secure, scalable, and modern IT solutions. We architect performance-driven systems that align technology with business strategy.
+          
+          <p className="text-xl lg:text-2xl text-gray-400 font-medium leading-relaxed mb-16 max-w-[650px]">
+            MindLabs Technologies empowers organizations with performance-driven systems that bridge the gap between complex technology and strategic business growth.
           </p>
-          <div className="hero-section--flex">
-            <a className="button button--blue anchor" href="#contact-section">
-              Get in Touch
-              <div className="button--svg">
-                <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
-                  <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
-                </svg>
-              </div>
+          
+          <div className="flex flex-wrap gap-8">
+            <a href="#contact-section" className="group bg-brand-lime text-brand-dark px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 hover:shadow-[0_20px_50px_rgba(215,232,102,0.3)] transition-all duration-500 active:scale-95">
+              <span>Start Your Project</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </a>
-            <a href="#nav-section" className="button button--lime anchor">
-              Solutions
-              <div className="button--svg">
-                <svg width="25" height="24" viewBox="0 0 25 24" fill="none">
-                  <path d="M5.5 6.5C5.5 5.6875 6.15625 5 7 5H10C10.8125 5 11.5 5.6875 11.5 6.5V9.5C11.5 10.3438 10.8125 11 10 11H7C6.15625 11 5.5 10.3438 5.5 9.5V6.5ZM7 9.5H10V6.5H7V9.5ZM5.5 14.5C5.5 13.6875 6.15625 13 7 13H10C10.8125 13 11.5 13.6875 11.5 14.5V17.5C11.5 18.3438 10.8125 19 10 19H7C6.15625 19 5.5 18.3438 5.5 17.5V14.5ZM7 17.5H10V14.5H7V17.5ZM18 5C18.8125 5 19.5 5.6875 19.5 6.5V9.5C19.5 10.3438 18.8125 11 18 11H15C14.1562 11 13.5 10.3438 13.5 9.5V6.5C13.5 5.6875 14.1562 5 15 5H18ZM18 6.5H15V9.5H18V6.5ZM13.5 14.5C13.5 13.6875 14.1562 13 15 13H18C18.8125 13 19.5 13.6875 19.5 14.5V17.5C19.5 18.3438 18.8125 19 18 19H15C14.1562 19 13.5 18.3438 13.5 17.5V14.5ZM15 17.5H18V14.5H15V17.5Z" fill="#1F1F23"></path>
-                </svg>
-              </div>
+            
+            <a href="#features" className="group bg-transparent text-white px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 hover:bg-white/5 border border-white/10 transition-all duration-500">
+              Our Impact
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-60 group-hover:opacity-100 transition-opacity">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path>
+              </svg>
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-30">
+         <div className="w-px h-12 bg-gradient-to-b from-brand-blue to-transparent"></div>
+         <span className="text-[10px] uppercase tracking-[0.4em] font-bold">Scroll</span>
       </div>
     </section>
   );

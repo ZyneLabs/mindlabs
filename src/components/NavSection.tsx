@@ -1,8 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { cn } from '@/lib/utils';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function NavSection() {
+  const [activeSection, setActiveSection] = useState('cybersecurity');
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<{ [key: string]: HTMLElement | null }>({});
+
   const items = [
     {
       id: 'cybersecurity',
@@ -11,8 +21,7 @@ export default function NavSection() {
       description: 'Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.',
       features: ['Endpoint Protection & XDR', 'Zero Trust Architecture', 'Vulnerability Assessment (VAPT)'],
       img: '/images/cybersecurity_hero_card_1777468690258.png',
-      imgMobile: '/images/cybersecurity_hero_card_1777468690258.png',
-      reverse: true
+      reverse: false
     },
     {
       id: 'infrastructure',
@@ -21,8 +30,7 @@ export default function NavSection() {
       description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
       features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
       img: '/images/cloud_infrastructure_card_1777468707406.png',
-      imgMobile: '/images/cloud_infrastructure_card_1777468707406.png',
-      reverse: false
+      reverse: true
     },
     {
       id: 'ai-automation',
@@ -31,8 +39,7 @@ export default function NavSection() {
       description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
       features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
       img: '/images/ai_automation_card_1777468723019.png',
-      imgMobile: '/images/ai_automation_card_1777468723019.png',
-      reverse: true
+      reverse: false
     },
     {
       id: 'enterprise-apps',
@@ -41,8 +48,7 @@ export default function NavSection() {
       description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
       features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
       img: '/images/enterprise_apps_card_1777468741485.png',
-      imgMobile: '/images/enterprise_apps_card_1777468741485.png',
-      reverse: false
+      reverse: true
     },
     {
       id: 'data-intelligence',
@@ -51,8 +57,7 @@ export default function NavSection() {
       description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
       features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
       img: '/images/data_intelligence_card_1777468755888.png',
-      imgMobile: '/images/data_intelligence_card_1777468755888.png',
-      reverse: true
+      reverse: false
     },
     {
       id: 'managed-services',
@@ -61,8 +66,7 @@ export default function NavSection() {
       description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
       features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
       img: '/images/managed_it_hardware_card_1777468776173.png',
-      imgMobile: '/images/managed_it_hardware_card_1777468776173.png',
-      reverse: false
+      reverse: true
     },
     {
       id: 'digital-workplace',
@@ -71,8 +75,7 @@ export default function NavSection() {
       description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
       features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
       img: '/images/enterprise_apps_card_1777468741485.png',
-      imgMobile: '/images/enterprise_apps_card_1777468741485.png',
-      reverse: true
+      reverse: false
     },
     {
       id: 'surveillance',
@@ -81,8 +84,7 @@ export default function NavSection() {
       description: 'Our advanced physical security solutions ensure you have eyes on your infrastructure at all times, integrated with smart access control.',
       features: ['CCTV Design & Installation', 'Access Control Systems', 'Compliance & Maintenance'],
       img: '/images/managed_it_hardware_card_1777468776173.png',
-      imgMobile: '/images/managed_it_hardware_card_1777468776173.png',
-      reverse: false
+      reverse: true
     },
     {
       id: 'dms',
@@ -91,68 +93,162 @@ export default function NavSection() {
       description: 'Manage enterprise documents with full control. Reduce paperwork, enhance compliance, and secure access across your organization.',
       features: ['Digital Operations', 'Role-Based Access Control', 'Cloud Database Integration'],
       img: '/images/data_intelligence_card_1777468755888.png',
-      imgMobile: '/images/data_intelligence_card_1777468755888.png',
-      reverse: true
+      reverse: false
     }
   ];
 
+  useEffect(() => {
+    // 1. GSAP Pinning for Sidebar - Using a more robust setup
+    const st = ScrollTrigger.create({
+      trigger: sidebarRef.current,
+      start: "top 120px",
+      endTrigger: containerRef.current,
+      end: "bottom bottom",
+      pin: true,
+      pinSpacing: false,
+      invalidateOnRefresh: true,
+    });
+
+    // 2. Intersection Observer for Active State
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    Object.values(sectionRefs.current).forEach((section) => {
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      observer.disconnect();
+      st.kill();
+    };
+  }, []);
+
   return (
-    <section className="nav-section" id="nav-section">
-      <div className="container nav-section__container">
-        <div className="nav-section__title-wrapper">
-          <h3 className="h3">End-to-End Technology Solutions</h3>
-          <p className="p1">We provide tailored technology solutions for modern organizations, empowering them to operate smarter, safer, and more efficiently.</p>
+    <section className="bg-[#fcfcfd] py-32 overflow-visible" id="nav-section">
+      <div className="mx-auto max-w-[1248px] px-5" ref={containerRef}>
+        <div className="mb-24 max-w-[800px]">
+          <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">End-to-End Solutions</span>
+          <h2 className="text-5xl lg:text-7xl font-bold font-serif text-brand-dark leading-tight tracking-tight">
+            Comprehensive <br />
+            <span className="text-gray-400">Technology Ecosystems.</span>
+          </h2>
+          <p className="text-xl text-gray-500 mt-8 leading-relaxed max-w-[600px]">
+            We bridge the gap between complex infrastructure and seamless operation with expert consulting and precision deployment.
+          </p>
         </div>
-        <div className="nav-section__content-wrapper">
-          <div className="nav-section__content-left">
-            <div className="nav-section__link-wrapper">
-              {items.map((item) => (
-                <a key={item.id} className="nav-section__link p1" href={`#${item.id}`}>
-                  {item.id === 'cybersecurity' ? 'Cybersecurity' : 
-                   item.id === 'infrastructure' ? 'Infrastructure' :
-                   item.id === 'ai-automation' ? 'AI & Automation' :
-                   item.id === 'enterprise-apps' ? 'Apps' :
-                   item.id === 'data-intelligence' ? 'Data' : 
-                   item.id === 'digital-workplace' ? 'Workplace' :
-                   item.id === 'surveillance' ? 'Security' :
-                   item.id === 'dms' ? 'DMS' : 'Managed IT'}
-                </a>
-              ))}
-            </div>
+        
+        <div className="flex flex-col lg:flex-row gap-20 items-start">
+          
+          {/* GSAP Pinned Sidebar */}
+          <div className="hidden lg:block lg:w-1/4 z-30" ref={sidebarRef}>
+             <nav className="flex flex-col gap-1 pr-8 relative">
+                {/* Vertical Progress Line Background */}
+                <div className="absolute left-0 top-0 w-[2px] h-full bg-gray-100 -ml-[2px]"></div>
+                
+                {items.map((item) => (
+                  <a 
+                    key={item.id} 
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      // Smooth scroll to the element
+                      const element = document.getElementById(item.id);
+                      if (element) {
+                        const offset = 120;
+                        const bodyRect = document.body.getBoundingClientRect().top;
+                        const elementRect = element.getBoundingClientRect().top;
+                        const elementPosition = elementRect - bodyRect;
+                        const offsetPosition = elementPosition - offset;
+
+                        window.scrollTo({
+                          top: offsetPosition,
+                          behavior: 'smooth'
+                        });
+                      }
+                    }}
+                    className={cn(
+                      "pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-nowrap",
+                      activeSection === item.id 
+                        ? "text-brand-blue border-brand-blue" 
+                        : "text-gray-400 border-transparent hover:text-brand-dark hover:border-gray-200"
+                    )}
+                  >
+                    {item.title.replace(' Solutions', '').replace(' & Intelligent Automation', '').replace(' & Hardware', '').replace(' System', '')}
+                  </a>
+                ))}
+             </nav>
           </div>
-          <div>
-            <div className="nav-section__content">
-              {items.map((item) => (
-                <div key={item.id} className="nav-section__item-wrapper" id={item.id}>
-                  <div className="nav-section__img-wrapper">
-                    <picture>
-                      <source media="(min-width: 768px)" srcSet={item.img} type="image/webp" />
-                      <source media="(max-width: 767px)" srcSet={item.imgMobile} type="image/webp" />
-                      <img loading="lazy" className="nav-section__img" src={item.img} width="791" height="568" alt={item.id} />
-                    </picture>
+          
+          {/* Content Column */}
+          <div className="lg:w-3/4 flex flex-col gap-32 lg:gap-48">
+            {items.map((item) => (
+              <div 
+                key={item.id} 
+                id={item.id}
+                ref={(el) => { sectionRefs.current[item.id] = el; }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center scroll-mt-[120px]"
+              >
+                <div className={cn(
+                   "relative group transition-all duration-700",
+                   item.reverse ? "lg:order-last" : ""
+                )}>
+                  <div className="relative rounded-[40px] overflow-hidden shadow-2xl border border-gray-100 bg-gray-50 aspect-[4/3] group-hover:shadow-brand-blue/10 transition-all duration-700">
+                    <img 
+                      loading="lazy" 
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                      src={item.img} 
+                      alt={item.title} 
+                    />
                   </div>
-                  <div className={`nav-section__item ${item.reverse ? 'nav-section__item--right' : ''}`}>
-                    <div>
-                      <h5 className="h5">
-                        {item.title} <br />
-                        <span className="h5--light">{item.subtitle}</span>
-                      </h5>
-                      <p className="p1">{item.description}</p>
-                    </div>
-                    <ul>
-                      {item.features.map((feature, idx) => (
-                        <li key={idx}>
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18.75 7.21875C19.0625 7.53125 19.0625 8 18.75 8.28125L10.5 16.5312C10.2188 16.8438 9.75 16.8438 9.46875 16.5312L5.21875 12.2812C4.90625 12 4.90625 11.5312 5.21875 11.2188C5.5 10.9375 5.96875 10.9375 6.25 11.2188L10 14.9688L17.7188 7.21875C18 6.9375 18.4688 6.9375 18.75 7.21875Z" fill="#2567E8"></path>
-                          </svg>
-                          <p className="p2">{feature}</p>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="absolute -inset-4 bg-brand-blue/5 rounded-[48px] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  <div>
+                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-brand-dark mb-4 leading-tight">
+                      {item.title}
+                    </h5>
+                    <p className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 px-3 py-1 bg-brand-blue/5 w-fit rounded-lg">
+                      {item.subtitle}
+                    </p>
+                    <p className="text-lg text-gray-600 leading-relaxed font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3">
+                    {item.features.map((feature, idx) => (
+                      <div key={idx} className="flex items-center gap-4 group/item">
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue group-hover/item:scale-150 transition-transform duration-300"></div>
+                        <p className="text-gray-800 font-bold text-sm tracking-tight">{feature}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-6 border-t border-gray-100">
+                     <a href="#contact-section" className="group text-brand-blue font-bold flex items-center gap-2 text-sm uppercase tracking-widest transition-all">
+                        <span className="border-b border-brand-blue/0 group-hover:border-brand-blue/100 pb-1">Get Technical Details</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                     </a>
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

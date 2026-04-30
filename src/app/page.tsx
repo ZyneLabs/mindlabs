@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import ImgsSection from "@/components/ImgsSection";
 import Features from "@/components/Features";
 import ImageSection from "@/components/ImageSection";
 import SchnellSection from "@/components/SchnellSection";
@@ -18,16 +17,14 @@ export default function Home() {
       <Header />
       <main className="page">
         <Hero />
-        <ImgsSection />
         <Features />
         <AboutSection />
         <ImageSection />
         <SchnellSection />
         <NavSection />
-        {/* <MapSection /> */}
-
+        <MapSection />
+        <Testimonials />
         <ContactSection />
-        {/* <Testimonials /> */}
       </main>
       <Footer />
     </div>

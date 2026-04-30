@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Sora, Roboto } from "next/font/google";
 import "./globals.css";
-import "@/styles/style.css";
-import "@/styles/css2.css";
-import "@/styles/swiper-bundle.min.css";
-import "@/styles/swiper-bundle.min_1.css";
+
 
 const inter = Inter({
   variable: "--font-inter",

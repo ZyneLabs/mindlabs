@@ -1,15 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { cn } from '@/lib/utils';
 
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-
-const Logo = () => (
-  <img src="/logo.png" alt="MindLabs Logo" width="220" height="auto" style={{ display: 'block', maxWidth: '100%', height: 'auto' }} />
+const Logo = ({ isDark }: { isDark: boolean }) => (
+  <div className={cn("transition-all duration-500", isDark ? "brightness-0 invert-0" : "brightness-0 invert")}>
+     <img src="/logo.png" alt="MindLabs Logo" width="180" height="auto" className="block max-w-full h-auto" />
+  </div>
 );
 
 export default function Header() {
@@ -18,7 +15,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -26,77 +23,133 @@ export default function Header() {
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
-    if (!isMenuOpen) {
-      document.body.classList.add('_lock');
-    } else {
-      document.body.classList.remove('_lock');
-    }
+    document.body.style.overflow = !isMenuOpen ? 'hidden' : 'auto';
   };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
-    document.body.classList.remove('_lock');
+    document.body.style.overflow = 'auto';
   };
 
+  const navLinks = [
+    { name: 'Home', href: '#' },
+    { name: 'Solutions', href: '#nav-section' },
+    { name: 'Industries', href: '#features' },
+    { name: 'About Us', href: '#about-section' },
+  ];
+
   return (
-    <header className={cn('header-wrapper', isScrolled && 'scrolled')}>
-      <div className="container !bg-white">
-        <div className="header">
-          <a href="#" className="header__logo">
-            <Logo />
+    <header className={cn(
+      'fixed w-full z-[100] transition-all duration-500',
+      isScrolled ? 'bg-white/95 backdrop-blur-md shadow-2xl py-2' : 'bg-transparent py-5 lg:py-8'
+    )}>
+      <div className="mx-auto max-w-[1248px] px-5">
+        <div className="flex items-center justify-between h-20">
+          <a href="#" className="flex-shrink-0 transition-transform duration-300 hover:scale-105">
+            <Logo isDark={isScrolled} />
           </a>
           
-          <ul className="header__menu--desktop">
-            <li><a href="#" className="header__menu-link anchor !text-black">Home</a></li>
-            <li><a href="#nav-section" className="header__menu-link anchor !text-black">Solutions</a></li>
-            <li><a href="#features" className="header__menu-link anchor !text-black">Industries</a></li>
-            <li><a href="#about-section" className="header__menu-link anchor !text-black">About Us</a></li>
+          <ul className="hidden lg:flex items-center gap-12">
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                <a 
+                  href={link.href} 
+                  className={cn(
+                    "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
+                    isScrolled ? "text-brand-dark" : "text-white/80 hover:text-white"
+                  )}
+                >
+                  {link.name}
+                  <span className={cn(
+                    "absolute -bottom-2 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full",
+                    isScrolled ? "bg-brand-blue" : "bg-brand-lime"
+                  )}></span>
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <div className="header__actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div className="header__menu--desktop">
-               <a href="#contact-section" className="button anchor">
+          <div className="flex items-center gap-6">
+            <div className="hidden sm:block">
+               <a 
+                 href="#contact-section" 
+                 className={cn(
+                   "px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 shadow-xl",
+                   isScrolled 
+                    ? "bg-brand-blue text-white hover:bg-brand-dark shadow-brand-blue/20" 
+                    : "bg-brand-lime text-brand-dark hover:bg-white shadow-brand-lime/20"
+                 )}
+               >
                 Get in Touch
-                <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
-                  <path d="M11 0.75V8.25C11 8.6875 10.6562 9 10.25 9C9.8125 9 9.5 8.6875 9.5 8.25V2.5625L2.28125 9.78125C2.125 9.9375 1.9375 10 1.75 10C1.53125 10 1.34375 9.9375 1.21875 9.78125C0.90625 9.5 0.90625 9.03125 1.21875 8.75L8.4375 1.5H2.75C2.3125 1.5 2 1.1875 2 0.75C2 0.34375 2.3125 0 2.75 0H10.25C10.6562 0 11 0.34375 11 0.75Z" fill="#1F1F23"></path>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
+                  <line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
             </div>
 
-            <div className="icon-menu-wrapper !flex md:!hidden !bg-[#d7e866] !rounded-full" onClick={toggleMenu}>
-              <div className={cn('icon-menu', isMenuOpen && 'active')}>
-                <span></span>
+            <button 
+              className={cn(
+                "lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300",
+                isScrolled ? "bg-brand-blue" : "bg-brand-lime"
+              )}
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
+            >
+              <div className="w-6 h-[14px] relative">
+                <span className={cn(
+                  "absolute left-0 w-full h-0.5 transition-all duration-300",
+                  isMenuOpen ? "top-1.5 rotate-[-45deg] bg-white" : cn("top-0", isScrolled ? "bg-white" : "bg-brand-dark")
+                )}></span>
+                <span className={cn(
+                  "absolute left-0 top-1.5 w-full h-0.5 transition-all duration-300",
+                  isScrolled ? "bg-white" : "bg-brand-dark",
+                  isMenuOpen && "scale-0 opacity-0"
+                )}></span>
+                <span className={cn(
+                  "absolute left-0 w-full h-0.5 transition-all duration-300",
+                  isMenuOpen ? "bottom-1.5 rotate-[45deg] bg-white" : cn("bottom-0", isScrolled ? "bg-white" : "bg-brand-dark")
+                )}></span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
       
-      {/* Mobile Menu */}
-      <nav className={cn('menu__body', isMenuOpen && '_active')}>
-        <ul className={cn('header__menu', isMenuOpen && 'active')}>
-           <li style={{ position: 'absolute', top: 0, right: 0 }}>
-             <svg width="270" height="272" viewBox="0 0 270 272" fill="none">
-                <path opacity="0.05" d="M249.304 169.875H205.777C194.362 169.875 185.081 160.614 185.081 149.172V105.629C185.081 94.2101 175.824 84.926 164.385 84.926H120.858C109.443 84.926 100.162 75.6652 100.162 64.2225V20.7035C100.162 9.28407 90.9049 0 79.4664 0H0V0.742725C8.7935 3.13337 15.29 11.1409 15.29 20.7035V64.2458C15.29 75.6652 24.5476 84.9492 35.9861 84.9492H79.5128C90.9281 84.9492 100.209 94.2101 100.209 105.653V149.195C100.209 160.614 109.466 169.898 120.905 169.898H164.432C175.847 169.898 185.128 179.159 185.128 190.602V234.144C185.128 245.564 194.385 254.848 205.824 254.848H249.35C259.582 254.848 268.051 262.275 269.722 272.046H270.046V190.625C270.046 179.206 260.789 169.922 249.35 169.922L249.304 169.875Z" fill="white"></path>
-             </svg>
-           </li>
-           <li><a href="#" onClick={closeMenu} className="header__menu-link anchor">Home</a></li>
-           <li><a href="#nav-section" onClick={closeMenu} className="header__menu-link anchor">Solutions</a></li>
-           <li><a href="#features" onClick={closeMenu} className="header__menu-link anchor">Industries</a></li>
-           <li><a href="#about-section" onClick={closeMenu} className="header__menu-link anchor">About Us</a></li>
-           <li><a href="#contact-section" onClick={closeMenu} className="header__menu-link anchor">Contact</a></li>
-           <li>
-     
-              <div className="header__actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          
+      {/* Mobile Menu Overlay */}
+      <div className={cn(
+        'fixed top-0 left-0 w-full h-full bg-brand-dark z-[101] transition-all duration-500 ease-in-out lg:hidden overflow-hidden flex flex-col',
+        isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+      )}>
+        <div className="flex-1 flex flex-col justify-center items-center p-10">
+          <ul className="flex flex-col gap-10 items-center text-center">
+             {navLinks.map((link, i) => (
+               <li key={link.name} className={cn("transition-all duration-500 delay-[" + (i * 100) + "ms]", isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0")}>
+                 <a 
+                   href={link.href} 
+                   onClick={closeMenu} 
+                   className="text-white text-5xl font-bold hover:text-brand-lime transition-colors duration-300"
+                 >
+                   {link.name}
+                 </a>
+               </li>
+             ))}
+             <li className={cn("mt-10 transition-all duration-500 delay-400", isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0")}>
+                <a 
+                  href="#contact-section" 
+                  onClick={closeMenu} 
+                  className="bg-brand-lime text-brand-dark px-14 py-6 rounded-full font-bold text-2xl hover:bg-white transition-all duration-300 shadow-2xl"
+                >
+                  Get in Touch
+                </a>
+             </li>
+          </ul>
+        </div>
 
-           
-          </div>
-           </li>
-
-
-        </ul>
-      </nav>
+        {/* Mobile Menu Bottom Info */}
+        <div className={cn("p-10 border-t border-white/5 text-center transition-all duration-500 delay-500", isMenuOpen ? "opacity-100" : "opacity-0")}>
+           <p className="text-gray-500 text-sm tracking-widest uppercase">info@mindlabs.com</p>
+        </div>
+      </div>
     </header>
   );
 }

@@ -1,79 +1,150 @@
 'use client';
 
-import React from 'react';
+import { cn } from "@/lib/utils";
+import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 
 export default function MapSection() {
+  const [activeTracker, setActiveTracker] = useState('first');
+  const sectionRef = useRef<HTMLDivElement>(null);
+
   const trackers = [
-    {
-      id: 'first',
-      label: 'T-23-E',
-      title: 'Enterprise Server',
-      subtitle: 'Tracked by EYE BEACON',
-      img: '/images/eye-beacon-side-840xAuto1.webp',
-      icon: '/images/Rectangle164.webp',
-      alt: 'perforator'
-    },
-    {
-      id: 'second',
-      label: 'F-D-19',
-      title: 'Mobile Workstation',
-      subtitle: 'Tracked by FMC880',
-      img: '/images/eye-beacon-side-840xAuto2.webp',
-      icon: '/images/Rectangle1641.webp',
-      alt: 'crane'
-    },
-    {
-      id: 'third',
-      label: 'X-D-20',
-      title: 'Logistics Fleet',
-      subtitle: 'Tracked by FMC650',
-      img: '/images/eye-beacon-side-840xAuto3.webp',
-      icon: '/images/Rectangle1642.webp',
-      alt: 'manipulator'
-    },
-    {
-      id: 'fourth',
-      label: 'A-3-90',
-      title: 'Corporate Vehicle',
-      subtitle: 'Tracked by FMC003',
-      img: '/images/eye-beacon-side-840xAuto4.webp',
-      icon: '/images/Rectangle1644.webp',
-      alt: 'big truck'
-    }
+    { id: 'first', label: 'Dubai HQ', region: 'Middle East', top: '38%', left: '58%' },
+    { id: 'second', label: 'Frankfurt', region: 'Europe', top: '32%', left: '48%' },
+    { id: 'third', label: 'Singapore', region: 'APAC', top: '55%', left: '78%' },
+    { id: 'fourth', label: 'New York', region: 'North America', top: '35%', left: '25%' },
+    { id: 'fifth', label: 'London', region: 'Europe', top: '30%', left: '45%' }
   ];
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".map-text", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        }
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="map-section">
-      <div className="map-section__bg-wrapper">
-        <img width="4320" height="1920" loading="lazy" className="map-section__bg" src="/images/full-map.webp" alt="full map" />
-        
-        {trackers.map((tracker) => (
-          <div key={tracker.id} className={`map-section__button-wrapper map-section__button-wrapper--${tracker.id}`}>
-            <button className="button button--lime">{tracker.label}</button>
-            <div className="map-section-popup">
-              <p className="map-section-popup__title">{tracker.title}</p>
-              <p className="map-section-popup__subtitle">{tracker.subtitle}</p>
-              <img width="320" height="214" loading="lazy" src={tracker.img} alt={tracker.title} />
-            </div>
-            <div className="map-section__img-wrapper">
-              <img width="120" height="120" loading="lazy" className="map-section__img" src={tracker.icon} alt={tracker.alt} />
-            </div>
-          </div>
-        ))}
+    <section 
+      ref={sectionRef}
+      className="bg-[#050510] py-32 lg:py-48 overflow-hidden relative" 
+      id="map-section"
+    >
+      {/* High-tech Grid Background */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+           style={{ backgroundImage: 'radial-gradient(circle, #2567e8 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
       </div>
+      
+      {/* Atmosphere Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle_at_center,_#2567e8_0%,_transparent_60%)] opacity-10 pointer-events-none"></div>
 
-      <div className="map-section__content-wrapper">
-        <h4 className="h4">
-          Intelligent Asset Tracking <br />
-          <span className="h4--lime">for Hardware, Infrastructure, and Fleet</span>
-        </h4>
+      <div className="mx-auto max-w-[1248px] px-5 relative z-10">
+        <div className="text-center mb-24 max-w-[800px] mx-auto">
+          <span className="map-text text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Global Presence</span>
+          <h3 className="map-text text-5xl lg:text-7xl font-bold font-serif text-white mb-8 tracking-tight">
+            Strategic <br />
+            <span className="text-brand-blue">Global Operations.</span>
+          </h3>
+          <p className="map-text text-xl text-gray-400 leading-relaxed font-normal">
+            With a distributed network of secure nodes, we ensure high-availability and low-latency support for modern enterprises worldwide.
+          </p>
+        </div>
 
-        <img loading="lazy" className="map-section__item-img" src="/images/map-img-1.webp" width="924" height="230" alt="parts of parts" />
+        <div className="relative w-full max-w-[1200px] mx-auto group">
+          {/* Map Base */}
+          <div className="relative">
+            <img 
+              src="/images/full-map.webp" 
+              alt="World Map" 
+              className="w-full h-auto object-contain opacity-40 filter grayscale brightness-200 transition-all duration-1000 group-hover:opacity-60" 
+            />
+            
+            {/* Connection Lines (Optional Decorative) */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-10" viewBox="0 0 1000 500">
+               <path d="M580 190 Q 530 150 480 160" stroke="#2567e8" strokeWidth="0.5" fill="none" strokeDasharray="2 2" />
+               <path d="M580 190 Q 680 230 780 275" stroke="#2567e8" strokeWidth="0.5" fill="none" strokeDasharray="2 2" />
+               <path d="M580 190 Q 415 185 250 175" stroke="#2567e8" strokeWidth="0.5" fill="none" strokeDasharray="2 2" />
+            </svg>
+          </div>
+          
+          {trackers.map((tracker) => (
+            <div 
+              key={tracker.id}
+              className="absolute transition-all duration-500 cursor-pointer group/dot"
+              style={{
+                top: tracker.top,
+                left: tracker.left,
+              }}
+              onClick={() => setActiveTracker(tracker.id)}
+            >
+              {/* Ping Animation Layers */}
+              <div className="relative flex items-center justify-center">
+                 <div className={cn(
+                    "w-3 h-3 rounded-full transition-all duration-300 z-10",
+                    activeTracker === tracker.id ? "bg-brand-lime scale-150 shadow-[0_0_20px_#d7e866]" : "bg-brand-blue"
+                 )}></div>
+                 
+                 <div className={cn(
+                    "absolute w-8 h-8 rounded-full border border-current animate-ping opacity-20",
+                    activeTracker === tracker.id ? "text-brand-lime" : "text-brand-blue"
+                 )}></div>
+                 <div className={cn(
+                    "absolute w-12 h-12 rounded-full border border-current animate-pulse opacity-10",
+                    activeTracker === tracker.id ? "text-brand-lime" : "text-brand-blue"
+                 )}></div>
+              </div>
+              
+              {/* High-tech Tooltip */}
+              <div className={cn(
+                "absolute bottom-full left-1/2 -translate-x-1/2 mb-6 transition-all duration-500",
+                activeTracker === tracker.id ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-90 pointer-events-none"
+              )}>
+                <div className="bg-[#15152a]/95 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] min-w-[200px]">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-brand-lime tracking-widest uppercase">{tracker.region}</span>
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                  </div>
+                  <h6 className="text-white text-lg font-bold mb-1">{tracker.label}</h6>
+                  <p className="text-[10px] text-gray-400 uppercase tracking-widest border-t border-white/5 pt-2 mt-2">Operational Status: Optimal</p>
+                  
+                  {/* Decorative corner accent */}
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#15152a] rotate-45 border-r border-b border-white/10"></div>
+                </div>
+              </div>
 
-        <p className="p2">
-          Keep your IT assets and fleet in view at all times. With GPS/Galileo and BLE-beacons, MindLabs tracks machines and hardware in real-time - from enterprise servers to mobile devices. <br /><br />
-          <span>We integrate smart tracking and monitoring for full transparency across movement, usage, and compliance.</span>
-        </p>
+              {/* Label below dot (always visible but subtle) */}
+              <div className={cn(
+                "absolute top-full left-1/2 -translate-x-1/2 mt-3 transition-opacity duration-300",
+                activeTracker === tracker.id ? "opacity-0" : "opacity-40 group-hover/dot:opacity-100"
+              )}>
+                 <span className="text-[10px] text-white font-bold uppercase tracking-tighter">{tracker.label}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Global Stats Footer */}
+        <div className="mt-32 grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-white/5 pt-16">
+           {[
+             { label: 'Uptime', value: '99.9%' },
+             { label: 'Latency', value: '<20ms' },
+             { label: 'Nodes', value: '25+' },
+             { label: 'Support', value: '24/7' }
+           ].map((stat, i) => (
+             <div key={i} className="text-center group">
+               <div className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 group-hover:text-brand-blue transition-colors">{stat.label}</div>
+               <div className="text-3xl font-serif font-bold text-white tracking-tighter">{stat.value}</div>
+             </div>
+           ))}
+        </div>
       </div>
     </section>
   );
