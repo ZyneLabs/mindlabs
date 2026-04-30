@@ -15,7 +15,7 @@ export default function Testimonials() {
       author: "Director of IT",
       role: "Govt & PSC",
       company: "Dubai World Trade Center",
-      image: "/images/Rectangle30.webp"
+      image: "/images/mission_vision_us_1777468862412.png"
     },
     {
       id: 2,

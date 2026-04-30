@@ -8,6 +8,7 @@ import NavSection from "@/components/NavSection";
 import MapSection from "@/components/MapSection";
 
 import ContactSection from "@/components/ContactSection";
+import AboutSection from "@/components/AboutSection";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 
@@ -19,13 +20,14 @@ export default function Home() {
         <Hero />
         <ImgsSection />
         <Features />
+        <AboutSection />
         <ImageSection />
         <SchnellSection />
         <NavSection />
-        <MapSection />
+        {/* <MapSection /> */}
 
         <ContactSection />
-        <Testimonials />
+        {/* <Testimonials /> */}
       </main>
       <Footer />
     </div>

@@ -61,8 +61,8 @@ export default function SchnellSection() {
       title: 'Strategic Expertise',
       text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges.',
       button: 'Learn More',
-      img: '/images/img1.webp',
-      imgMobile: '/images/img1-no-dots05x.webp',
+      img: '/images/strategic_expertise_us_1777468846673.png',
+      imgMobile: '/images/strategic_expertise_us_1777468846673.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
@@ -74,8 +74,8 @@ export default function SchnellSection() {
       title: 'Client-First Approach',
       text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust and reliability.',
       button: 'Learn More',
-      img: '/images/img2.webp',
-      imgMobile: '/images/img2-no-dots05x.webp',
+      img: '/images/contact_us_premium_1777468930318.png',
+      imgMobile: '/images/contact_us_premium_1777468930318.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
@@ -87,8 +87,8 @@ export default function SchnellSection() {
       title: 'Security Focused Innovation',
       text: 'We adopt industry best practices and evolving standards to ensure your data and infrastructure remain protected.',
       button: 'Learn More',
-      img: '/images/img3.webp',
-      imgMobile: '/images/img3-no-dots05x.webp',
+      img: '/images/cybersecurity_hero_card_1777468690258.png',
+      imgMobile: '/images/cybersecurity_hero_card_1777468690258.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
@@ -100,12 +100,26 @@ export default function SchnellSection() {
       title: 'End-to-End Capabilities',
       text: 'From advisory to implementation and managed services, we provide complete lifecycle support.',
       button: 'Learn More',
-      img: '/images/img4.webp',
-      imgMobile: '/images/img4-no-dots05x.webp',
+      img: '/images/managed_it_hardware_card_1777468776173.png',
+      imgMobile: '/images/managed_it_hardware_card_1777468776173.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
           <path d="M20 32H44M32 20V44" stroke="#2567E8" strokeWidth="4"></path>
+        </svg>
+      )
+    },
+    {
+      title: 'Innovation',
+      text: 'Future-ready technologies that keep you ahead of the curve. Whether it’s AI or market intelligence, we’ve got you covered.',
+      button: 'Learn More',
+      img: '/images/ai_automation_card_1777468723019.png',
+      imgMobile: '/images/ai_automation_card_1777468723019.png',
+      icon: (
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
+          <circle cx="32" cy="32" r="8" fill="#2567E8"></circle>
+          <path d="M32 20V44M20 32H44" stroke="#2567E8" strokeWidth="2"></path>
         </svg>
       )
     }
@@ -114,10 +128,10 @@ export default function SchnellSection() {
   const slides2: SlideData[] = [
     {
       title: 'Who We Are',
-      text: 'At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter, safer, and more efficiently.',
+      text: 'At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter, safer, and more efficiently. We do it right the first time.',
       button: 'Read More',
-      img: '/images/img1-1.webp',
-      imgMobile: '/images/img1-1-no-dots05x.webp',
+      img: '/images/mission_vision_us_1777468862412.png',
+      imgMobile: '/images/mission_vision_us_1777468862412.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
@@ -129,8 +143,8 @@ export default function SchnellSection() {
       title: 'Our Mission',
       text: 'To equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.',
       button: 'Read More',
-      img: '/images/img2-1.webp',
-      imgMobile: '/images/img2-1-no-dots05x.webp',
+      img: '/images/our_mission_corporate.png',
+      imgMobile: '/images/our_mission_corporate.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>
@@ -142,8 +156,8 @@ export default function SchnellSection() {
       title: 'Our Vision',
       text: 'To become a trusted innovation partner in IT, Cybersecurity, Cloud, and Intelligent Automation across the region.',
       button: 'Read More',
-      img: '/images/img3-1.webp',
-      imgMobile: '/images/img3-1-no-dots05x.webp',
+      img: '/images/our_vision_corporate.png',
+      imgMobile: '/images/our_vision_corporate.png',
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#F4F4F4"></rect>

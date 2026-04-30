@@ -25,9 +25,7 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "MindLabs Technologies | Where Technology Meets Trust",
   description: "Empowering organizations with secure, scalable, and modern IT solutions. Cybersecurity, IT Infrastructure, Cloud, AI, and more.",
-  icons: {
-    icon: "/favicon.svg",
-  },
+
 };
 
 export default function RootLayout({
