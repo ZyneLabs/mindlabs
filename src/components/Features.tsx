@@ -81,7 +81,7 @@ export default function Features() {
           </div>
           <div className="lg:pb-4 border-l border-white/10 pl-8">
             <p className="text-xl text-gray-400 max-w-[380px] leading-relaxed">
-              We bridge the gap between regulatory demands and operational efficiency with industry-specific technology solutions.
+              We support diverse industries with tailored IT and cybersecurity solutions that address regulatory frameworks, operational demands, and digital transformation goals.
             </p>
           </div>
         </div>

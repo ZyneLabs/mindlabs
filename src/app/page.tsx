@@ -24,7 +24,6 @@ export default function Home() {
         <NavSection />
         <MapSection />
         <Testimonials />
-        <ContactSection />
       </main>
       <Footer />
     </div>

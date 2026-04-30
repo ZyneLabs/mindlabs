@@ -87,8 +87,8 @@ export default function SchnellSection() {
   const slides1: SlideData[] = [
     {
       title: 'Strategic Expertise',
-      text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges and drive growth.',
-      button: 'Learn More',
+      text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges.',
+      button: 'Start Journey',
       img: '/images/strategic_expertise_us_1777468846673.png',
       imgMobile: '/images/strategic_expertise_us_1777468846673.png',
       icon: (
@@ -100,8 +100,8 @@ export default function SchnellSection() {
     },
     {
       title: 'Client-First Approach',
-      text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust, reliability, and measurable success.',
-      button: 'Learn More',
+      text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust and reliability.',
+      button: 'Start Journey',
       img: '/images/contact_us_premium_1777468930318.png',
       imgMobile: '/images/contact_us_premium_1777468930318.png',
       icon: (
@@ -112,9 +112,9 @@ export default function SchnellSection() {
       )
     },
     {
-      title: 'Security Innovation',
-      text: 'We adopt industry best practices to ensure your data and infrastructure remain protected in an ever-evolving threat landscape.',
-      button: 'Learn More',
+      title: 'Security Focused',
+      text: 'We adopt industry best practices and evolving standards to ensure your data and infrastructure remain protected.',
+      button: 'Start Journey',
       img: '/images/cybersecurity_hero_card_1777468690258.png',
       imgMobile: '/images/cybersecurity_hero_card_1777468690258.png',
       icon: (
@@ -123,23 +123,23 @@ export default function SchnellSection() {
            <rect x="14" y="14" width="20" height="20" rx="4" fill="#2567E8"></rect>
         </svg>
       )
-    }
-  ];
-
-  const slides2: SlideData[] = [
+    },
     {
-      title: 'Who We Are',
-      text: 'At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter and safer.',
-      button: 'Read More',
+      title: 'Innovation',
+      text: 'Future-ready technologies that keep you ahead of the curve. Whether it’s AI or market intelligence, we’ve got you covered.',
+      button: 'Start Journey',
       img: '/images/mission_vision_us_1777468862412.png',
       imgMobile: '/images/mission_vision_us_1777468862412.png',
       icon: (
         <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
            <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
-           <path d="M24 12L36 36H12L24 12Z" fill="#2567E8"></path>
+           <path d="M24 12L36 24L24 36L12 24L24 12Z" fill="#2567E8"></path>
         </svg>
       )
-    },
+    }
+  ];
+
+  const slides2: SlideData[] = [
     {
       title: 'Our Mission',
       text: 'To equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.',
@@ -150,6 +150,19 @@ export default function SchnellSection() {
         <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
            <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
            <circle cx="24" cy="24" r="12" fill="#2567E8"></circle>
+        </svg>
+      )
+    },
+    {
+      title: 'Our Vision',
+      text: 'To become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
+      button: 'Read More',
+      img: '/images/mission_vision_us_1777468862412.png',
+      imgMobile: '/images/mission_vision_us_1777468862412.png',
+      icon: (
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+           <rect width="48" height="48" rx="12" fill="#2567E8" fillOpacity="0.1" />
+           <path d="M24 12L36 36H12L24 12Z" fill="#2567E8"></path>
         </svg>
       )
     }

@@ -86,7 +86,7 @@ export default function Hero() {
         <div className="max-w-[850px]">
           <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-xl border border-white/10 px-5 py-2.5 rounded-full mb-10 shadow-xl">
             <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse"></span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Engineering Future Ecosystems</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Where Technology Meets Trust</span>
           </div>
           
           <h1 className="text-5xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.05] tracking-tight text-white mb-10">
@@ -100,7 +100,7 @@ export default function Hero() {
           </h1>
           
           <p className="text-xl lg:text-2xl text-gray-400 font-medium leading-relaxed mb-16 max-w-[650px]">
-            MindLabs Technologies empowers organizations with performance-driven systems that bridge the gap between complex technology and strategic business growth.
+            Empowering organizations with secure, scalable, and modern IT solutions since 2018.
           </p>
           
           <div className="flex flex-wrap gap-8">

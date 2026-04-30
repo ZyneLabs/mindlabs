@@ -38,13 +38,16 @@ export default function AboutSection() {
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-brand-blue font-bold tracking-[0.2em] uppercase text-sm mb-6 block">Our Legacy</span>
+            <span className="text-brand-blue font-bold tracking-[0.2em] uppercase text-sm mb-6 block">Who We Are</span>
             <h2 className="text-4xl lg:text-6xl font-bold font-serif leading-[1.1] tracking-tight mb-8 text-brand-dark">
-              Precision Driven <br />
-              <span className="text-gray-400 font-medium">Digital Innovation.</span>
+              MindLabs <br />
+              <span className="text-gray-400 font-medium">Technologies.</span>
             </h2>
-            <p className="text-lg lg:text-xl leading-relaxed mb-12 text-gray-600 font-normal max-w-[550px]">
-              MindLabs Technologies designs resilient, high-performance IT ecosystems. We help organizations scale securely by aligning technology with core business strategy.
+            <p className="text-lg lg:text-xl leading-relaxed mb-8 text-gray-600 font-normal max-w-[550px]">
+              At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter, safer, and more efficiently. We specialize in cybersecurity, IT infrastructure, cloud ecosystems, AI, and enterprise applications.
+            </p>
+            <p className="text-gray-500 leading-relaxed mb-12 max-w-[550px]">
+              Every organization has unique operational realities. By understanding these deeply, we architect performance-driven systems that align technology with business strategy. We do it right the first time.
             </p>
             
             <div className="grid grid-cols-2 gap-6 mt-12">
@@ -57,8 +60,8 @@ export default function AboutSection() {
             </div>
             
             <div className="mt-14">
-              <a href="#slider-2" className="group btn-primary inline-flex items-center gap-3">
-                <span>Mission & Vision</span>
+              <a href="/contact" className="group btn-primary inline-flex items-center gap-3">
+                <span>Work With Us</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-1">
                   <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
