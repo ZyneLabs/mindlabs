@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Roboto } from "next/font/google";
+import { Figtree, Sora } from "next/font/google";
 import "./globals.css";
 
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
 const sora = Sora({
   variable: "--font-sora",
-  subsets: ["latin"],
-});
-
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["400", "500", "700"],
   subsets: ["latin"],
 });
 
@@ -35,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${sora.variable} ${roboto.variable} antialiased`}
+        className={`${figtree.variable} ${sora.variable} antialiased`}
       >
         <div className="wrapper">
           <Header />
