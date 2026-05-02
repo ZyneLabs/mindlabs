@@ -5,10 +5,10 @@ import { Button } from '@/components/ui';
 export default function ServiceCTA() {
   return (
     <div className="mt-32 px-5 reveal">
-      <div className="mx-auto max-w-[1248px] bg-gradient-to-br from-brand-blue to-brand-dark rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden border border-white/10 shadow-2xl">
+      <div className="mx-auto max-w-[1248px] bg-gradient-to-br from-brand-blue/20 to-card rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden border border-border shadow-2xl transition-colors duration-500">
         <div className="relative z-10">
-          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-8">Not sure what you need?</h2>
-          <p className="text-xl text-white/60 mb-12 max-w-[600px] mx-auto leading-relaxed">
+          <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-8">Not sure what you need?</h2>
+          <p className="text-xl text-muted-foreground mb-12 max-w-[600px] mx-auto leading-relaxed">
             Our technology consultants can help you map out a strategy that aligns with your business objectives.
           </p>
           <Button asChild className="btn-primary text-lg h-auto px-12 py-6 rounded-full group">
@@ -20,7 +20,7 @@ export default function ServiceCTA() {
         </div>
         
         {/* Background decorative item */}
-        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-lime opacity-10 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-blue opacity-10 rounded-full blur-3xl"></div>
       </div>
     </div>
   );

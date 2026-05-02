@@ -137,15 +137,15 @@ export default function NavSection() {
   }, []);
 
   return (
-    <section className="bg-[#fcfcfd] py-32 overflow-visible" id="nav-section">
+    <section className="bg-background py-32 overflow-visible transition-colors duration-500" id="nav-section">
       <div className="mx-auto max-w-[1248px] px-5" ref={containerRef}>
         <div className="mb-24 max-w-[800px]">
           <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">End-to-End Solutions</span>
-          <h2 className="text-5xl lg:text-7xl font-bold font-serif text-brand-dark leading-tight tracking-tight">
+          <h2 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-tight tracking-tight">
             Comprehensive <br />
-            <span className="text-gray-400">Technology Ecosystems.</span>
+            <span className="text-muted-foreground">Technology Ecosystems.</span>
           </h2>
-          <p className="text-xl text-gray-500 mt-8 leading-relaxed max-w-[600px]">
+          <p className="text-xl text-muted-foreground mt-8 leading-relaxed max-w-[600px]">
             We bridge the gap between complex infrastructure and seamless operation with expert consulting and precision deployment.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function NavSection() {
           <div className="hidden lg:block lg:w-1/4 z-30" ref={sidebarRef}>
              <nav className="flex flex-col gap-1 pr-8 relative">
                 {/* Vertical Progress Line Background */}
-                <div className="absolute left-0 top-0 w-[2px] h-full bg-gray-100 -ml-[2px]"></div>
+                <div className="absolute left-0 top-0 w-[2px] h-full bg-border/30 -ml-[2px]"></div>
                 
                 {items.map((item) => (
                   <a 
@@ -183,7 +183,7 @@ export default function NavSection() {
                       "pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-nowrap",
                       activeSection === item.id 
                         ? "text-brand-blue border-brand-blue" 
-                        : "text-gray-400 border-transparent hover:text-brand-dark hover:border-gray-200"
+                        : "text-muted-foreground border-transparent hover:text-foreground hover:border-border"
                     )}
                   >
                     {item.title.replace(' Solutions', '').replace(' & Intelligent Automation', '').replace(' & Hardware', '').replace(' System', '')}
@@ -205,7 +205,7 @@ export default function NavSection() {
                    "relative group transition-all duration-700",
                    item.reverse ? "lg:order-last" : ""
                 )}>
-                  <div className="relative rounded-[40px] overflow-hidden shadow-2xl border border-gray-100 bg-gray-50 aspect-[4/3] group-hover:shadow-brand-blue/10 transition-all duration-700">
+                  <div className="relative rounded-[40px] overflow-hidden shadow-2xl border border-border/50 bg-muted/30 aspect-[4/3] group-hover:shadow-brand-blue/10 transition-all duration-700">
                     <img 
                       loading="lazy" 
                       className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
@@ -218,13 +218,13 @@ export default function NavSection() {
 
                 <div className="flex flex-col gap-8">
                   <div>
-                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-brand-dark mb-4 leading-tight">
+                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-foreground mb-4 leading-tight">
                       {item.title}
                     </h5>
                     <p className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 px-3 py-1 bg-brand-blue/5 w-fit rounded-lg">
                       {item.subtitle}
                     </p>
-                    <p className="text-lg text-gray-600 leading-relaxed font-normal">
+                    <p className="text-lg text-muted-foreground leading-relaxed font-normal">
                       {item.description}
                     </p>
                   </div>
@@ -233,12 +233,12 @@ export default function NavSection() {
                     {item.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center gap-4 group/item">
                         <div className="w-1.5 h-1.5 rounded-full bg-brand-blue group-hover/item:scale-150 transition-transform duration-300"></div>
-                        <p className="text-gray-800 font-bold text-sm tracking-tight">{feature}</p>
+                        <p className="text-foreground/90 font-bold text-sm tracking-tight">{feature}</p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-6 border-t border-gray-100">
+                  <div className="pt-6 border-t border-border/10">
                      <a href="#contact-section" className="group text-brand-blue font-bold flex items-center gap-2 text-sm uppercase tracking-widest transition-all">
                         <span className="border-b border-brand-blue/0 group-hover:border-brand-blue/100 pb-1">Get Technical Details</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">

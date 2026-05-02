@@ -1,16 +1,73 @@
 @import "tailwindcss";
 
+:root {
+  --background: #ffffff;
+  --foreground: #0c0c20;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --card: #ffffff;
+  --card-foreground: #0c0c20;
+  --accent: #f1f5f9;
+  --accent-foreground: #0c0c20;
+  --primary: #2567e8;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0c0c20;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --ring: #2567e8;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0c0c20;
+  --foreground: #ffffff;
+  --muted: #15152a;
+  --muted-foreground: #94a3b8;
+  --border: #1e293b;
+  --input: #1e293b;
+  --card: #15152a;
+  --card-foreground: #ffffff;
+  --accent: #1e293b;
+  --accent-foreground: #ffffff;
+  --primary: #2567e8;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #ffffff;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ffffff;
+  --ring: #2567e8;
+}
+
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-sora), ui-serif, Georgia, Cambria, serif;
-  --font-roboto: var(--font-roboto), sans-serif;
+  --font-figtree: var(--font-figtree), sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --radius-radius: var(--radius);
 
   --color-brand-blue: #2567e8;
   --color-brand-dark: #0c0c20;
   --color-brand-lime: #d7e866;
-  
-  --color-heading-dark: #0c0c20;
-  --color-text-dark: #1d1d1f;
   
   --container-max-width: 1248px;
   
@@ -30,11 +87,11 @@
   }
 
   body {
-    @apply font-roboto text-text-dark leading-relaxed bg-white min-h-screen antialiased;
+    @apply font-figtree text-foreground leading-relaxed bg-background min-h-screen antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-bold text-heading-dark tracking-tight;
+    @apply font-serif font-bold text-foreground tracking-tight;
   }
   
   p {
@@ -57,11 +114,11 @@
   }
   
   .btn-outline {
-    @apply bg-transparent text-white px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-white/5 border border-white/10 active:scale-95;
+    @apply bg-transparent text-foreground px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-accent border border-border active:scale-95;
   }
 
   .btn-lime {
-    @apply bg-brand-lime text-brand-dark px-10 py-5 rounded-full font-bold transition-all duration-500 hover:shadow-[0_20px_50px_rgba(215,232,102,0.3)] active:scale-95;
+    @apply bg-brand-lime text-[#0c0c20] px-10 py-5 rounded-full font-bold transition-all duration-500 hover:shadow-[0_20px_50px_rgba(215,232,102,0.3)] active:scale-95;
   }
 }
 

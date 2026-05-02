@@ -36,7 +36,7 @@ export default function ServicesListPage() {
   }, containerRef);
 
   return (
-    <div className="bg-brand-dark min-h-screen relative overflow-hidden" ref={containerRef}>
+    <div className="bg-background min-h-screen relative overflow-hidden transition-colors duration-500" ref={containerRef}>
       {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[120px] float-shape"></div>

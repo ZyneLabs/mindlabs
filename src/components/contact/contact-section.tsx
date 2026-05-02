@@ -28,9 +28,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="bg-white py-32" id="contact-section">
+    <section className="bg-background py-32 transition-colors duration-500" id="contact-section">
       <div className="mx-auto max-w-[1248px] px-5">
-        <div className="bg-brand-dark rounded-[2rem] overflow-hidden shadow-3xl flex flex-col lg:flex-row border border-white/5">
+        <div className="bg-card rounded-[2rem] overflow-hidden shadow-3xl flex flex-col lg:flex-row border border-border transition-colors duration-500">
           {/* Left Panel */}
           <div className="lg:w-2/5 p-10 lg:p-20 bg-brand-blue text-white relative overflow-hidden flex flex-col justify-between min-h-[500px]">
             <div className="absolute top-0 right-0 pointer-events-none opacity-20">
@@ -58,8 +58,8 @@ export default function ContactSection() {
                    <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest opacity-60">Call Us</p>
-                  <a href="tel:+971042400446" className="text-lg font-bold hover:text-brand-lime transition-colors">+971 04 240 0446</a>
+                   <p className="text-xs font-bold uppercase tracking-widest opacity-60">Call Us</p>
+                   <a href="tel:+971042400446" className="text-lg font-bold hover:text-brand-lime transition-colors">+971 04 240 0446</a>
                 </div>
               </div>
 
@@ -68,36 +68,36 @@ export default function ContactSection() {
                    <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest opacity-60">Email Us</p>
-                  <a href="mailto:office@mindlabs-me.com" className="text-lg font-bold hover:text-brand-lime transition-colors">office@mindlabs-me.com</a>
+                   <p className="text-xs font-bold uppercase tracking-widest opacity-60">Email Us</p>
+                   <a href="mailto:office@mindlabs-me.com" className="text-lg font-bold hover:text-brand-lime transition-colors">office@mindlabs-me.com</a>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right Panel (Form) */}
-          <div className="lg:w-3/5 p-10 lg:p-20 bg-[#15152a]">
+          <div className="lg:w-3/5 p-10 lg:p-20 bg-card">
             <form className="space-y-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-500">First Name</Label>
-                  <Input name="vorname" className="bg-brand-dark/50 border-white/10 text-white rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"  required />
+                  <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">First Name</Label>
+                  <Input name="vorname" className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"  required />
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-500">Last Name</Label>
-                  <Input name="nachname" className="bg-brand-dark/50 border-white/10 text-white rounded-2xl h-auto p-4 focus-visible:ring-brand-blue" placeholder="Doe" required />
+                  <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Last Name</Label>
+                  <Input name="nachname" className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue" placeholder="Doe" required />
                 </div>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-500">Email Address</Label>
-                  <Input type="email" name="mail" className="bg-brand-dark/50 border-white/10 text-white rounded-2xl h-auto p-4 focus-visible:ring-brand-blue" placeholder="john@company.com" required />
+                  <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email Address</Label>
+                  <Input type="email" name="mail" className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue" placeholder="john@company.com" required />
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-500">Subject</Label>
+                  <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Subject</Label>
                   <div className="relative">
-                    <select name="wie" className="w-full bg-brand-dark/50 border border-white/10 text-white p-4 rounded-2xl focus:outline-none focus:border-brand-blue transition-all appearance-none cursor-pointer" required>
+                    <select name="wie" className="w-full bg-muted/50 border border-border text-foreground p-4 rounded-2xl focus:outline-none focus:border-brand-blue transition-all appearance-none cursor-pointer" required>
                       <option value="">Select a topic</option>
                       <option value="Demo">Request a Demo</option>
                       <option value="Information">General Inquiry</option>
@@ -111,18 +111,18 @@ export default function ContactSection() {
               </div>
               
               <div className="space-y-3">
-                <Label className="text-xs font-bold uppercase tracking-widest text-gray-500">How can we help?</Label>
+                <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">How can we help?</Label>
                 <Textarea 
                   name="nachricht" 
                   rows={4}
-                  className="bg-brand-dark/50 border-white/10 text-white p-6 rounded-3xl focus-visible:ring-brand-blue resize-none" 
+                  className="bg-muted/50 border-border text-foreground p-6 rounded-3xl focus-visible:ring-brand-blue resize-none" 
                   placeholder="Tell us about your project..."
                   required 
                 />
               </div>
               
               <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
-                <p className="text-xs text-gray-400 max-w-[300px]">
+                <p className="text-xs text-muted-foreground max-w-[300px]">
                   By submitting this form, you agree to our privacy policy and terms of service.
                 </p>
                 <Button 

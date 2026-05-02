@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Roboto } from "next/font/google";
+import { Inter, Sora, Figtree } from "next/font/google";
 import "./globals.css";
 
 
@@ -13,10 +13,11 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["400", "500", "700"],
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 };
 
 import { Header, Footer } from "@/components/shared";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
   children,
@@ -33,17 +35,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${roboto.variable} antialiased`}
+        className={`${inter.variable} ${sora.variable} ${figtree.variable} antialiased`}
       >
-        <div className="wrapper">
-          <Header />
-          <main className="page">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div className="wrapper">
+            <Header />
+            <main className="page">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
