@@ -6,7 +6,7 @@ import { cn } from "@/core/lib/utils";
 
 const FeatureCard = ({ title, description, image, className }: { title: string, description: string, image: string, className?: string }) => (
   <Card className={cn(
-    "group relative rounded-[2rem] overflow-hidden border-white/10 bg-[#15152a] p-0 transition-all duration-700 hover:border-brand-blue/50 hover:shadow-[0_20px_50px_rgba(37,103,232,0.1)] ring-0",
+    "group relative rounded-[2rem] overflow-hidden border-border/10 bg-card p-0 transition-all duration-700 hover:border-brand-blue/50 hover:shadow-[0_20px_50px_rgba(37,103,232,0.1)] ring-0",
     className
   )}>
     <CardContent className="p-8 lg:p-10 relative z-10 flex flex-col h-full justify-between">
@@ -16,10 +16,10 @@ const FeatureCard = ({ title, description, image, className }: { title: string, 
       <div className="relative z-10 flex flex-col h-full justify-between">
         <div className="mb-12">
           <div className="w-12 h-1.5 bg-brand-lime mb-8 rounded-full"></div>
-          <h5 className="text-2xl lg:text-3xl font-bold font-serif text-white mb-6 leading-tight tracking-tight">
+          <h5 className="text-2xl lg:text-3xl font-bold font-serif text-foreground mb-6 leading-tight tracking-tight">
             {title}
           </h5>
-          <p className="text-gray-400 text-lg leading-relaxed group-hover:text-gray-300 transition-colors">
+          <p className="text-muted-foreground text-lg leading-relaxed group-hover:text-foreground transition-colors">
             {description}
           </p>
         </div>
@@ -32,7 +32,7 @@ const FeatureCard = ({ title, description, image, className }: { title: string, 
             alt={title}
           />
           {/* Subtle Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#15152a] via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
         </div>
       </div>
     </CardContent>
@@ -41,18 +41,18 @@ const FeatureCard = ({ title, description, image, className }: { title: string, 
 
 export default function Features() {
   return (
-    <section className="bg-brand-dark py-32 lg:py-48" id="features">
+    <section className="bg-background py-32 lg:py-48 transition-colors duration-500" id="features">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">
             <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our Impact</span>
-            <h3 className="text-5xl lg:text-7xl font-bold font-serif text-white leading-[1.1] tracking-tight">
+            <h3 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
               Industries We Drive <br />
-              With <span className="text-brand-lime">Innovation.</span>
+              With <span className="text-brand-lime">Innovation</span>
             </h3>
           </div>
-          <div className="lg:pb-4 border-l border-white/10 pl-8">
-            <p className="text-xl text-gray-400 max-w-[380px] leading-relaxed">
+          <div className="lg:pb-4 border-l border-border/10 pl-8">
+            <p className="text-xl text-muted-foreground max-w-[380px] leading-relaxed">
               We support diverse industries with tailored IT and cybersecurity solutions that address regulatory frameworks, operational demands, and digital transformation goals.
             </p>
           </div>

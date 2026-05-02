@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree, Sora } from "next/font/google";
+import { Sora, Figtree } from "next/font/google";
 import "./globals.css";
 
 
@@ -13,6 +13,8 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
+
+
 export const metadata: Metadata = {
   title: "MindLabs Technologies | Where Technology Meets Trust",
   description: "Empowering organizations with secure, scalable, and modern IT solutions. Cybersecurity, IT Infrastructure, Cloud, AI, and more.",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 import { Header, Footer } from "@/components/shared";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
   children,
@@ -27,17 +30,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${figtree.variable} ${sora.variable} antialiased`}
       >
-        <div className="wrapper">
-          <Header />
-          <main className="page">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div className="wrapper">
+            <Header />
+            <main className="page">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

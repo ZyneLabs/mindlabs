@@ -1,4 +1,3 @@
-import { ContactFormCard, ContactInfo } from "@/components/contact";
 import { 
   Hero, 
   Features, 

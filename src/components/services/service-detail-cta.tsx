@@ -9,14 +9,14 @@ interface ServiceDetailCTAProps {
 
 export default function ServiceDetailCTA({ service }: ServiceDetailCTAProps) {
   return (
-    <section className="pb-32 px-5">
-      <div className="mx-auto max-w-[1248px] bg-brand-dark rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden reveal border border-white/5 shadow-2xl">
+    <section className="pb-32 px-5 bg-background transition-colors duration-500">
+      <div className="mx-auto max-w-[1248px] bg-card rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden reveal border border-border shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/10 via-transparent to-transparent opacity-50"></div>
         <div className="relative z-10">
-          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-8">
+          <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-8">
             Ready to modernize?
           </h2>
-          <p className="text-xl text-gray-400 mb-12 max-w-[600px] mx-auto">
+          <p className="text-xl text-muted-foreground mb-12 max-w-[600px] mx-auto">
             Schedule a consultation with our experts and discover how{" "}
             {service.title} can transform your operations.
           </p>

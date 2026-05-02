@@ -39,7 +39,7 @@ export default function ServiceDetailPage() {
   }, containerRef);
 
   return (
-    <div className="bg-white" ref={containerRef}>
+    <div className="bg-background min-h-screen transition-colors duration-500" ref={containerRef}>
       <ServiceDetailHero service={service} />
       <ServiceDetailContent service={service} />
       <ServiceDetailCTA service={service} />

@@ -50,7 +50,7 @@ function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) 
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
       </div>
-      <div className="w-full lg:w-1/2 p-10 lg:p-20 flex flex-col justify-center items-start bg-white relative z-10">
+      <div className="w-full lg:w-1/2 p-10 lg:p-20 flex flex-col justify-center items-start bg-card relative z-10 transition-colors duration-500">
         <div className={cn(
           "mb-6 p-4 bg-brand-blue/5 rounded-2xl transition-all duration-700 delay-100",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
@@ -58,13 +58,13 @@ function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) 
           {IconMap[slide.icon]}
         </div>
         <h5 className={cn(
-          "text-3xl lg:text-5xl font-bold font-serif text-brand-dark mb-6 tracking-tighter transition-all duration-700 delay-200",
+          "text-3xl lg:text-5xl font-bold font-serif text-foreground mb-6 tracking-tighter transition-all duration-700 delay-200",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
           {slide.title}
         </h5>
         <p className={cn(
-          "text-base lg:text-lg text-gray-600 leading-relaxed mb-10 max-w-[480px] transition-all duration-700 delay-300",
+          "text-base lg:text-lg text-muted-foreground leading-relaxed mb-10 max-w-[480px] transition-all duration-700 delay-300",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
           {slide.text}
@@ -165,7 +165,7 @@ export default function SchnellSection() {
   const renderSlides = (slides: SlideData[], activeIdx: number) => {
     if (isMobile) {
       return (
-        <div className="relative overflow-hidden rounded-[32px] bg-white shadow-xl">
+        <div className="relative overflow-hidden rounded-[32px] bg-card shadow-xl border border-border/50">
           <Swiper
             modules={[Pagination]}
             pagination={{ 
@@ -187,7 +187,7 @@ export default function SchnellSection() {
     }
 
     return (
-      <div className="slider-container relative overflow-hidden bg-white border border-gray-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] rounded-[48px] max-h-[750px]">
+      <div className="slider-container relative overflow-hidden bg-card border border-border/50 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] rounded-[48px] max-h-[750px]">
         <div className="content-wrapper">
           {slides.map((slide, i) => (
             <div key={i}>
@@ -203,7 +203,7 @@ export default function SchnellSection() {
               key={i} 
               className={cn(
                 "h-1.5 rounded-full transition-all duration-500",
-                activeIdx === i ? "bg-brand-blue w-12" : "bg-gray-200 w-4"
+                activeIdx === i ? "bg-brand-blue w-12" : "bg-muted w-4"
               )}
             />
           ))}
@@ -213,19 +213,19 @@ export default function SchnellSection() {
   };
 
   return (
-    <div className="bg-[#fcfcfd] py-16 lg:py-24">
+    <div className="bg-background py-16 lg:py-24 transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5 flex flex-col gap-24 lg:gap-32">
         {/* Why Choose Us */}
         <section ref={slider1Ref} className="w-full">
           <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-[700px]">
               <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-4 block">The MindLabs Advantage</span>
-              <h2 className="text-4xl lg:text-6xl font-bold font-serif text-brand-dark leading-[1.1] tracking-tight">
+              <h2 className="text-4xl lg:text-6xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
                 Why Choose <br />
-                <span className="text-gray-400">MindLabs?</span>
+                <span className="text-muted-foreground">MindLabs?</span>
               </h2>
             </div>
-            <p className="text-lg text-gray-500 max-w-[400px] leading-relaxed">
+            <p className="text-lg text-muted-foreground max-w-[400px] leading-relaxed">
               Strategic innovation and secure-by-design architecture that scale seamlessly.
             </p>
           </div>
@@ -235,14 +235,14 @@ export default function SchnellSection() {
         {/* Mission & Vision */}
         <section ref={slider2Ref} className="w-full">
           <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-right">
-            <p className="text-lg text-gray-500 max-w-[400px] leading-relaxed order-2 lg:order-1 text-left">
+            <p className="text-lg text-muted-foreground max-w-[400px] leading-relaxed order-2 lg:order-1 text-left">
               Equipping enterprises with resilient frameworks for sustainable global growth.
             </p>
             <div className="max-w-[700px] order-1 lg:order-2">
               <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-4 block">Our Purpose</span>
-              <h2 className="text-4xl lg:text-6xl font-bold font-serif text-brand-dark leading-[1.1] tracking-tight">
+              <h2 className="text-4xl lg:text-6xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
                 Our Mission <br />
-                <span className="text-gray-400">& Vision.</span>
+                <span className="text-muted-foreground">& Vision</span>
               </h2>
             </div>
           </div>

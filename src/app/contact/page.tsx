@@ -34,12 +34,12 @@ export default function ContactPage() {
   }, containerRef);
 
   return (
-    <div className="bg-brand-dark min-h-screen selection:bg-brand-lime selection:text-brand-dark relative overflow-hidden" ref={containerRef}>
+    <div className="bg-background min-h-screen selection:bg-brand-lime selection:text-brand-dark relative overflow-hidden transition-colors duration-500" ref={containerRef}>
       {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[20%] left-[10%] w-64 h-64 bg-brand-blue/10 rounded-full blur-3xl float-element"></div>
         <div className="absolute bottom-[20%] right-[10%] w-96 h-96 bg-brand-lime/5 rounded-full blur-3xl float-element"></div>
-        <div className="absolute top-[40%] right-[20%] w-32 h-32 bg-brand-blue/20 rounded-[40px] rotate-12 float-element"></div>
+        <div className="absolute top-[40%] right-[20%] w-32 h-32 bg-brand-blue/10 rounded-[40px] rotate-12 float-element"></div>
       </div>
 
       <div className="pt-32 lg:pt-48 pb-20">

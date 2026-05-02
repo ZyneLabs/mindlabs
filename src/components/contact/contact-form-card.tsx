@@ -29,34 +29,34 @@ export default function ContactFormCard() {
 
   return (
     <div className="reveal">
-      <div className="bg-white/5 backdrop-blur-2xl border border-white/10 p-8 lg:p-12 rounded-[40px] shadow-2xl">
+      <div className="bg-card backdrop-blur-2xl border border-border p-8 lg:p-12 rounded-[40px] shadow-2xl transition-colors duration-500">
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Full Name <span className="text-red-500">*</span></Label>
+              <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Full Name <span className="text-red-500">*</span></Label>
               <Input 
                 type="text" 
                 required
-                className="bg-white/5 border-white/10 rounded-2xl h-auto py-4 px-6 focus:border-brand-lime"
+                className="bg-muted/50 border-border rounded-2xl h-auto py-4 px-6 focus:border-brand-lime"
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Email Address <span className="text-red-500">*</span></Label>
+              <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email Address <span className="text-red-500">*</span></Label>
               <Input 
                 type="email" 
                 required
-                className="bg-white/5 border-white/10 rounded-2xl h-auto py-4 px-6 focus:border-brand-lime"
+                className="bg-muted/50 border-border rounded-2xl h-auto py-4 px-6 focus:border-brand-lime"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Subject <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Subject <span className="text-red-500">*</span></Label>
             <Select required>
-              <SelectTrigger className="w-full bg-white/5 border-white/10 rounded-2xl h-auto py-4 px-6 text-white focus:ring-0 focus:ring-offset-0 focus:border-brand-lime transition-colors">
+              <SelectTrigger className="w-full bg-muted/50 border-border rounded-2xl h-auto py-4 px-6 text-foreground focus:ring-0 focus:ring-offset-0 focus:border-brand-lime transition-colors">
                 <SelectValue placeholder="Select a topic" />
               </SelectTrigger>
-              <SelectContent className="bg-brand-dark border-white/10 text-white rounded-2xl">
+              <SelectContent className="bg-card border-border text-foreground rounded-2xl">
                 <SelectItem value="Inquiry">General Inquiry</SelectItem>
                 <SelectItem value="Cloud">Cloud Solutions</SelectItem>
                 <SelectItem value="Cyber">Cybersecurity</SelectItem>
@@ -66,11 +66,11 @@ export default function ContactFormCard() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Message <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Message <span className="text-red-500">*</span></Label>
             <Textarea 
               rows={5}
               required
-              className="bg-white/5 border-white/10 rounded-2xl py-4 px-6 focus:border-brand-lime resize-none min-h-[150px]"
+              className="bg-muted/50 border-border rounded-2xl py-4 px-6 focus:border-brand-lime resize-none min-h-[150px]"
             />
           </div>
 
