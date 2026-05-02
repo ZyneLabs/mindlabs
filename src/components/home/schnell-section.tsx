@@ -242,7 +242,7 @@ export default function SchnellSection() {
               <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-4 block">Our Purpose</span>
               <h2 className="text-4xl lg:text-6xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
                 Our Mission <br />
-                <span className="text-muted-foreground">& Vision.</span>
+                <span className="text-muted-foreground">& Vision</span>
               </h2>
             </div>
           </div>

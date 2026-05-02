@@ -143,7 +143,7 @@ export default function NavSection() {
           <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">End-to-End Solutions</span>
           <h2 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-tight tracking-tight">
             Comprehensive <br />
-            <span className="text-muted-foreground">Technology Ecosystems.</span>
+            <span className="text-muted-foreground">Technology Ecosystems</span>
           </h2>
           <p className="text-xl text-muted-foreground mt-8 leading-relaxed max-w-[600px]">
             We bridge the gap between complex infrastructure and seamless operation with expert consulting and precision deployment.

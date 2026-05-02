@@ -49,7 +49,7 @@ export default function MapSection() {
           <span className="map-text text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Global Presence</span>
           <h3 className="map-text text-5xl lg:text-7xl font-bold font-serif text-foreground mb-8 tracking-tight">
             Strategic <br />
-            <span className="text-brand-blue">Global Operations.</span>
+            <span className="text-brand-blue">Global Operations</span>
           </h3>
           <p className="map-text text-xl text-muted-foreground leading-relaxed font-normal">
             With a distributed network of secure nodes, we ensure high-availability and low-latency support for modern enterprises worldwide.

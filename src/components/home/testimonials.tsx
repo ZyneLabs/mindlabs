@@ -16,7 +16,7 @@ export default function Testimonials() {
       <div className="mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="mb-20">
           <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Client Success</span>
-          <h3 className="text-4xl lg:text-6xl font-bold font-serif text-foreground tracking-tight">Trust from the Leaders.</h3>
+          <h3 className="text-4xl lg:text-6xl font-bold font-serif text-foreground tracking-tight">Trust from the Leaders</h3>
         </div>
 
         <Swiper

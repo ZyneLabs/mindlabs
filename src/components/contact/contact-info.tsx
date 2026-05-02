@@ -10,7 +10,7 @@ export default function ContactInfo() {
       
       <h1 className="text-5xl lg:text-7xl font-bold font-serif leading-tight text-foreground mb-8">
         Let's Build the <br />
-        <span className="text-brand-blue">Future Together.</span>
+        <span className="text-brand-blue">Future Together</span>
       </h1>
       
       <p className="text-xl text-muted-foreground leading-relaxed mb-12 max-w-[500px]">

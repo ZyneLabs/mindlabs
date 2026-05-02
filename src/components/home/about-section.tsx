@@ -33,7 +33,7 @@ export default function AboutSection() {
             <span className="text-brand-blue font-bold tracking-[0.2em] uppercase text-sm mb-6 block">Who We Are</span>
             <h2 className="text-4xl lg:text-6xl font-bold font-serif leading-[1.1] tracking-tight mb-8 text-foreground">
               MindLabs <br />
-              <span className="text-muted-foreground font-medium">Technologies.</span>
+              <span className="text-muted-foreground font-medium">Technologies</span>
             </h2>
             <p className="text-lg lg:text-xl leading-relaxed mb-8 text-muted-foreground font-normal max-w-[550px]">
               At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter, safer, and more efficiently. We specialize in cybersecurity, IT infrastructure, cloud ecosystems, AI, and enterprise applications.

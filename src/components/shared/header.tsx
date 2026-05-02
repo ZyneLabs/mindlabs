@@ -117,17 +117,17 @@ export default function Header() {
           </ul>
 
           <div className="flex items-center gap-4 lg:gap-6">
-            {/* <ThemeToggle className={cn(
+            <ThemeToggle className={cn(
               "transition-colors duration-500",
               currentTheme === 'light' ? "text-foreground" : "text-white"
-            )} /> */}
+            )} />
             
             <div className="hidden sm:block">
               <Button asChild className={cn(
-                "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 shadow-xl",
+                "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
                 currentTheme === 'light'
-                  ? "btn-primary shadow-brand-blue/20"
-                  : "btn-lime shadow-brand-lime/20",
+                  ? "btn-primary"
+                  : "btn-lime",
               )}>
                 <Link href="/contact">
                   Get in Touch
@@ -186,7 +186,7 @@ export default function Header() {
                   : "translate-y-10 opacity-0",
               )}
             >
-              <Button asChild className="btn-primary dark:btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300 shadow-2xl">
+              <Button asChild className="btn-primary dark:btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300">
                 <Link href="/contact" onClick={closeMenu}>
                   Get in Touch
                 </Link>

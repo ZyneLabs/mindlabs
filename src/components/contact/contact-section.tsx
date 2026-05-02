@@ -45,7 +45,7 @@ export default function ContactSection() {
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Contact Us</span>
               <h3 className="text-4xl lg:text-5xl font-bold font-serif leading-tight mb-8">
                 Build a Stronger, <br />
-                <span className="text-brand-lime">Secure Foundation.</span>
+                <span className="text-brand-lime">Secure Foundation</span>
               </h3>
               <p className="text-lg opacity-80 leading-relaxed mb-10 max-w-[320px]">
                 Build a stronger, smarter, and more secure IT foundation with MindLabs. Connect with us and onboard on a transformational journey!

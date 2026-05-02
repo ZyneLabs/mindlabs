@@ -9,7 +9,7 @@ export default function ServiceHero() {
       
       <h1 className="text-5xl lg:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-10">
         Future-Proof <br />
-        <span className="text-brand-blue">IT Ecosystems.</span>
+        <span className="text-brand-blue">IT Ecosystems</span>
       </h1>
       
       <p className="text-xl lg:text-2xl text-muted-foreground font-medium leading-relaxed max-w-[650px]">

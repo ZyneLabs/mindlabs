@@ -48,7 +48,7 @@ export default function Features() {
             <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our Impact</span>
             <h3 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
               Industries We Drive <br />
-              With <span className="text-brand-lime">Innovation.</span>
+              With <span className="text-brand-lime">Innovation</span>
             </h3>
           </div>
           <div className="lg:pb-4 border-l border-border/10 pl-8">

@@ -88,12 +88,12 @@ export default function Hero() {
           </div>
           
           <h1 className="text-5xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-10">
-            Secure. Scalable. <br />
+            Secure Scalable <br />
             <span className="text-brand-blue relative whitespace-nowrap">
-              Modern IT Solutions.
-              <svg className="absolute -bottom-4 left-0 w-full h-4 text-brand-lime/30" viewBox="0 0 400 20" preserveAspectRatio="none">
+              Modern IT Solutions
+             {/*  <svg className="absolute -bottom-4 left-0 w-full h-4 text-brand-lime/30" viewBox="0 0 400 20" preserveAspectRatio="none">
                 <path d="M0 10 Q100 0 200 10 T400 10" stroke="currentColor" strokeWidth="8" fill="none" />
-              </svg>
+              </svg> */}
             </span>
           </h1>
           
@@ -109,7 +109,7 @@ export default function Hero() {
               </a>
             </Button>
             
-            <Button asChild className="btn-outline h-auto group !text-foreground border-border/50 hover:bg-muted">
+            <Button asChild variant='outline' className="btn-outline h-auto group !text-foreground border-border/50 hover:bg-muted">
               <a href="#features">
                 Our Impact
                 <ChevronDown className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
