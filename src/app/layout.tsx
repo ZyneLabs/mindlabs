@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Figtree } from "next/font/google";
+import { Sora, Figtree } from "next/font/google";
 import "./globals.css";
 
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
@@ -13,12 +13,7 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
+
 
 export const metadata: Metadata = {
   title: "MindLabs Technologies | Where Technology Meets Trust",
@@ -37,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${figtree.variable} antialiased`}
+        className={`${figtree.variable} ${sora.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"

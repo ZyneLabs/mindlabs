@@ -74,6 +74,19 @@ export default function Header() {
   const currentTheme = resolvedTheme || theme;
   const isDarkTheme = currentTheme === 'dark';
 
+  if (!mounted) return (
+    <header className={cn(
+      "fixed w-full z-[100] transition-all duration-500 py-5 lg:py-8 bg-transparent"
+    )}>
+      <div className="mx-auto max-w-[1248px] px-5">
+        <div className="flex items-center justify-between h-20">
+          <div className="w-[180px] h-[40px]" />
+          <div className="w-12 h-12" />
+        </div>
+      </div>
+    </header>
+  );
+
   return (
     <header
       className={cn(

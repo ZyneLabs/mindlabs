@@ -42,7 +42,7 @@ This document serves as the primary source of truth for architectural patterns, 
 
 ---
 
-## 🧩 UI Component Standards
+## 🧩 UI Component  Standards
 
 ### Modularization
 **Rule**: Split complex pages into smaller, focused sub-components.
