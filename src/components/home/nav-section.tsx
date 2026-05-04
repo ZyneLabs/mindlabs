@@ -218,7 +218,7 @@ export default function NavSection() {
 
                 <div className="flex flex-col gap-8">
                   <div>
-                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-foreground mb-4 leading-tight">
+                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-foreground mb-4 leading-tight lg:whitespace-nowrap">
                       {item.title}
                     </h5>
                     <p className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 px-3 py-1 bg-brand-blue/5 w-fit rounded-lg">

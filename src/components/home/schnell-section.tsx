@@ -14,7 +14,7 @@ import 'swiper/css/pagination';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HEADER_HEIGHT = 80;
+const HEADER_HEIGHT = 100;
 
 
 
@@ -114,38 +114,47 @@ export default function SchnellSection() {
       const slides = Array.from(wrap.children) as HTMLElement[];
       if (!slides.length) return;
 
-      let slideHeight = window.innerHeight - HEADER_HEIGHT;
+      let slideHeight = window.innerHeight - HEADER_HEIGHT; 
       slides.forEach((sl) => { sl.style.height = `${slideHeight}px`; });
       container.style.height = `${slideHeight}px`;
 
-      const st = ScrollTrigger.create({
-        trigger: sectionEl,
-        start: "top top",
-        end: () => `+=${slideHeight * (slides.length - 1)}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 1,
-        onUpdate: (self) => {
-          gsap.to(wrap, {
-            y: -(slideHeight * (slides.length - 1)) * self.progress,
-            ease: 'none',
-            overwrite: true,
-          });
-          setActive(Math.round(self.progress * (slides.length - 1)));
-        },
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container,
+          start: `top ${HEADER_HEIGHT}px`,
+          end: () => `+=${slideHeight * (slides.length - 1)}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 1,
+          snap: {
+            snapTo: 1 / (slides.length - 1),
+            duration: { min: 0.2, max: 0.5 },
+            delay: 0.1,
+            ease: "power1.inOut"
+          },
+          onUpdate: (self) => {
+            setActive(Math.round(self.progress * (slides.length - 1)));
+          },
+        }
+      });
+
+      tl.to(wrap, {
+        y: -(slideHeight * (slides.length - 1)),
+        ease: 'none',
       });
 
       const handleResize = () => {
         slideHeight = window.innerHeight - HEADER_HEIGHT;
         slides.forEach((sl) => { sl.style.height = `${slideHeight}px`; });
         container.style.height = `${slideHeight}px`;
-        st.refresh();
+        ScrollTrigger.refresh();
       };
 
       window.addEventListener('resize', handleResize);
       return () => {
         window.removeEventListener('resize', handleResize);
-        st.kill();
+        tl.kill();
+        if (tl.scrollTrigger) tl.scrollTrigger.kill();
       };
     }
 
@@ -187,10 +196,10 @@ export default function SchnellSection() {
     }
 
     return (
-      <div className="slider-container relative overflow-hidden bg-card border border-border/50 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] rounded-[48px] max-h-[750px]">
-        <div className="content-wrapper">
+      <div className="slider-container relative overflow-hidden bg-card border border-border/50 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] rounded-[48px]">
+        <div className="content-wrapper flex flex-col">
           {slides.map((slide, i) => (
-            <div key={i}>
+            <div key={i} className="w-full h-full flex-shrink-0 overflow-hidden relative">
               <SlideContent slide={slide} active={activeIdx === i} />
             </div>
           ))}
@@ -229,6 +238,7 @@ export default function SchnellSection() {
               Strategic innovation and secure-by-design architecture that scale seamlessly.
             </p>
           </div>
+
           {renderSlides(slides1, activeSlide1)}
         </section>
 
