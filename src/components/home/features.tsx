@@ -46,7 +46,7 @@ export default function Features() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">
             <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our Impact</span>
-            <h3 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
+            <h3 className="text-4xl lg:text-7xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
               Industries We Drive <br />
               With <span className="text-brand-lime">Innovation</span>
             </h3>
