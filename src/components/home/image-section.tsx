@@ -12,7 +12,7 @@ export default function ImageSection() {
   ];
 
   return (
-    <section className="bg-background py-32 overflow-x-auto lg:overflow-x-visible no-scrollbar relative transition-colors duration-500">
+    <section className="bg-background py-16 lg:py-32 relative overflow-hidden transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--color-brand-blue)_0%,_transparent_100%)] opacity-5 pointer-events-none"></div>
       
       <div className="mx-auto max-w-[1248px] px-5 mb-20 text-center relative z-10">
@@ -20,7 +20,8 @@ export default function ImageSection() {
         <h3 className="text-4xl lg:text-5xl font-bold font-serif text-foreground mb-6">How We Work</h3>
       </div>
 
-      <div className="min-w-[1440px] lg:min-w-0 lg:max-w-[1440px] mx-auto relative h-[442px] z-10">
+      {/* Desktop Diagram View */}
+      <div className="hidden lg:block max-w-[1440px] mx-auto relative h-[442px] z-10">
         <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="442" viewBox="0 0 1440 442" fill="none" className="w-full h-full">
           {/* SVG Content remains same, but we could adjust fillOpacity if needed */}
           <g clipPath="url(#clip0_2001_6127)">
@@ -68,6 +69,21 @@ export default function ImageSection() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Mobile Step List View */}
+      <div className="lg:hidden flex flex-col gap-4 sm:gap-6 px-5 relative z-10 mx-auto max-w-[500px]">
+        {steps.map((step, index) => (
+          <div key={index} className="flex gap-4 items-start bg-card p-5 sm:p-6 rounded-[24px] border border-border/50 shadow-sm transition-all duration-300 hover:shadow-md">
+            <span className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-brand-blue text-white font-bold text-lg sm:text-xl rounded-xl flex items-center justify-center shadow-lg shadow-brand-blue/20">
+              {index + 1}
+            </span>
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <strong className="text-foreground text-lg sm:text-xl font-bold tracking-tight">{step.title}</strong>
+              <p className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed">{step.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

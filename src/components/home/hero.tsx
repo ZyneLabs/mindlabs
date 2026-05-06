@@ -87,7 +87,7 @@ export default function Hero() {
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Where Technology Meets Trust</span>
           </div>
           
-          <h1 className="text-5xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-10">
+          <h1 className="text-4xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-10">
             Secure Scalable <br />
             <span className="text-brand-blue relative whitespace-nowrap">
               Modern IT Solutions
