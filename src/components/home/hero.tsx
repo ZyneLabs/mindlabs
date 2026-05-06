@@ -12,9 +12,9 @@ export default function Hero() {
   useGsap(() => {
     // Gentle floating animation for images and shapes
     gsap.to(".float-item", {
-      y: "random(-20, 20)",
-      x: "random(-10, 10)",
-      duration: "random(3, 5)",
+      y: "random(-25, 30)",
+      x: "random(-15, 15)",
+      duration: "random(1.5, 2.5)",
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
@@ -23,30 +23,11 @@ export default function Hero() {
         from: "random",
       },
     });
-
-    // Interactive parallax on mouse move
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const { clientX, clientY } = e;
-      const rect = containerRef.current.getBoundingClientRect();
-      const xPos = (clientX - rect.left) / rect.width - 0.5;
-      const yPos = (clientY - rect.top) / rect.height - 0.5;
-
-      gsap.to(".parallax-item", {
-        x: (i) => xPos * (i + 1) * 20,
-        y: (i) => yPos * (i + 1) * 20,
-        duration: 1.5,
-        ease: "power2.out",
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, containerRef);
 
   return (
     <section 
-      className="relative overflow-hidden pt-32 pb-24 lg:pt-56 lg:pb-64 bg-background text-foreground transition-colors duration-500" 
+      className="relative overflow-hidden pt-32 pb-16 lg:pt-56 lg:pb-32 bg-background text-foreground transition-colors duration-500" 
       id="hero-section"
       ref={containerRef}
     >
@@ -54,19 +35,19 @@ export default function Hero() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         
         {/* Main Floating Images */}
-        <div className="absolute top-[15%] left-[60%] w-48 h-48 lg:w-80 lg:h-80 z-0 float-item parallax-item opacity-40 lg:opacity-60">
+        <div className="absolute top-[5%] right-[-10%] lg:top-[10%] lg:right-[5%] w-48 h-48 lg:w-80 lg:h-80 z-0 float-item parallax-item opacity-40 lg:opacity-60">
           <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-border/10 shadow-3xl">
             <img src="/images/mission_vision_us_1777468862412.png" alt="Engineering" className="w-full h-full object-cover" />
           </div>
         </div>
 
-        <div className="absolute top-[50%] left-[75%] w-40 h-40 lg:w-64 lg:h-64 z-0 float-item parallax-item opacity-30 lg:opacity-50">
+        <div className="absolute top-[60%] right-[5%] lg:top-[50%] lg:right-[15%] w-40 h-40 lg:w-64 lg:h-64 z-0 float-item parallax-item opacity-30 lg:opacity-50">
           <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-border/10 shadow-3xl">
             <img src="/images/strategic_expertise_us_1777468846673.png" alt="Teamwork" className="w-full h-full object-cover" />
           </div>
         </div>
 
-        <div className="absolute top-[10%] left-[85%] w-32 h-32 lg:w-48 lg:h-48 z-0 float-item parallax-item opacity-20 lg:opacity-40">
+        <div className="hidden lg:block absolute top-[25%] right-[35%] lg:right-[40%] w-32 h-32 lg:w-48 lg:h-48 z-0 float-item parallax-item opacity-20 lg:opacity-40">
           <div className="w-full h-full rounded-[2rem] lg:rounded-[4rem] overflow-hidden border-2 border-border/10 shadow-3xl">
             <img src="/images/govt_public_sector_industry_new_1777473095832.png" alt="Tech" className="w-full h-full object-cover" />
           </div>

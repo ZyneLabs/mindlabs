@@ -8,12 +8,12 @@ export default function ContactInfo() {
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-blue dark:text-brand-lime">Connect With Us</span>
       </div>
       
-      <h1 className="text-5xl lg:text-7xl font-bold font-serif leading-tight text-foreground mb-8">
+      <h1 className="text-4xl lg:text-7xl font-bold font-serif leading-tight text-foreground mb-8">
         Let's Build the <br />
         <span className="text-brand-blue">Future Together</span>
       </h1>
       
-      <p className="text-xl text-muted-foreground leading-relaxed mb-12 max-w-[500px]">
+      <p className=" text-base md:text-xl text-muted-foreground leading-relaxed mb-12 max-w-[500px]">
         Have a complex challenge? Our team of engineering experts is ready to help you navigate the modern IT landscape.
       </p>
 

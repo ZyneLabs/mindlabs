@@ -12,7 +12,7 @@ export default function ImageSection() {
   ];
 
   return (
-    <section className="bg-background py-16 lg:py-32 relative overflow-hidden transition-colors duration-500">
+    <section className="bg-muted py-12 lg:py-20 relative overflow-hidden transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--color-brand-blue)_0%,_transparent_100%)] opacity-5 pointer-events-none"></div>
       
       <div className="mx-auto max-w-[1248px] px-5 mb-20 text-center relative z-10">
@@ -72,7 +72,7 @@ export default function ImageSection() {
       </div>
 
       {/* Mobile Step List View */}
-      <div className="lg:hidden flex flex-col gap-4 sm:gap-6 px-5 relative z-10 mx-auto max-w-[500px]">
+      <div className="lg:hidden flex flex-col gap-4 sm:gap-6 px-5 relative z-10 mx-auto">
         {steps.map((step, index) => (
           <div key={index} className="flex gap-4 items-start bg-card p-5 sm:p-6 rounded-[24px] border border-border/50 shadow-sm transition-all duration-300 hover:shadow-md">
             <span className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-brand-blue text-white font-bold text-lg sm:text-xl rounded-xl flex items-center justify-center shadow-lg shadow-brand-blue/20">

@@ -6,7 +6,7 @@ import { cn } from "@/core/lib/utils";
 
 const FeatureCard = ({ title, description, image, className }: { title: string, description: string, image: string, className?: string }) => (
   <Card className={cn(
-    "group relative rounded-[2rem] overflow-hidden border-border/10 bg-card p-0 transition-all duration-700 hover:border-brand-blue/50 hover:shadow-[0_20px_50px_rgba(37,103,232,0.1)] ring-0",
+    "group relative rounded-[2rem] overflow-hidden border-border/10 bg-background p-0 transition-all duration-700 hover:border-brand-blue/50 hover:shadow-[0_20px_50px_rgba(37,103,232,0.1)] ring-0 shadow-sm",
     className
   )}>
     <CardContent className="p-8 lg:p-10 relative z-10 flex flex-col h-full justify-between">
@@ -32,7 +32,7 @@ const FeatureCard = ({ title, description, image, className }: { title: string, 
             alt={title}
           />
           {/* Subtle Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
         </div>
       </div>
     </CardContent>
@@ -41,7 +41,7 @@ const FeatureCard = ({ title, description, image, className }: { title: string, 
 
 export default function Features() {
   return (
-    <section className="bg-background py-32 lg:py-48 transition-colors duration-500" id="features">
+    <section className="bg-muted py-16 lg:py-24 transition-colors duration-500" id="features">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">

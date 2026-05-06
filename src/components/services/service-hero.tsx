@@ -7,12 +7,12 @@ export default function ServiceHero() {
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-blue dark:text-brand-lime">Our Services</span>
       </div>
       
-      <h1 className="text-5xl lg:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-10">
+      <h1 className="text-4xl lg:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-10">
         Future-Proof <br />
         <span className="text-brand-blue">IT Ecosystems</span>
       </h1>
       
-      <p className="text-xl lg:text-2xl text-muted-foreground font-medium leading-relaxed max-w-[650px]">
+      <p className="text-base lg:text-2xl text-muted-foreground font-medium leading-relaxed max-w-[650px]">
         We design, build, and manage complex technology environments that empower modern enterprises to scale with confidence.
       </p>
     </div>

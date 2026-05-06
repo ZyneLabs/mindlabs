@@ -20,7 +20,7 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
             </span>
           </div>
 
-          <h1 className="text-5xl lg:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-8">
+          <h1 className="text-4xl lg:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-8">
             {service.title}
           </h1>
 

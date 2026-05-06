@@ -70,7 +70,7 @@ function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) 
           {slide.text}
         </p>
         <div className={cn(
-          "transition-all duration-700 delay-400",
+          "transition-all duration-700 delay-400 pb-6 sm:pb-8 lg:pb-0",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
           <Button asChild className="btn-primary h-auto group">
@@ -220,8 +220,7 @@ export default function SchnellSection() {
           <Swiper
             modules={[Pagination, Autoplay]}
             pagination={{ 
-              clickable: true,
-              bulletActiveClass: 'swiper-pagination-bullet-active !bg-brand-blue !w-8'
+              clickable: true
             }}
             autoplay={{
               delay: 3000,
@@ -258,7 +257,7 @@ export default function SchnellSection() {
               key={i} 
               className={cn(
                 "h-1.5 rounded-full transition-all duration-500",
-                activeIdx === i ? "bg-brand-blue w-12" : "bg-muted w-4"
+                activeIdx === i ? "bg-brand-blue w-12" : "bg-foreground/20 w-4"
               )}
             />
           ))}
@@ -268,7 +267,7 @@ export default function SchnellSection() {
   };
 
   return (
-    <div className="bg-background py-12 sm:py-16 lg:py-24 transition-colors duration-500">
+    <div className="bg-background py-8 sm:py-12 lg:py-16 transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5 flex flex-col gap-16 sm:gap-24 lg:gap-32">
         {/* Why Choose Us */}
         <section ref={slider1Ref} className="w-full">

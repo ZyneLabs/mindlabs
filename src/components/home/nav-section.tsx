@@ -2,10 +2,6 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { cn } from '@/core/lib/utils';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function NavSection() {
   const [activeSection, setActiveSection] = useState('cybersecurity');
@@ -98,18 +94,7 @@ export default function NavSection() {
   ];
 
   useEffect(() => {
-    // 1. GSAP Pinning for Sidebar - Using a more robust setup
-    const st = ScrollTrigger.create({
-      trigger: sidebarRef.current,
-      start: "top 120px",
-      endTrigger: containerRef.current,
-      end: "bottom bottom",
-      pin: true,
-      pinSpacing: false,
-      invalidateOnRefresh: true,
-    });
-
-    // 2. Intersection Observer for Active State
+    // Intersection Observer for Active State
     const observerOptions = {
       root: null,
       rootMargin: '-30% 0px -50% 0px',
@@ -132,16 +117,15 @@ export default function NavSection() {
 
     return () => {
       observer.disconnect();
-      st.kill();
     };
   }, []);
 
   return (
-    <section className="bg-background py-32 overflow-visible transition-colors duration-500" id="nav-section">
+    <section className="bg-muted py-16 lg:py-24 overflow-visible transition-colors duration-500" id="nav-section">
       <div className="mx-auto max-w-[1248px] px-5" ref={containerRef}>
         <div className="mb-24 max-w-[800px]">
           <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">End-to-End Solutions</span>
-          <h2 className="text-5xl lg:text-7xl font-bold font-serif text-foreground leading-tight tracking-tight">
+          <h2 className="text-4xl lg:text-7xl font-bold font-serif text-foreground leading-tight tracking-tight">
             Comprehensive <br />
             <span className="text-muted-foreground">Technology Ecosystems</span>
           </h2>
@@ -152,8 +136,8 @@ export default function NavSection() {
         
         <div className="flex flex-col lg:flex-row gap-20 items-start">
           
-          {/* GSAP Pinned Sidebar */}
-          <div className="hidden lg:block lg:w-1/4 z-30" ref={sidebarRef}>
+          {/* Sticky Sidebar */}
+          <div className="hidden lg:block lg:w-1/4 z-30 sticky top-[120px]" ref={sidebarRef}>
              <nav className="flex flex-col gap-1 pr-8 relative">
                 {/* Vertical Progress Line Background */}
                 <div className="absolute left-0 top-0 w-[2px] h-full bg-border/30 -ml-[2px]"></div>
@@ -218,7 +202,7 @@ export default function NavSection() {
 
                 <div className="flex flex-col gap-8">
                   <div>
-                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-foreground mb-4 leading-tight lg:whitespace-nowrap">
+                    <h5 className="text-3xl lg:text-4xl font-bold font-serif text-foreground mb-4 leading-tight">
                       {item.title}
                     </h5>
                     <p className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 px-3 py-1 bg-brand-blue/5 w-fit rounded-lg">

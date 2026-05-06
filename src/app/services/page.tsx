@@ -1,14 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
 import { SERVICES } from '@/core/constants';
-import { cn } from '@/core/lib/utils';
 import { useGsap } from '@/core/hooks/use-gsap';
 import { gsap } from 'gsap';
-import { 
-  ArrowUpRight
-} from 'lucide-react';
 import { ServiceHero, ServiceCard, ServiceCTA } from '@/components/services';
 
 export default function ServicesListPage() {

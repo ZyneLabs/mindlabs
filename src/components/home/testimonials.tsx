@@ -8,7 +8,7 @@ import 'swiper/css/navigation';
 
 export default function Testimonials() {
   return (
-    <section className="bg-background py-32 lg:py-48 overflow-hidden relative transition-colors duration-500" id="testimonials">
+    <section className="bg-muted py-16 lg:py-24 overflow-hidden relative transition-colors duration-500" id="testimonials">
       {/* Decorative Glows */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[120px] rounded-full"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[120px] rounded-full"></div>

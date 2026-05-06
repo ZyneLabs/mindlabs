@@ -50,6 +50,10 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+    
+    // Initialize the scroll state immediately on mount
+    handleScroll();
+    
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -62,6 +66,21 @@ export default function Header() {
   const closeMenu = () => {
     setIsMenuOpen(false);
     document.body.style.overflow = "auto";
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // If it's a hash link and we are on the homepage, scroll smoothly
+    if (href.startsWith('/#') && window.location.pathname === '/') {
+      e.preventDefault();
+      const hash = href.replace('/', '');
+      const elem = document.querySelector(hash);
+      if (elem) {
+        elem.scrollIntoView({ behavior: 'smooth' });
+        window.history.pushState(null, '', `/${hash}`);
+      }
+    }
+    // Always close the mobile menu on click
+    closeMenu();
   };
 
   const navLinks = [
@@ -88,15 +107,18 @@ export default function Header() {
   );
 
   return (
-    <header
-      className={cn(
-        "fixed w-full z-[100] transition-all duration-500",
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-2xl py-2"
-          : "bg-transparent py-5 lg:py-8",
-      )}
-    >
-      <div className="mx-auto max-w-[1248px] px-5">
+    <header className="fixed w-full z-[100] top-0 left-0">
+      {/* Background Layer */}
+      <div 
+        className={cn(
+          "absolute inset-0 -z-10 transition-all duration-500",
+          isScrolled ? "bg-background/95 backdrop-blur-md shadow-2xl" : "bg-transparent"
+        )}
+      />
+      <div className={cn(
+        "mx-auto max-w-[1248px] px-5 transition-all duration-500",
+        isScrolled ? "py-2" : "py-5 lg:py-8"
+      )}>
         <div className="flex items-center justify-between h-20">
           <Link
             href="/"
@@ -110,6 +132,7 @@ export default function Header() {
               <li key={link.name}>
                 <Link
                   href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
                   className={cn(
                     "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
                     currentTheme === 'light'
@@ -184,7 +207,7 @@ export default function Header() {
               >
                 <Link
                   href={link.href}
-                  onClick={closeMenu}
+                  onClick={(e) => handleLinkClick(e, link.href)}
                   className="text-foreground text-5xl font-bold hover:text-brand-blue dark:hover:text-brand-lime transition-colors duration-300"
                 >
                   {link.name}
