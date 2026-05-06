@@ -32,6 +32,17 @@ const Logo = () => {
 };
 
 export default function Footer() {
+  const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (window.location.pathname === '/') {
+      e.preventDefault();
+      const elem = document.querySelector(hash);
+      if (elem) {
+        elem.scrollIntoView({ behavior: 'smooth' });
+        window.history.pushState(null, '', `/${hash}`);
+      }
+    }
+  };
+
   return (
     <footer className="bg-background py-16 lg:py-24 border-t border-border/50 relative overflow-hidden transition-colors duration-500">
       {/* Decorative Gradient */}
@@ -56,9 +67,9 @@ export default function Footer() {
             <div>
               <h4 className="text-foreground font-bold mb-8 text-lg tracking-tight">Expertise</h4>
               <ul className="flex flex-col gap-4">
-                <li><Link href="/services" className="text-muted-foreground hover:text-brand-lime transition-colors">Solutions</Link></li>
-                <li><Link href="/#features" className="text-muted-foreground hover:text-brand-lime transition-colors">Industries</Link></li>
-                <li><Link href="/#about-section" className="text-muted-foreground hover:text-brand-lime transition-colors">About Us</Link></li>
+                <li><Link href="/services" className="text-muted-foreground hover:text-brand-lime transition-colors">Services</Link></li>
+                <li><Link href="/#features" onClick={(e) => handleHashClick(e, '#features')} className="text-muted-foreground hover:text-brand-lime transition-colors">Industries</Link></li>
+                <li><Link href="/#about-section" onClick={(e) => handleHashClick(e, '#about-section')} className="text-muted-foreground hover:text-brand-lime transition-colors">About Us</Link></li>
               </ul>
             </div>
             <div>

@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function AboutSection() {
   return (
-    <section className="py-32 bg-background transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
+    <section className="py-16 lg:py-24 bg-background transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="relative order-2 lg:order-1">

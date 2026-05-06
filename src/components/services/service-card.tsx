@@ -40,8 +40,8 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           </div>
 
           <h3 className={cn(
-            "font-bold text-foreground mb-6 tracking-tight leading-[1.05]",
-            index === 0 ? "text-5xl lg:text-8xl" : "text-3xl lg:text-4xl"
+            "font-bold text-foreground mb-6 tracking-tight leading-[1.05] text-3xl",
+            index === 0 ? " lg:text-8xl" : " lg:text-4xl"
           )}>
             {service.title}
           </h3>
