@@ -244,14 +244,14 @@ export const WHY_CHOOSE_US = [
 export const MISSION_VISION = [
   {
     title: 'Our Mission',
-    text: 'To equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.',
+    text: 'To maximize shareholders’ value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards',
     button: 'Read More',
     img: '/images/our_mission_corporate.png',
     icon: 'Flag'
   },
   {
     title: 'Our Vision',
-    text: 'To become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
+    text: 'To become the Leader in the Middle Eastern Region as a Provider of IT Solutions & Services and to evolve and elevate as one of the leading IT System integration company in this region.',
     button: 'Read More',
     img: '/images/mission_vision_us_1777468862412.png',
     icon: 'Eye'
@@ -263,4 +263,80 @@ export const STATS = [
   { label: 'Global Offices', value: '3+' },
   { label: 'Industries Served', value: '7+' },
   { label: 'Experts', value: '50+' },
+];
+
+export const HOW_WE_WORK: import('../types').StackedCard[] = [
+  {
+    title: 'Advisory',
+    text: 'We begin with strategic consulting and digital roadmap development, understanding your unique operational realities to chart a clear path forward.',
+    button: 'Learn More',
+    img: '/images/strategic_expertise_us_1777468846673.png',
+    icon: 'Compass',
+    features: ['Technology Assessment', 'Digital Roadmap', 'Risk Analysis']
+  },
+  {
+    title: 'Design',
+    text: 'Architecting secure and scalable IT ecosystems tailored to your business, ensuring every component aligns with your growth trajectory.',
+    button: 'Learn More',
+    img: '/images/cloud_infrastructure_card_1777468707406.png',
+    icon: 'PenTool',
+    features: ['Solution Architecture', 'Security Blueprint', 'Scalability Planning']
+  },
+  {
+    title: 'Deploy',
+    text: 'Professional implementation and seamless integration with minimal disruption to your operations, backed by rigorous testing and validation.',
+    button: 'Learn More',
+    img: '/images/ai_automation_card_1777468723019.png',
+    icon: 'Rocket',
+    features: ['Agile Implementation', 'Seamless Integration', 'Quality Assurance']
+  },
+  {
+    title: 'Manage',
+    text: '24/7 managed services and proactive IT support ensuring your systems run at peak performance with industry-leading uptime.',
+    button: 'Learn More',
+    img: '/images/enterprise_apps_card_1777468741485.png',
+    icon: 'Settings',
+    features: ['24/7 Monitoring', 'Proactive Support', 'Incident Management']
+  },
+  {
+    title: 'Optimize',
+    text: 'Continuous automation and performance improvement through data-driven insights, keeping you ahead in an ever-evolving technology landscape.',
+    button: 'Learn More',
+    img: '/images/data_intelligence_card_1777468755888.png',
+    icon: 'TrendingUp',
+    features: ['Performance Tuning', 'Process Automation', 'Innovation Pipeline']
+  }
+];
+
+export const PARTNERS: import('../types').Partner[] = [
+  { name: 'Epson', logo: 'https://mindlabs-me.com/galimg/05082021041058Epson_logo_.png' },
+  { name: 'Huawei', logo: 'https://mindlabs-me.com/galimg/05082021041152Huawei-Logo.png' },
+  { name: 'SonicWall', logo: 'https://mindlabs-me.com/galimg/18072021111820sonic.jpg' },
+  { name: 'Fortinet', logo: 'https://mindlabs-me.com/galimg/18072021111840fortinetlogo.jpg' },
+  { name: 'ESET', logo: 'https://mindlabs-me.com/galimg/18072021111857esetlogo.jpg' },
+  { name: 'Lenovo', logo: 'https://mindlabs-me.com/galimg/18072021111914lenovologo.jpg' },
+  { name: 'Veeam', logo: 'https://mindlabs-me.com/galimg/18072021111927veeamlogo.jpg' },
+  { name: 'Skolaro', logo: 'https://mindlabs-me.com/galimg/18072021111946skolarologo.jpg' },
+  { name: 'Honeywell', logo: 'https://mindlabs-me.com/galimg/18072021112013honey-well.jpg' },
+  { name: 'Zebra', logo: 'https://mindlabs-me.com/galimg/18072021112025zebra.jpg' },
+];
+
+export const CLIENTS: import('../types').Client[] = [
+  { name: 'Client 1', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d95daf130e42903d6b7_Marssys_Logo2.avif' },
+  { name: 'Client 2', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d996e8147656fe2eb30_Marssys_Logo6.avif' },
+  { name: 'Client 3', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d96099ae70015e73c40_Marssys_Logo12.avif' },
+  { name: 'Client 4', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d959c39a586696d33d4_Marssys_Logo9.avif' },
+  { name: 'Client 5', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9b6e8147656fe2ec90_Marssys_Logo17.avif' },
+  { name: 'Client 6', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d96f58f0af212b6fcaf_Marssys_Logo11.avif' },
+  { name: 'Client 7', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d98bdb58fa5b11977f2_Marssys_Logo3.avif' },
+  { name: 'Client 8', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9b9abfc598110fc0c2_Marssys_Logo18.avif' },
+  { name: 'Client 9', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9bd98fff7fb4388d29_Marssys_Logo14.avif' },
+  { name: 'Client 10', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d99478d21dacd357237_Marssys_Logo10.avif' },
+  { name: 'Client 11', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9970167da36f9fb629_Marssys_Logo7.avif' },
+  { name: 'Client 12', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d991612da9029a37aa3_Marssys_Logo8.avif' },
+  { name: 'Client 13', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d98cbdf58de49aeb0cd_Marssys_Logo.avif' },
+  { name: 'Client 14', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9870167da36f9fb597_Marssys_Logo19.avif' },
+  { name: 'Client 15', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d962ec0178a45447a7a_Marssys_Logo5.avif' },
+  { name: 'Client 16', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9610d0a2a59e6e5690_Marssys_Logo15.avif' },
+  { name: 'Client 17', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d956e8147656fe2e355_Marssys_Logo4.avif' },
 ];

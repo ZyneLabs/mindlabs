@@ -87,7 +87,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
     { name: "Industries", href: "/#features" },
-    { name: "About Us", href: "/#about-section" },
+    { name: "About Us", href: "/about" },
   ];
 
   const currentTheme = resolvedTheme || theme;

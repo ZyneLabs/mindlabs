@@ -25,3 +25,22 @@ export interface Testimonial {
   company: string;
   image: string;
 }
+
+export interface Partner {
+  name: string;
+  logo: string;
+}
+
+export interface Client {
+  name: string;
+  logo: string;
+}
+
+export interface StackedCard {
+  title: string;
+  text: string;
+  button: string;
+  img: string;
+  icon: string;
+  features?: string[];
+}
