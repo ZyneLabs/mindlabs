@@ -177,7 +177,7 @@ export default function NavSection() {
           </div>
           
           {/* Content Column */}
-          <div className="lg:w-3/4 flex flex-col gap-32 lg:gap-48">
+          <div className="lg:w-3/4 flex flex-col gap-16 lg:gap-48">
             {items.map((item) => (
               <div 
                 key={item.id} 
@@ -222,7 +222,7 @@ export default function NavSection() {
                     ))}
                   </div>
 
-                  <div className="pt-6 border-t border-border/10">
+                  <div className="pt-3 md:pt-6 border-t border-border/10">
                      <a href="#contact-section" className="group text-brand-blue font-bold flex items-center gap-2 text-sm uppercase tracking-widest transition-all">
                         <span className="border-b border-brand-blue/0 group-hover:border-brand-blue/100 pb-1">Get Technical Details</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">

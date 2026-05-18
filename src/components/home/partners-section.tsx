@@ -1,6 +1,7 @@
 'use client';
 
 import { PARTNERS } from '@/core/constants';
+import { CompanyLogo } from '@/components/shared';
 import { useRef, useEffect, useState } from 'react';
 
 export default function PartnersSection() {
@@ -65,19 +66,20 @@ export default function PartnersSection() {
         <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
         <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
 
-        <div className="flex animate-marquee-left hover:[animation-play-state:paused] items-center">
+        <div 
+          className="flex w-max animate-marquee-left will-change-transform hover:[animation-play-state:paused] items-center"
+          style={{ animationDuration: `${marqueeItems.length * 1.5}s` }}
+        >
           {marqueeItems.map((partner, index) => (
             <div
               key={`partner-${index}`}
-              className="flex-shrink-0 mx-8 md:mx-12"
+              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
             >
-              <div className="w-14 md:w-20 h-auto grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="w-full h-auto object-contain max-h-12"
-                />
-              </div>
+              <CompanyLogo
+                domain={partner.domain}
+                name={partner.name}
+                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
+              />
             </div>
           ))}
         </div>

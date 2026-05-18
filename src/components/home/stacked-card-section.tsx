@@ -3,8 +3,6 @@
 import React, { useRef, useEffect, useLayoutEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Autoplay } from 'swiper/modules';
 import { cn } from '@/core/lib/utils';
 import { StackedCard } from '@/core/types';
 import {
@@ -12,102 +10,64 @@ import {
   Compass, PenTool, Rocket, Settings, TrendingUp
 } from 'lucide-react';
 import { Button } from '@/components/ui';
-import 'swiper/css';
-import 'swiper/css/pagination';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_HEIGHT = 100;
 
+
+
 const IconMap: Record<string, React.ReactNode> = {
-  Target: <Target className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Heart: <Heart className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Shield: <Shield className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Zap: <Zap className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Flag: <Flag className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Eye: <Eye className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Compass: <Compass className="w-7 h-7 sm:w-8 sm:h-8" />,
-  PenTool: <PenTool className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Rocket: <Rocket className="w-7 h-7 sm:w-8 sm:h-8" />,
-  Settings: <Settings className="w-7 h-7 sm:w-8 sm:h-8" />,
-  TrendingUp: <TrendingUp className="w-7 h-7 sm:w-8 sm:h-8" />,
+  Target: <Target className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Heart: <Heart className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Shield: <Shield className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Zap: <Zap className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Flag: <Flag className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Eye: <Eye className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Compass: <Compass className="w-6 h-6 lg:w-7 lg:h-7" />,
+  PenTool: <PenTool className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Rocket: <Rocket className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Settings: <Settings className="w-6 h-6 lg:w-7 lg:h-7" />,
+  TrendingUp: <TrendingUp className="w-6 h-6 lg:w-7 lg:h-7" />,
 };
 
 function CardContent({ card, index, total }: { card: StackedCard; index: number; total: number }) {
   return (
-    <div className="flex flex-col lg:flex-row w-full h-full items-stretch overflow-hidden">
-      {/* Image Side */}
-      <div className={cn(
-        "w-full lg:w-1/2 relative h-[250px] sm:h-[350px] lg:h-full overflow-hidden",
-        index % 2 !== 0 ? "lg:order-last" : ""
-      )}>
+    <div className="flex flex-col md:flex-row w-full h-full items-stretch overflow-hidden p-4 sm:p-6 md:p-8 lg:p-10">
+      {/* Content Side */}
+      <div className="w-full md:w-[48%] flex flex-col justify-center items-start md:pr-6 lg:pr-8 relative z-10">
+        {/* Icon */}
+        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-blue dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
+          {IconMap[card.icon]}
+        </div>
+
+        {/* Title */}
+        <h5 className="text-lg sm:text-2xl md:text-[28px] lg:text-[36px] font-bold font-sans text-foreground mb-1.5 sm:mb-2 md:mb-3 tracking-tight leading-[1.1] sm:leading-tight">
+          {card.title}
+        </h5>
+
+        {/* Description */}
+        <p className="text-xs sm:text-sm md:text-[14px] lg:text-[16px] text-muted-foreground leading-relaxed max-w-[480px] mb-3 sm:mb-4 md:mb-6">
+          {card.text}
+        </p>
+
+        {/* Action Button */}
+        <Button asChild className="btn-primary h-auto group px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full shrink-0">
+          <a href="#contact-section">
+            {card.button}
+            <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </Button>
+      </div>
+
+      {/* Image Side (Inset) */}
+      <div className="w-full md:w-[52%] relative h-[140px] xs:h-[180px] sm:h-[240px] md:h-auto md:min-h-[220px] overflow-hidden mt-4 md:mt-0 rounded-[1rem] sm:rounded-[1.25rem] md:rounded-[1.5rem] lg:rounded-[2rem] shadow-sm shrink-0">
         <img
           loading="lazy"
           className="w-full h-full object-cover"
           src={card.img}
           alt={card.title}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
-        {/* Step Number Badge */}
-        {/* <div className="absolute top-6 left-6 lg:top-10 lg:left-10 w-12 h-12 lg:w-16 lg:h-16 bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/20">
-          <span className="text-white font-serif font-bold text-lg lg:text-2xl">{String(index + 1).padStart(2, '0')}</span>
-        </div> */}
-      </div>
-
-      {/* Content Side */}
-      <div className={cn(
-        "w-full lg:w-1/2 p-6 sm:p-8 lg:p-16 xl:p-20 flex flex-col justify-center items-start bg-card relative z-10 transition-colors duration-500",
-        index % 2 !== 0 ? "lg:order-first" : ""
-      )}>
-        {/* Icon */}
-        <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-brand-blue/5 rounded-2xl text-brand-blue">
-          {IconMap[card.icon]}
-        </div>
-
-        {/* Title */}
-        <h5 className="text-2xl sm:text-3xl lg:text-5xl font-bold font-serif text-foreground mb-4 sm:mb-6 tracking-tighter">
-          {card.title}
-        </h5>
-
-        {/* Description */}
-        <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed mb-6 sm:mb-8 max-w-full lg:max-w-[480px]">
-          {card.text}
-        </p>
-
-        {/* Features */}
-        {card.features && card.features.length > 0 && (
-          <div className="grid grid-cols-1 gap-2 mb-8">
-            {card.features.map((feature, idx) => (
-              <div key={idx} className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></div>
-                <p className="text-foreground/80 font-bold text-sm tracking-tight">{feature}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* CTA */}
-        <div className="pb-6 sm:pb-8 lg:pb-0">
-          <Button asChild className="btn-primary h-auto group">
-            <a href="#contact-section">
-              {card.button}
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </Button>
-        </div>
-
-        {/* Progress indicator */}
-      {/*   <div className="hidden lg:flex items-center gap-2 mt-8 pt-6 border-t border-border/10 w-full">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
-          <div className="flex-1 h-[2px] bg-border/20 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-brand-blue rounded-full transition-all duration-700"
-              style={{ width: `${((index + 1) / total) * 100}%` }}
-            ></div>
-          </div>
-        </div> */}
       </div>
     </div>
   );
@@ -144,14 +104,15 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
     const cardEls = Array.from(container.querySelectorAll('.stacked-card')) as HTMLElement[];
     if (!cardEls.length) return;
 
-    const slideHeight = window.innerHeight - HEADER_HEIGHT;
-    container.style.height = `${slideHeight}px`;
+    const cardHeight = 480;
+    const STACK_OFFSET = 24; // Stacking vertical gap
+    const containerHeight = cardHeight + (cardEls.length - 1) * STACK_OFFSET + 80;
 
-    const STACK_OFFSET = 24; // Reduced gap for a tighter stack
+    container.style.height = `${containerHeight}px`;
 
     // Position all cards absolutely stacked
     cardEls.forEach((card, i) => {
-      card.style.height = `${slideHeight}px`;
+      card.style.height = `${cardHeight}px`;
       card.style.position = 'absolute';
       card.style.top = '0';
       card.style.left = '0';
@@ -160,13 +121,13 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       card.style.transformOrigin = 'top center'; // Crucial for top edge alignment
       
       if (i > 0) {
-        gsap.set(card, { y: slideHeight });
+        gsap.set(card, { y: containerHeight });
       } else {
         gsap.set(card, { y: 0 });
       }
     });
 
-    const totalScroll = slideHeight * (cardEls.length - 1);
+    const totalScroll = cardHeight * (cardEls.length - 1);
 
     const st = ScrollTrigger.create({
       trigger: container,
@@ -193,7 +154,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
           
           if (i > 0) {
             const targetY = i * STACK_OFFSET;
-            const currentY = slideHeight - (slideHeight - targetY) * slideProgress;
+            const currentY = containerHeight - (containerHeight - targetY) * slideProgress;
             gsap.set(card, { y: currentY });
           }
 
@@ -201,11 +162,11 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
           // How many cards have been stacked ON TOP of this card i?
           const stackProgress = Math.max(0, progress * (cardEls.length - 1) - i);
           
-          if (slideProgress > 0) { // Only dim/blur if it's already on screen
+          if (slideProgress > 0) { // Only dim/blur/scale if it's already on screen
             gsap.set(card, {
               transformOrigin: "50% 0%",
-              scale: 1, // Keep widths completely equal, no pyramid shrinking
-              filter: `brightness(${1 - stackProgress * 0.15}) blur(${stackProgress * 2}px)`,
+              scale: 1 - stackProgress * 0.025, // Staggered scale down for depth
+              filter: `brightness(${1 - stackProgress * 0.1}) blur(${stackProgress * 1.5}px)`,
             });
           }
         });
@@ -213,11 +174,6 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
     });
 
     const handleResize = () => {
-      const newHeight = window.innerHeight - HEADER_HEIGHT;
-      container.style.height = `${newHeight}px`;
-      cardEls.forEach((card) => {
-        card.style.height = `${newHeight}px`;
-      });
       st.refresh();
     };
 
@@ -236,11 +192,6 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
         card.style.width = '';
         card.style.zIndex = '';
         card.style.transformOrigin = '';
-
-        card.style.top = '';
-        card.style.left = '';
-        card.style.width = '';
-        card.style.zIndex = '';
         gsap.set(card, { clearProps: 'all' });
       });
     };
@@ -255,50 +206,40 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
         {/* Cards */}
         <div ref={sectionRef} className="w-full">
           {isMobile === null ? null : isMobile ? (
-            /* Mobile: Swiper Carousel */
-            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-card shadow-xl border border-border/50">
-              <Swiper
-                modules={[Pagination, Autoplay]}
-                pagination={{ clickable: true }}
-                autoplay={{ delay: 4000, disableOnInteraction: false }}
-                autoHeight={true}
-                spaceBetween={30}
-                className="pb-14"
-              >
-                {cards.map((card, i) => (
-                  <SwiperSlide key={card.title}>
+            /* Mobile/Tablet/Responsive/Fold: CSS Sticky Stack matching Marssys */
+            <div className="flex flex-col gap-4 sm:gap-6 md:gap-8 w-full pb-12">
+              {cards.map((card, i) => {
+                const stickyTop = 64 + i * 24; // Ultra-compact tab offset step for screen-height safety
+                return (
+                  <div
+                    key={card.title}
+                    style={{
+                      position: 'sticky',
+                      top: `${stickyTop}px`,
+                      zIndex: i + 10,
+                    }}
+                    className="w-full overflow-hidden rounded-[20px] sm:rounded-[32px] bg-card border border-border/50 shadow-[0_12px_24px_-6px_rgba(0,0,0,0.08)] transition-all duration-350 ease-out hover:scale-[1.005] hover:border-brand-blue/30 dark:hover:border-brand-lime/30 active:scale-[0.995]"
+                  >
                     <CardContent card={card} index={i} total={cards.length} />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
+                  </div>
+                );
+              })}
             </div>
           ) : (
-            /* Desktop: Stacked card animation */
-            <div className="stacked-container relative overflow-hidden rounded-[48px] bg-card border border-border/50 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]">
+            /* Desktop: GSAP Stacked Card Animation */
+            <div className="stacked-container relative overflow-hidden rounded-[48px]">
               {cards.map((card, i) => (
                 <div
                   key={card.title}
-                  className="stacked-card w-full overflow-hidden rounded-[48px] bg-card border border-border/20 shadow-2xl"
+                  className="stacked-card w-full overflow-hidden rounded-[48px] bg-card border border-border/50 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)]"
                 >
                   <CardContent card={card} index={i} total={cards.length} />
                 </div>
               ))}
-
-              {/* Pagination dots */}
-              <div className="absolute left-10 bottom-10 flex items-center gap-3 z-[100]">
-                {cards.map((card, i) => (
-                  <div
-                    key={`dot-${card.title}`}
-                    className={cn(
-                      "h-1.5 rounded-full transition-all duration-500",
-                      activeIndex === i ? "bg-brand-blue w-12" : "bg-foreground/20 w-4"
-                    )}
-                  />
-                ))}
-              </div>
             </div>
           )}
         </div>
+
       </div>
     </div>
   );
