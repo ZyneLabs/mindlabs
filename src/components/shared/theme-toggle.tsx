@@ -7,17 +7,41 @@ import { Button } from '@/components/ui';
 import { cn } from '@/core/lib/utils';
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        className={cn("rounded-full w-10 h-10 flex items-center justify-center text-foreground/80 hover:text-foreground", className)}
+        disabled
+      >
+        <Moon className="h-[1.25rem] w-[1.25rem] shrink-0 opacity-50" />
+        <span className="sr-only">Toggle theme</span>
+      </Button>
+    );
+  }
+
+  const isDark = resolvedTheme === 'dark';
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      className={cn("rounded-full w-10 h-10", className)}
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      className={cn("rounded-full w-10 h-10 flex items-center justify-center text-foreground/80 hover:text-foreground transition-colors duration-200", className)}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
     >
-      <Sun className="h-[1.5rem] w-[1.5rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-[1.5rem] w-[1.5rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+      {isDark ? (
+        <Sun className="h-[1.25rem] w-[1.25rem] shrink-0 text-brand-lime transition-transform duration-300 hover:rotate-45" />
+      ) : (
+        <Moon className="h-[1.25rem] w-[1.25rem] shrink-0 text-brand-blue transition-transform duration-300 hover:-rotate-12" />
+      )}
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
