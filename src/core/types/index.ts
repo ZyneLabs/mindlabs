@@ -28,12 +28,14 @@ export interface Testimonial {
 
 export interface Partner {
   name: string;
-  logo: string;
+  domain: string;
+  logo?: string;
 }
 
 export interface Client {
   name: string;
-  logo: string;
+  domain: string;
+  logo?: string;
 }
 
 export interface StackedCard {

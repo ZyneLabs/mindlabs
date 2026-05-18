@@ -309,34 +309,67 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
 ];
 
 export const PARTNERS: import('../types').Partner[] = [
-  { name: 'Epson', logo: 'https://mindlabs-me.com/galimg/05082021041058Epson_logo_.png' },
-  { name: 'Huawei', logo: 'https://mindlabs-me.com/galimg/05082021041152Huawei-Logo.png' },
-  { name: 'SonicWall', logo: 'https://mindlabs-me.com/galimg/18072021111820sonic.jpg' },
-  { name: 'Fortinet', logo: 'https://mindlabs-me.com/galimg/18072021111840fortinetlogo.jpg' },
-  { name: 'ESET', logo: 'https://mindlabs-me.com/galimg/18072021111857esetlogo.jpg' },
-  { name: 'Lenovo', logo: 'https://mindlabs-me.com/galimg/18072021111914lenovologo.jpg' },
-  { name: 'Veeam', logo: 'https://mindlabs-me.com/galimg/18072021111927veeamlogo.jpg' },
-  { name: 'Skolaro', logo: 'https://mindlabs-me.com/galimg/18072021111946skolarologo.jpg' },
-  { name: 'Honeywell', logo: 'https://mindlabs-me.com/galimg/18072021112013honey-well.jpg' },
-  { name: 'Zebra', logo: 'https://mindlabs-me.com/galimg/18072021112025zebra.jpg' },
+  // Cybersecurity
+  { name: 'Fortinet', domain: 'fortinet.com' },
+  { name: 'SonicWall', domain: 'sonicwall.com' },
+  { name: 'ESET', domain: 'eset.com' },
+  { name: 'SentinelOne', domain: 'sentinelone.com' },
+  { name: 'WatchGuard', domain: 'watchguard.com' },
+  { name: 'Trend Micro', domain: 'trendmicro.com' },
+  { name: 'Sophos', domain: 'sophos.com' },
+  { name: 'ZeroFOX', domain: 'zerofox.com' },
+  { name: 'Cloudmon', domain: 'cloudmon' },
+  { name: 'BluSapphire', domain: 'blusapphire.com' },
+
+  // Infrastructure & Cloud
+  { name: 'Huawei', domain: 'huawei.com' },
+  { name: 'Dell Technologies', domain: 'dell.com' },
+  { name: 'HP', domain: 'hp.com' },
+  { name: 'Lenovo', domain: 'lenovo.com' },
+  { name: 'Citrix', domain: 'citrix.com' },
+  { name: 'Veeam', domain: 'veeam.com' },
+  { name: 'Sangfor', domain: 'sangfor.com' },
+
+  // Networking
+  { name: 'Cisco', domain: 'cisco.com' },
+  { name: 'TP-Link', domain: 'tp-link.com' },
+
+  // Hardware & End User Computing
+  { name: 'ASUS', domain: 'asus.com' },
+  { name: 'Acer', domain: 'acer.com' },
+  { name: 'Samsung', domain: 'samsung.com' },
+  { name: 'LG', domain: 'lg.com' },
+  { name: 'Epson', domain: 'epson.com' },
+  { name: 'Zebra', domain: 'zebra.com' },
+  { name: 'SUNMI', domain: 'sunmi.com' },
+
+  // ELV, Collaboration & Audio Visual
+  { name: 'Crestron', domain: 'crestron.com' },
+  { name: 'Extron', domain: 'extron.com' },
+  { name: 'Shure', domain: 'shure.com' },
+  { name: 'Bose', domain: 'bose.com' },
+  { name: 'Fohhn', domain: 'fohhn' },
+  { name: 'ClearOne', domain: 'clearone.com' },
+  { name: 'Yealink', domain: 'yealink.com' },
+  { name: 'Logitech', domain: 'logitech.com' },
+  { name: 'ZKTeco', domain: 'zkteco.com' },
+  { name: 'Hikvision', domain: 'hikvision.com' },
+
+  // AI & Automation
+  { name: 'Microsoft', domain: 'microsoft.com' },
+  { name: 'Google', domain: 'google.com' },
+  { name: 'Anthropic', domain: 'anthropic.com' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [
-  { name: 'Client 1', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d95daf130e42903d6b7_Marssys_Logo2.avif' },
-  { name: 'Client 2', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d996e8147656fe2eb30_Marssys_Logo6.avif' },
-  { name: 'Client 3', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d96099ae70015e73c40_Marssys_Logo12.avif' },
-  { name: 'Client 4', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d959c39a586696d33d4_Marssys_Logo9.avif' },
-  { name: 'Client 5', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9b6e8147656fe2ec90_Marssys_Logo17.avif' },
-  { name: 'Client 6', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d96f58f0af212b6fcaf_Marssys_Logo11.avif' },
-  { name: 'Client 7', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d98bdb58fa5b11977f2_Marssys_Logo3.avif' },
-  { name: 'Client 8', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9b9abfc598110fc0c2_Marssys_Logo18.avif' },
-  { name: 'Client 9', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9bd98fff7fb4388d29_Marssys_Logo14.avif' },
-  { name: 'Client 10', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d99478d21dacd357237_Marssys_Logo10.avif' },
-  { name: 'Client 11', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9970167da36f9fb629_Marssys_Logo7.avif' },
-  { name: 'Client 12', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d991612da9029a37aa3_Marssys_Logo8.avif' },
-  { name: 'Client 13', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d98cbdf58de49aeb0cd_Marssys_Logo.avif' },
-  { name: 'Client 14', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9870167da36f9fb597_Marssys_Logo19.avif' },
-  { name: 'Client 15', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d962ec0178a45447a7a_Marssys_Logo5.avif' },
-  { name: 'Client 16', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d9610d0a2a59e6e5690_Marssys_Logo15.avif' },
-  { name: 'Client 17', logo: 'https://cdn.prod.website-files.com/6729eae0154a20ef2bdc33de/679b5d956e8147656fe2e355_Marssys_Logo4.avif' },
+  { name: 'Dubai World Trade Centre', domain: 'dwtc.com' },
+  { name: 'Government of Dubai', domain: 'dubai.ae' },
+  { name: 'RTA (Roads and Transport Authority)', domain: 'rta.ae' },
+  { name: 'Sharjah Museums Authority', domain: 'sharjahmuseums.ae' },
+  { name: 'Danube Group', domain: 'aldanube.com' },
+  { name: 'Arada', domain: 'arada.com' },
+  { name: 'Kitopi', domain: 'kitopi.com' },
+  { name: 'American-Kuwait Food Co.', domain: 'americana-group.com' },
+  { name: 'Thumbay Hospital', domain: 'thumbayhospital.com' },
+  { name: 'Brands For Less', domain: 'brandsforless.ae' },
 ];

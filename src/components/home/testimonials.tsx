@@ -33,24 +33,24 @@ export default function Testimonials() {
             <SwiperSlide key={item.id}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                 <div className="lg:col-span-7">
-                  <div className="text-brand-lime mb-10 opacity-30">
-                    <svg width="80" height="60" viewBox="0 0 64 48" fill="none">
+                  <div className="text-brand-lime mb-6 opacity-30">
+                    <svg width="48" height="36" viewBox="0 0 64 48" fill="none">
                       <path d="M18.6667 0C8.35533 0 0 8.35533 0 18.6667V48H26.6667V21.3333H10.6667C10.6667 16.9152 14.2485 13.3333 18.6667 13.3333V0ZM56 0C45.6887 0 37.3333 8.35533 37.3333 18.6667V48H64V21.3333H48C48 16.9152 51.5818 13.3333 56 13.3333V0Z" fill="currentColor"/>
                     </svg>
                   </div>
-                  <h4 className="text-3xl lg:text-5xl font-bold font-serif leading-[1.2] text-foreground italic mb-12 tracking-tight">
+                  <h4 className="text-2xl lg:text-3xl font-bold font-serif leading-[1.3] text-foreground italic mb-8 tracking-tight">
                     {item.quote}
                   </h4>
-                  <div className="flex items-center gap-6 border-l-2 border-brand-blue pl-8">
+                  <div className="flex items-center gap-6 border-l-2 border-brand-blue pl-6">
                      <div>
-                        <p className="text-2xl font-bold text-foreground mb-1">{item.author}</p>
-                        <p className="text-lg text-muted-foreground font-medium">{item.role} <span className="mx-2 text-brand-blue">•</span> {item.company}</p>
+                        <p className="text-xl font-bold text-foreground mb-1">{item.author}</p>
+                        <p className="text-base text-muted-foreground font-medium">{item.role} <span className="mx-2 text-brand-blue">•</span> {item.company}</p>
                      </div>
                   </div>
                 </div>
                 
-                <div className="lg:col-span-5 relative">
-                  <div className="relative rounded-[56px] overflow-hidden border border-border/10 aspect-[4/5] shadow-3xl bg-muted/50">
+                <div className="lg:col-span-5 relative w-full">
+                  <div className="relative rounded-[40px] overflow-hidden border border-border/10 aspect-[4/3] md:aspect-square lg:max-h-[380px] mx-auto w-full max-w-[450px] shadow-3xl bg-muted/50">
                     <img 
                       src={item.image} 
                       alt={item.author} 
