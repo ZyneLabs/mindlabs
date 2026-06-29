@@ -68,7 +68,7 @@ export default function Footer() {
               <h4 className="text-foreground font-bold mb-8 text-lg tracking-tight">Expertise</h4>
               <ul className="flex flex-col gap-4">
                 <li><Link href="/services" className="text-muted-foreground hover:text-brand-lime transition-colors">Services</Link></li>
-                <li><Link href="/#features" onClick={(e) => handleHashClick(e, '#features')} className="text-muted-foreground hover:text-brand-lime transition-colors">Industries</Link></li>
+                <li><Link href="/industries" className="text-muted-foreground hover:text-brand-lime transition-colors">Industries</Link></li>
                 <li><Link href="/#about-section" onClick={(e) => handleHashClick(e, '#about-section')} className="text-muted-foreground hover:text-brand-lime transition-colors">About Us</Link></li>
               </ul>
             </div>
