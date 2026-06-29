@@ -62,6 +62,10 @@ const FeatureCard = ({
 );
 
 export default function Features() {
+  const educationIndustry = INDUSTRIES.find((ind) => ind.slug === "education");
+  const otherIndustries = INDUSTRIES.filter((ind) => ind.slug !== "education");
+  const orderedIndustries = educationIndustry ? [educationIndustry, ...otherIndustries] : INDUSTRIES;
+
   return (
     <section className="bg-muted py-16 lg:py-24 transition-colors duration-500" id="features">
       <div className="mx-auto max-w-[1248px] px-5">
@@ -90,7 +94,7 @@ export default function Features() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {INDUSTRIES.map((industry, index) => (
+          {orderedIndustries.map((industry, index) => (
             <FeatureCard
               key={industry.slug}
               title={industry.title}

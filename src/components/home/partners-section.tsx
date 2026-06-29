@@ -28,6 +28,7 @@ export default function PartnersSection() {
 
   // Double items for seamless marquee loop
   const marqueeItems = [...PARTNERS, ...PARTNERS];
+  const marqueeItemsReversed = [...PARTNERS].reverse().concat([...PARTNERS].reverse());
 
   return (
     <section
@@ -66,13 +67,33 @@ export default function PartnersSection() {
         <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
         <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
 
+        {/* Row 1 — scrolls left */}
         <div 
-          className="flex w-max animate-marquee-left will-change-transform hover:[animation-play-state:paused] items-center"
+          className="flex w-max animate-marquee-left will-change-transform hover:[animation-play-state:paused] items-center mb-6 md:mb-10"
           style={{ animationDuration: `${marqueeItems.length * 1.5}s` }}
         >
           {marqueeItems.map((partner, index) => (
             <div
-              key={`partner-${index}`}
+              key={`row1-${index}`}
+              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
+            >
+              <CompanyLogo
+                domain={partner.domain}
+                name={partner.name}
+                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Row 2 — scrolls right */}
+        <div 
+          className="flex w-max animate-marquee-right will-change-transform hover:[animation-play-state:paused] items-center"
+          style={{ animationDuration: `${marqueeItemsReversed.length * 1.5}s` }}
+        >
+          {marqueeItemsReversed.map((partner, index) => (
+            <div
+              key={`row2-${index}`}
               className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
             >
               <CompanyLogo
