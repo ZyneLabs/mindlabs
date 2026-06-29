@@ -1,0 +1,73 @@
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { Industry } from '@/core/types';
+import { cn } from '@/core/lib/utils';
+
+interface IndustryCardProps {
+  industry: Industry;
+  index: number;
+}
+
+export default function IndustryCard({ industry, index }: IndustryCardProps) {
+  return (
+    <Link
+      href={`/industries/${industry.slug}`}
+      className={cn(
+        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card",
+        index === 0 ? "lg:col-span-8" :
+        index === 1 ? "lg:col-span-4" :
+        index % 3 === 0 ? "lg:col-span-4" :
+        "lg:col-span-4"
+      )}
+    >
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0 rounded-[2rem] overflow-hidden">
+        <img
+          src={industry.image}
+          alt={industry.title}
+          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-30 group-hover:opacity-50 grayscale group-hover:grayscale-0"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+      </div>
+
+      {/* Content Layer */}
+      <div className="relative h-full p-10 flex flex-col z-10 justify-between">
+        <div>
+          <div className="flex items-end justify-end mb-10 w-full">
+            <div className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
+              <ArrowUpRight className="w-6 h-6" />
+            </div>
+          </div>
+
+          <h3 className={cn(
+            "font-bold text-foreground mb-6 tracking-tight leading-[1.05] text-3xl",
+            index === 0 ? " lg:text-8xl" : " lg:text-4xl"
+          )}>
+            {industry.title.split(' — ')[0]}
+          </h3>
+
+          <p className="text-muted-foreground text-lg lg:text-xl leading-relaxed max-w-[500px] group-hover:text-foreground transition-colors">
+            {industry.description}
+          </p>
+        </div>
+
+        <div className="mt-auto pt-3">
+          <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
+            {industry.features.slice(0, 4).map((feature, i) => (
+              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground border border-border px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/30 transition-all bg-muted/50">
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex items-center gap-4 text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px]">
+            <span className="w-10 h-[1px] bg-brand-lime/20 group-hover:w-24 transition-all duration-700"></span>
+            <span>Explore Industry</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hover Glow */}
+      <div className="absolute inset-0 bg-brand-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+    </Link>
+  );
+}
