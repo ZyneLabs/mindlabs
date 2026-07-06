@@ -85,13 +85,13 @@ interface Ring {
 }
 
 const RINGS: Ring[] = [
-  { radius: 100, duration: 20, clockwise: true,  nodeIndices: [0, 1, 2] },
-  { radius: 160, duration: 34, clockwise: false, nodeIndices: [3, 4, 5] },
-  { radius: 220, duration: 50, clockwise: true,  nodeIndices: [6, 7, 8] },
+  { radius: 120, duration: 20, clockwise: true,  nodeIndices: [0, 1, 2] },
+  { radius: 185, duration: 34, clockwise: false, nodeIndices: [3, 4, 5] },
+  { radius: 250, duration: 50, clockwise: true,  nodeIndices: [6, 7, 8] },
 ];
 
-const CENTER = 260; // SVG center coordinate
-const SVG_SIZE = 520;
+const CENTER = 290; // SVG center coordinate
+const SVG_SIZE = 580;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -222,7 +222,7 @@ export default function SolarSystemSection() {
           </div>
 
           {/* ── Right: Solar System ────────────────────────── */}
-          <div className="order-1 lg:order-2 flex items-center justify-center">
+          <div className="order-1 lg:order-2 flex items-center justify-center lg:justify-end">
             <div className="relative w-full max-w-[540px] aspect-square select-none">
 
               {/* SVG Orbital Orrery */}
@@ -263,7 +263,7 @@ export default function SolarSystemSection() {
                 </defs>
 
                 {/* Soft radial background fill */}
-                <circle cx={CENTER} cy={CENTER} r={240} fill="url(#bgGrad)" />
+                <circle cx={CENTER} cy={CENTER} r={270} fill="url(#bgGrad)" />
 
                 {/* ── Dashed orbit paths ── */}
                 {RINGS.map((ring, i) => (
@@ -335,6 +335,20 @@ export default function SolarSystemSection() {
                                   {ind.icon}
                                 </div>
                               </foreignObject>
+                              {/* Label text below node */}
+                              <text
+                                x={cx}
+                                y={cy + r + 14}
+                                textAnchor="middle"
+                                fill={ind.color}
+                                fontSize="8"
+                                fontWeight="700"
+                                letterSpacing="0.08em"
+                                opacity="0.85"
+                                style={{ pointerEvents: 'none' }}
+                              >
+                                {ind.label.toUpperCase()}
+                              </text>
                             </g>
                           </Link>
                         );

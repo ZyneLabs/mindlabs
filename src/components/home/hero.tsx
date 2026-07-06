@@ -77,8 +77,8 @@ const INDUSTRIES = [
 // ─── Orbit Ring Config ────────────────────────────────────────────────────────
 
 const RINGS = [
-  { radius: 105, duration: 18, clockwise: true,  nodes: [0, 1] },      // inner: Healthcare, BFSI
-  { radius: 175, duration: 32, clockwise: false, nodes: [2, 3, 4] },   // outer: Education, Oil&Gas, Aviation
+  { radius: 110, duration: 18, clockwise: true,  nodes: [0, 1] },      // inner: Healthcare, BFSI
+  { radius: 220, duration: 32, clockwise: false, nodes: [2, 3, 4] },   // outer: Education, Oil&Gas, Aviation
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -163,7 +163,7 @@ export default function Hero() {
   }, containerRef);
 
   // Orbital container size (px) — the square that holds the orrery
-  const ORBIT_SIZE = 420;
+  const ORBIT_SIZE = 520;
   const CENTER = ORBIT_SIZE / 2;
 
   return (
@@ -195,7 +195,7 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1 className="hero-enter text-4xl lg:text-6xl xl:text-7xl font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-8">
+            <h1 className="hero-enter text-4xl lg:text-6xl  font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-8">
               Secure Scalable <br />
               <span className="text-brand-blue">Modern IT Solutions</span>
             </h1>
@@ -227,162 +227,221 @@ export default function Hero() {
           </div>
 
           {/* ── RIGHT: Solar System ─────────────────────────────── */}
-          <div className="hero-enter flex flex-col items-center gap-6">
+          <div className="hero-enter flex flex-col items-center lg:items-end gap-6 w-full overflow-visible">
 
-            {/* Orrery — floats on page background, no card wrapper */}
-            <div
-              style={{
-                position: 'relative',
-                width: ORBIT_SIZE,
-                height: ORBIT_SIZE,
-              }}
-            >
-              {/* Subtle radial halo behind rings — works on both themes */}
+            {/* Orrery Wrapper for Responsive Scaling */}
+            <div className="relative w-full h-[280px] [@media(min-width:360px)]:h-[308px] [@media(min-width:390px)]:h-[352px] [@media(min-width:480px)]:h-[425px] sm:h-[476px] lg:h-[560px] lg:flex lg:justify-end overflow-visible select-none">
+              <style>{`
+                .orbit-scale-wrapper {
+                  position: absolute;
+                  left: 50%;
+                  top: 50%;
+                  transform: translate(-50%, -50%) scale(0.5);
+                  transform-origin: center center;
+                  flex-shrink: 0;
+                }
+                @media (min-width: 360px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(-50%, -50%) scale(0.55);
+                  }
+                }
+                @media (min-width: 390px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(-50%, -50%) scale(0.63);
+                  }
+                }
+                @media (min-width: 480px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(-50%, -50%) scale(0.76);
+                  }
+                }
+                @media (min-width: 640px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(-50%, -50%) scale(0.85);
+                  }
+                }
+                @media (min-width: 1024px) {
+                  .orbit-scale-wrapper {
+                    position: relative;
+                    left: auto;
+                    top: auto;
+                    transform: translate(0, 0) scale(1);
+                  }
+                }
+              `}</style>
               <div
+                className="orbit-scale-wrapper relative"
                 style={{
-                  position: 'absolute',
-                  top: CENTER - (RINGS[1].radius + 40),
-                  left: CENTER - (RINGS[1].radius + 40),
-                  width: (RINGS[1].radius + 40) * 2,
-                  height: (RINGS[1].radius + 40) * 2,
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(37,103,232,0.06) 0%, transparent 70%)',
-                  pointerEvents: 'none',
+                  width: ORBIT_SIZE,
+                  height: 560,
                 }}
-              />
-
-              {/* ── Dashed orbit rings (blue-tinted, visible on both themes) ── */}
-              {RINGS.map((ring, i) => (
+              >
+                {/* Subtle radial halo behind rings — works on both themes */}
                 <div
-                  key={`ring-${i}`}
                   style={{
                     position: 'absolute',
-                    top: CENTER - ring.radius,
-                    left: CENTER - ring.radius,
-                    width: ring.radius * 2,
-                    height: ring.radius * 2,
+                    top: CENTER - (RINGS[1].radius + 40),
+                    left: CENTER - (RINGS[1].radius + 40),
+                    width: (RINGS[1].radius + 40) * 2,
+                    height: (RINGS[1].radius + 40) * 2,
                     borderRadius: '50%',
-                    border: '1.5px dashed rgba(37,103,232,0.2)',
-                    boxShadow: `0 0 ${i === 0 ? 16 : 24}px rgba(37,103,232,0.04) inset`,
+                    background: 'radial-gradient(circle, rgba(37,103,232,0.06) 0%, transparent 70%)',
+                    pointerEvents: 'none',
                   }}
                 />
-              ))}
 
-              {/* ── Planet nodes — anchored to center, moved by GSAP ── */}
-              {INDUSTRIES.map((ind, i) => (
-                <Link
-                  key={ind.id}
-                  href={`/industries/${ind.slug}`}
-                  ref={(el) => { nodeRefs.current[i] = el as unknown as HTMLDivElement; }}
-                  style={{
-                    position: 'absolute',
-                    top: CENTER - 26,
-                    left: CENTER - 26,
-                    width: 52,
-                    height: 52,
-                    cursor: 'pointer',
-                    zIndex: 20,
-                  }}
-                >
-                  {/* Outer glow halo */}
+                {/* ── Dashed orbit rings (blue-tinted, visible on both themes) ── */}
+                {RINGS.map((ring, i) => (
                   <div
-                    className="planet-glow"
+                    key={`ring-${i}`}
                     style={{
                       position: 'absolute',
-                      inset: -10,
+                      top: CENTER - ring.radius,
+                      left: CENTER - ring.radius,
+                      width: ring.radius * 2,
+                      height: ring.radius * 2,
                       borderRadius: '50%',
-                      background: `radial-gradient(circle, ${ind.color}40 0%, ${ind.color}00 70%)`,
-                      opacity: 0.35,
+                      border: '1.5px dashed rgba(37,103,232,0.2)',
+                      boxShadow: `0 0 ${i === 0 ? 16 : 24}px rgba(37,103,232,0.04) inset`,
                     }}
                   />
-                  {/* Planet disc — dark bg intentional (like a colored LED badge) */}
-                  <div
+                ))}
+
+                {/* ── Planet nodes — anchored to center, moved by GSAP ── */}
+                {INDUSTRIES.map((ind, i) => (
+                  <Link
+                    key={ind.id}
+                    href={`/industries/${ind.slug}`}
+                    ref={(el) => { nodeRefs.current[i] = el as unknown as HTMLDivElement; }}
                     style={{
-                      position: 'relative',
+                      position: 'absolute',
+                      top: CENTER - 26,
+                      left: CENTER - 26,
                       width: 52,
                       height: 52,
+                      cursor: 'pointer',
+                      zIndex: 20,
+                    }}
+                  >
+                    {/* Outer glow halo */}
+                    <div
+                      className="planet-glow"
+                      style={{
+                        position: 'absolute',
+                        inset: -10,
+                        borderRadius: '50%',
+                        background: `radial-gradient(circle, ${ind.color}40 0%, ${ind.color}00 70%)`,
+                        opacity: 0.35,
+                      }}
+                    />
+                    {/* Planet disc — dark bg intentional (like a colored LED badge) */}
+                    <div
+                      style={{
+                        position: 'relative',
+                        width: 52,
+                        height: 52,
+                        borderRadius: '50%',
+                        background: `linear-gradient(135deg, ${ind.color}18 0%, ${ind.color}08 100%)`,
+                        border: `1.5px solid ${ind.color}`,
+                        boxShadow: `0 0 18px ${ind.color}55, 0 4px 12px rgba(0,0,0,0.15)`,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: ind.color,
+                        backdropFilter: 'blur(4px)',
+                      }}
+                    >
+                      {ind.icon}
+                    </div>
+                    {/* Label below node */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 58,
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        fontSize: 9,
+                        fontWeight: 700,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: ind.color,
+                        whiteSpace: 'nowrap',
+                        opacity: 0.9,
+                        pointerEvents: 'none',
+                      }}
+                    >
+                      {ind.label}
+                    </div>
+                  </Link>
+                ))}
+
+                {/* ── Center group — all elements float together ── */}
+                <div
+                  className="solar-center"
+                  style={{
+                    position: 'absolute',
+                    /* Exact center of orrery container */
+                    top: CENTER,
+                    left: CENTER,
+                    width: 0,
+                    height: 0,
+                    /* Children use negative margins to center on this point */
+                  }}
+                >
+                  {/* Expanding pulse ring */}
+                  <div
+                    className="solar-pulse"
+                    style={{
+                      position: 'absolute',
+                      width: 110,
+                      height: 110,
                       borderRadius: '50%',
-                      background: `linear-gradient(135deg, ${ind.color}18 0%, ${ind.color}08 100%)`,
-                      border: `1.5px solid ${ind.color}`,
-                      boxShadow: `0 0 18px ${ind.color}55, 0 4px 12px rgba(0,0,0,0.15)`,
+                      background: 'radial-gradient(circle, rgba(37,103,232,0.4) 0%, transparent 70%)',
+                      top: -55,
+                      left: -55,
+                    }}
+                  />
+                  {/* Static glow ring */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      width: 90,
+                      height: 90,
+                      borderRadius: '50%',
+                      background: 'rgba(37,103,232,0.1)',
+                      border: '1.5px solid rgba(37,103,232,0.45)',
+                      boxShadow: '0 0 32px rgba(37,103,232,0.3)',
+                      top: -45,
+                      left: -45,
+                    }}
+                  />
+                  {/* Center logo disc */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      width: 72,
+                      height: 72,
+                      borderRadius: '50%',
+                      background: 'linear-gradient(135deg, #1a1a3e 0%, #0d0d24 100%)',
+                      border: '2px solid rgba(37,103,232,0.7)',
+                      boxShadow: '0 0 40px rgba(37,103,232,0.5), inset 0 0 20px rgba(37,103,232,0.12)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: ind.color,
-                      backdropFilter: 'blur(4px)',
+                      top: -36,
+                      left: -36,
                     }}
                   >
-                    {ind.icon}
+                    <Image
+                      src="/logo.png"
+                      alt="MindLabs"
+                      width={46}
+                      height={46}
+                      style={{ width: 46, height: 46, objectFit: 'contain' }}
+                      className="brightness-0 invert"
+                      priority
+                    />
                   </div>
-                </Link>
-              ))}
-
-              {/* ── Center group — all elements float together ── */}
-              <div
-                className="solar-center"
-                style={{
-                  position: 'absolute',
-                  /* Exact center of orrery container */
-                  top: CENTER,
-                  left: CENTER,
-                  width: 0,
-                  height: 0,
-                  /* Children use negative margins to center on this point */
-                }}
-              >
-                {/* Expanding pulse ring */}
-                <div
-                  className="solar-pulse"
-                  style={{
-                    position: 'absolute',
-                    width: 110,
-                    height: 110,
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(37,103,232,0.4) 0%, transparent 70%)',
-                    top: -55,
-                    left: -55,
-                  }}
-                />
-                {/* Static glow ring */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    width: 90,
-                    height: 90,
-                    borderRadius: '50%',
-                    background: 'rgba(37,103,232,0.1)',
-                    border: '1.5px solid rgba(37,103,232,0.45)',
-                    boxShadow: '0 0 32px rgba(37,103,232,0.3)',
-                    top: -45,
-                    left: -45,
-                  }}
-                />
-                {/* Center logo disc */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    width: 72,
-                    height: 72,
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #1a1a3e 0%, #0d0d24 100%)',
-                    border: '2px solid rgba(37,103,232,0.7)',
-                    boxShadow: '0 0 40px rgba(37,103,232,0.5), inset 0 0 20px rgba(37,103,232,0.12)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    top: -36,
-                    left: -36,
-                  }}
-                >
-                  <Image
-                    src="/logo.png"
-                    alt="MindLabs"
-                    width={46}
-                    height={46}
-                    style={{ width: 46, height: 46, objectFit: 'contain' }}
-                    className="brightness-0 invert"
-                    priority
-                  />
                 </div>
               </div>
             </div>
