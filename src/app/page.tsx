@@ -8,6 +8,7 @@ import {
   PartnersSection,
   ClientsSection
 } from "@/components/home";
+import { ContactPopup } from "@/components/contact";
 import { HOW_WE_WORK } from "@/core/constants";
 
 export default function Home() {
@@ -41,6 +42,7 @@ export default function Home() {
 
       <ClientsSection />
       <Testimonials />
+      <ContactPopup />
     </>
   );
 }
