@@ -13,10 +13,9 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
     <Link 
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card",
-        index === 0 ? "lg:col-span-8" : 
-        index === 1 ? "lg:col-span-4" :
-        index % 3 === 0 ? "lg:col-span-4" : 
+        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card md:col-span-1",
+        index === 0 || index === 6 ? "lg:col-span-8" : 
+        index === 7 || index === 8 ? "lg:col-span-6" : 
         "lg:col-span-4"
       )}
     >
@@ -41,7 +40,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
 
           <h3 className={cn(
             "font-bold text-foreground mb-6 tracking-tight leading-[1.05] text-3xl",
-            index === 0 ? " lg:text-8xl" : " lg:text-4xl"
+            index === 0 || index === 6 ? "lg:text-6xl xl:text-7xl" : "lg:text-4xl"
           )}>
             {service.title}
           </h3>

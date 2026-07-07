@@ -170,7 +170,7 @@ export default function Hero() {
     <section
       id="hero-section"
       ref={containerRef}
-      className="relative overflow-hidden pt-28 pb-16 lg:pt-48 lg:pb-28 bg-background text-foreground transition-colors duration-500"
+      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-0 lg:pb-0 bg-background text-foreground transition-colors duration-500"
     >
       {/* Ambient background glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -183,7 +183,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="mx-auto max-w-[1248px] px-5 relative z-10">
+      <div className="w-full mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-6 items-center">
 
           {/* ── LEFT: Text ─────────────────────────────────────── */}

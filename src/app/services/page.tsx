@@ -43,7 +43,7 @@ export default function ServicesListPage() {
           <ServiceHero />
 
           {/* Services Grid - Ultra-Premium Bento Layout */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8 reveal">
+          <div className="grid md:grid-cols-3 lg:grid-cols-12 gap-8 reveal">
             {SERVICES.map((service, index) => (
               <ServiceCard key={service.slug} service={service} index={index} />
             ))}
