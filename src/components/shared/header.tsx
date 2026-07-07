@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/core/lib/utils";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const Logo = ({ theme }: { theme?: string }) => {
   const [mounted, setMounted] = useState(false);
@@ -44,6 +45,14 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname === href || pathname.startsWith(href + "/");
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -135,15 +144,20 @@ export default function Header() {
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={cn(
                     "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
-                    currentTheme === 'light'
-                      ? "text-foreground"
-                      : "text-white/80 hover:text-white",
+                    isActive(link.href)
+                      ? currentTheme === 'light'
+                        ? "text-brand-blue"
+                        : "text-brand-lime"
+                      : currentTheme === 'light'
+                        ? "text-foreground hover:text-brand-blue"
+                        : "text-white/80 hover:text-white",
                   )}
                 >
                   {link.name}
                   <span
                     className={cn(
-                      "absolute -bottom-2 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full",
+                      "absolute -bottom-2 left-0 h-0.5 transition-all duration-300 group-hover:w-full",
+                      isActive(link.href) ? "w-full" : "w-0",
                       currentTheme === 'light' ? "bg-brand-blue" : "bg-brand-lime",
                     )}
                   ></span>
@@ -208,7 +222,12 @@ export default function Header() {
                 <Link
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className="text-foreground text-5xl font-bold hover:text-brand-blue dark:hover:text-brand-lime transition-colors duration-300"
+                  className={cn(
+                    "text-5xl font-bold transition-colors duration-300",
+                    isActive(link.href)
+                      ? "text-brand-blue dark:text-brand-lime"
+                      : "text-foreground hover:text-brand-blue dark:hover:text-brand-lime"
+                  )}
                 >
                   {link.name}
                 </Link>
