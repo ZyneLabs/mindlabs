@@ -170,7 +170,7 @@ export default function Hero() {
     <section
       id="hero-section"
       ref={containerRef}
-      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-0 lg:pb-0 bg-background text-foreground transition-colors duration-500"
+      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 bg-background text-foreground transition-colors duration-500"
     >
       {/* Ambient background glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -230,7 +230,7 @@ export default function Hero() {
           <div className="hero-enter flex flex-col items-center lg:items-end gap-6 w-full overflow-visible">
 
             {/* Orrery Wrapper for Responsive Scaling */}
-            <div className="relative w-full h-[280px] [@media(min-width:360px)]:h-[308px] [@media(min-width:390px)]:h-[352px] [@media(min-width:480px)]:h-[425px] sm:h-[476px] lg:h-[448px] xl:h-[504px] 2xl:h-[560px] lg:flex lg:justify-end overflow-visible select-none">
+            <div className="relative w-full h-[280px] [@media(min-width:360px)]:h-[308px] [@media(min-width:390px)]:h-[352px] [@media(min-width:480px)]:h-[425px] sm:h-[476px] lg:h-[420px] xl:h-[504px] 2xl:h-[560px] lg:flex lg:justify-end overflow-visible select-none">
               <style>{`
                 .orbit-scale-wrapper {
                   position: absolute;
@@ -266,7 +266,7 @@ export default function Hero() {
                     right: 0;
                     left: auto;
                     top: 50%;
-                    transform: translate(0, -50%) scale(0.8);
+                    transform: translate(0, -50%) scale(0.75);
                     transform-origin: right center;
                   }
                 }
