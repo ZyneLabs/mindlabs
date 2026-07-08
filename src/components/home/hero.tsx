@@ -230,7 +230,7 @@ export default function Hero() {
           <div className="hero-enter flex flex-col items-center lg:items-end gap-6 w-full overflow-visible">
 
             {/* Orrery Wrapper for Responsive Scaling */}
-            <div className="relative w-full h-[280px] [@media(min-width:360px)]:h-[308px] [@media(min-width:390px)]:h-[352px] [@media(min-width:480px)]:h-[425px] sm:h-[476px] lg:h-[560px] lg:flex lg:justify-end overflow-visible select-none">
+            <div className="relative w-full h-[280px] [@media(min-width:360px)]:h-[308px] [@media(min-width:390px)]:h-[352px] [@media(min-width:480px)]:h-[425px] sm:h-[476px] lg:h-[448px] xl:h-[504px] 2xl:h-[560px] lg:flex lg:justify-end overflow-visible select-none">
               <style>{`
                 .orbit-scale-wrapper {
                   position: absolute;
@@ -262,10 +262,22 @@ export default function Hero() {
                 }
                 @media (min-width: 1024px) {
                   .orbit-scale-wrapper {
-                    position: relative;
+                    position: absolute;
+                    right: 0;
                     left: auto;
-                    top: auto;
-                    transform: translate(0, 0) scale(1);
+                    top: 50%;
+                    transform: translate(0, -50%) scale(0.8);
+                    transform-origin: right center;
+                  }
+                }
+                @media (min-width: 1280px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(0, -50%) scale(0.9);
+                  }
+                }
+                @media (min-width: 1536px) {
+                  .orbit-scale-wrapper {
+                    transform: translate(0, -50%) scale(1);
                   }
                 }
               `}</style>
