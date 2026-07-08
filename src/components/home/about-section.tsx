@@ -10,7 +10,7 @@ export default function AboutSection() {
           <div className="relative order-2 lg:order-1">
              <div className="relative rounded-[2rem] overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] z-[2] border border-border/50">
               <img 
-                src="/images/mission_vision_us_1777468862412.png" 
+                src="/images/mission_vision_us_1777468862412.jpeg" 
                 alt="MindLabs Corporate" 
                 className="w-full h-[500px] lg:h-[700px] object-cover transition-transform duration-1000 hover:scale-105"
               />
