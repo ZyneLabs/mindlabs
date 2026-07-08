@@ -168,56 +168,12 @@ export const SERVICES: Service[] = [
 ];
 
 export const INDUSTRIES: Industry[] = [
-  /* {
-    slug: "government-public-sector",
-    title: "Government & Public Sector",
-    description: "Supporting public entities with high-security compliant digital ecosystems and secure data governance.",
-    image: "/images/govt_public_sector_industry_new_1777473095832.png",
-    details: "We support diverse public entities with tailored IT and cybersecurity solutions that address regulatory frameworks and operational demands.",
-    features: ["Security Compliance", "Digital Governance", "Public Service Portals", "Secure Data Storage"],
-    icon: "Landmark"
-  },
-  {
-    slug: "banking-finance",
-    title: "Banking & Finance",
-    description: "Resilient frameworks designed for the high-stakes modern financial landscape.",
-    image: "/images/banking_finance_industry_new_1777473114043.png",
-    details: "Sector-specific expertise to design compliant, scalable, and secure solutions for real-time financial operations.",
-    features: ["FinTech Security", "Compliance Frameworks", "High-Performance Systems", "Fraud Prevention"],
-    icon: "TrendingUp"
-  },
-  {
-    slug: "corporate-enterprises",
-    title: "Corporate Enterprises",
-    description: "Scalable IT infrastructure and cloud solutions for sustainable organizational growth.",
-    image: "/images/corporate_enterprises_industry_1777472956655.png",
-    details: "Empowering businesses with modern infrastructure that scales with their digital transformation goals.",
-    features: ["Cloud Migration", "Managed IT Services", "Workflow Integration", "Resilient Infrastructure"],
-    icon: "Building2"
-  },
-  {
-    slug: "healthcare",
-    title: "Healthcare",
-    description: "Future-ready technology ecosystems for modern clinical operations and patient data security.",
-    image: "/images/healthcare_education_industry_1777472995743.png",
-    details: "Supporting healthcare providers with secure data management and integrated clinical systems.",
-    features: ["Patient Data Security", "Clinical Workflows", "Telehealth Infrastructure", "Compliance Management"],
-    icon: "HeartPulse"
-  },
-  {
-    slug: "retail-ecommerce",
-    title: "Retail & Ecommerce",
-    description: "Empowering modern retail brands with intelligent automation and customer insights.",
-    image: "/images/retail_ecommerce_industry_new_1777472979277.png",
-    details: "Providing retail-specific technology that bridges physical and digital operations for enhanced customer experiences.",
-    features: ["Omnichannel Security", "Customer Analytics", "Inventory Management", "Digital Transformation"],
-    icon: "ShoppingBag"
-  }, */
+ 
   {
     slug: "healthcare",
     title: "Healthcare — IT, Infrastructure & Cybersecurity Partner",
     description: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector.",
-    image: "/images/healthcare_industry.png",
+    image: "/images/healthcare_industry.jpg",
     details: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector — from bedside to data center.",
     features: [
       "Clinical Mobility",
@@ -232,7 +188,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "bfsi",
     title: "BFSI — IT, Infrastructure & Cybersecurity Partner",
     description: "Engineering resilient, compliant technology for banking, financial services & insurance.",
-    image: "/images/bfsi_industry.png",
+    image: "/images/bfsi_industry.jpg",
     details: "Engineering resilient, compliant technology for banking, financial services & insurance.",
     features: [
       "Regulatory Compliance (PCI-DSS / SWIFT CSP)",
@@ -376,7 +332,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "education",
     title: "Education — IT, Campus Network & Cybersecurity Partner",
     description: "Connecting and protecting campuses, classrooms & student data.",
-    image: "/images/education_industry.png",
+    image: "/images/education_industry.jpg",
     details: "Connecting and protecting campuses, classrooms & student data.",
     icon: "GraduationCap",
     features: [
@@ -521,7 +477,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "oil-gas",
     title: "Oil & Gas — IT, OT & Cybersecurity Partner",
     description: "Securing upstream, midstream & downstream operations end to end.",
-    image: "/images/oil_gas_industry.png",
+    image: "/images/oil_gas_industry.jpg",
     details: "Securing upstream, midstream & downstream operations end to end.",
     features: [
       "IT/OT Convergence & Segmentation",
@@ -665,7 +621,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "aviation-airlines",
     title: "Aviation & Airlines — IT, Infrastructure & Cybersecurity Partner",
     description: "Engineering resilient, compliant, always-on technology for the skies.",
-    image: "/images/aviation_industry.png",
+    image: "/images/aviation_industry.jpg",
     details: "Engineering resilient, compliant, always-on technology for the skies.",
     features: [
       "Multi-Site Network Fabric",
