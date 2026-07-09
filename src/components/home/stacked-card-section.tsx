@@ -198,8 +198,15 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
   }, [isMobile, cards.length]);
 
   return (
-    <div className="bg-background py-8 sm:py-12 lg:py-16 transition-colors duration-500" id={id}>
-      <div className="mx-auto max-w-[1248px] px-5">
+    <div className="bg-background py-8 sm:py-12 lg:py-16 transition-colors duration-500 relative overflow-hidden" id={id}>
+      {/* Ambient gradient mesh */}
+      <div className="gradient-mesh-section">
+        <div className="blob-a" />
+        <div className="blob-b" />
+        <div className="blob-c" />
+      </div>
+      <div className="dot-grid-overlay" />
+      <div className="mx-auto max-w-[1248px] px-5 relative z-[1]">
         {/* Section Header */}
         {header}
 

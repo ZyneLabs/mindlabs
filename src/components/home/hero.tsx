@@ -172,16 +172,15 @@ export default function Hero() {
       ref={containerRef}
       className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 bg-background text-foreground transition-colors duration-500"
     >
-      {/* Ambient background glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full opacity-[0.05] dark:opacity-[0.1]"
-          style={{
-            background: 'radial-gradient(circle, #2567e8 0%, transparent 70%)',
-            transform: 'translate(20%, -15%)',
-          }}
-        />
+      {/* Ambient gradient mesh — multi-tone blobs for a vibrant backdrop */}
+      <div className="gradient-mesh-hero">
+        <div className="blob-1" />
+        <div className="blob-2" />
+        <div className="blob-3" />
+        <div className="blob-4" />
       </div>
+      {/* Subtle dot grid texture */}
+      <div className="dot-grid-overlay" />
 
       <div className="w-full mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-6 items-center">
