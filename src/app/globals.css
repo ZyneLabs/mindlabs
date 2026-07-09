@@ -166,3 +166,131 @@
     scrollbar-width: none;  /* Firefox */
   }
 }
+
+/* ── Ambient Gradient Mesh Backgrounds ────────────────────────────────── */
+/* Outside @layer so Tailwind v4 doesn't tree-shake these.                */
+
+.gradient-mesh-hero {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.gradient-mesh-hero .blob-1 {
+  position: absolute;
+  width: 70%;
+  height: 80%;
+  top: -25%;
+  right: -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.35) 0%, rgba(37,103,232,0.12) 40%, transparent 70%);
+  filter: blur(40px);
+}
+.gradient-mesh-hero .blob-2 {
+  position: absolute;
+  width: 60%;
+  height: 70%;
+  bottom: -30%;
+  left: -15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.28) 0%, rgba(139,92,246,0.08) 40%, transparent 70%);
+  filter: blur(45px);
+}
+.gradient-mesh-hero .blob-3 {
+  position: absolute;
+  width: 45%;
+  height: 55%;
+  top: 20%;
+  left: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(215,232,102,0.18) 0%, rgba(215,232,102,0.05) 40%, transparent 65%);
+  filter: blur(50px);
+}
+.gradient-mesh-hero .blob-4 {
+  position: absolute;
+  width: 40%;
+  height: 45%;
+  top: 0%;
+  left: -5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(34,211,238,0.20) 0%, rgba(34,211,238,0.06) 40%, transparent 65%);
+  filter: blur(45px);
+}
+
+/* Dark mode hero — even punchier */
+.dark .gradient-mesh-hero .blob-1 {
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.40) 0%, rgba(37,103,232,0.12) 40%, transparent 70%);
+}
+.dark .gradient-mesh-hero .blob-2 {
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.32) 0%, rgba(139,92,246,0.10) 40%, transparent 70%);
+}
+.dark .gradient-mesh-hero .blob-3 {
+  background: radial-gradient(ellipse at center, rgba(215,232,102,0.22) 0%, transparent 65%);
+}
+.dark .gradient-mesh-hero .blob-4 {
+  background: radial-gradient(ellipse at center, rgba(34,211,238,0.22) 0%, transparent 65%);
+}
+
+/* Section gradient mesh */
+.gradient-mesh-section {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.gradient-mesh-section .blob-a {
+  position: absolute;
+  width: 55%;
+  height: 65%;
+  top: -20%;
+  right: -15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.22) 0%, rgba(37,103,232,0.06) 40%, transparent 65%);
+  filter: blur(45px);
+}
+.gradient-mesh-section .blob-b {
+  position: absolute;
+  width: 50%;
+  height: 60%;
+  bottom: -20%;
+  left: -15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.18) 0%, rgba(99,102,241,0.05) 40%, transparent 65%);
+  filter: blur(50px);
+}
+.gradient-mesh-section .blob-c {
+  position: absolute;
+  width: 35%;
+  height: 40%;
+  top: 30%;
+  left: 40%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(215,232,102,0.14) 0%, rgba(215,232,102,0.04) 40%, transparent 60%);
+  filter: blur(55px);
+}
+
+/* Dark mode section */
+.dark .gradient-mesh-section .blob-a {
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.28) 0%, rgba(37,103,232,0.08) 40%, transparent 65%);
+}
+.dark .gradient-mesh-section .blob-b {
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.06) 40%, transparent 65%);
+}
+.dark .gradient-mesh-section .blob-c {
+  background: radial-gradient(ellipse at center, rgba(215,232,102,0.16) 0%, transparent 60%);
+}
+
+/* Dot grid overlay for texture */
+.dot-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgba(37,103,232,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .dot-grid-overlay {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+}

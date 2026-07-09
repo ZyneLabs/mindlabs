@@ -36,6 +36,11 @@ export default function PartnersSection() {
       className="bg-background py-14 lg:py-20 overflow-hidden relative transition-colors duration-500"
       id="partners-section"
     >
+      {/* Ambient gradient mesh */}
+      <div className="gradient-mesh-section">
+        <div className="blob-a" />
+        <div className="blob-b" />
+      </div>
       <div className="mx-auto max-w-[1248px] px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Compact header */}
         <div

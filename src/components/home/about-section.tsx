@@ -5,7 +5,13 @@ import { ArrowRight } from 'lucide-react';
 export default function AboutSection() {
   return (
     <section className="py-16 lg:py-24 bg-background transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
-      <div className="mx-auto max-w-[1248px] px-5">
+      {/* Ambient gradient mesh */}
+      <div className="gradient-mesh-section">
+        <div className="blob-a" />
+        <div className="blob-b" />
+        <div className="blob-c" />
+      </div>
+      <div className="mx-auto max-w-[1248px] px-5 relative z-[1]">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="relative order-2 lg:order-1">
              <div className="relative rounded-[2rem] overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] z-[2] border border-border/50">
