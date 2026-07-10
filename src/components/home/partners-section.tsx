@@ -33,7 +33,7 @@ export default function PartnersSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-background py-14 lg:py-20 overflow-hidden relative transition-colors duration-500"
+      className="bg-brand-yellow-faint py-14 lg:py-20 overflow-hidden relative transition-colors duration-500"
       id="partners-section"
     >
       {/* Ambient gradient mesh */}
@@ -69,8 +69,8 @@ export default function PartnersSection() {
         }}
       >
         {/* Edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-brand-yellow-faint to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-brand-yellow-faint to-transparent z-10 pointer-events-none"></div>
 
         {/* Row 1 — scrolls left */}
         <div 

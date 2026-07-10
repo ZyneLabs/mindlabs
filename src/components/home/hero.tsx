@@ -170,7 +170,7 @@ export default function Hero() {
     <section
       id="hero-section"
       ref={containerRef}
-      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 bg-background text-foreground transition-colors duration-500"
+      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 bg-brand-yellow-faint text-foreground transition-colors duration-500"
     >
       {/* Ambient gradient mesh — multi-tone blobs for a vibrant backdrop */}
       <div className="gradient-mesh-hero">

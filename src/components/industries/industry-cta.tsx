@@ -5,7 +5,7 @@ import { Button } from '@/components/ui';
 export default function IndustryCTA() {
   return (
     <div className="mt-32 px-5 reveal">
-      <div className="mx-auto max-w-[1248px] bg-gradient-to-br from-brand-lime/15 to-card rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden border border-border shadow-2xl transition-colors duration-500">
+      <div className="mx-auto max-w-[1248px] bg-gradient-to-br from-brand-lime/15 to-brand-yellow-faint rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden border border-border shadow-2xl transition-colors duration-500">
         <div className="relative z-10">
           <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-8">Don&apos;t see your industry?</h2>
           <p className="text-xl text-muted-foreground mb-12 max-w-[600px] mx-auto leading-relaxed">

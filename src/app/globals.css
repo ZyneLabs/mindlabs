@@ -24,6 +24,7 @@
   --brand-dark: #0c0c20;
   --brand-lime: #2567e8; /* Set to brand blue for readability in light mode as per user update */
   --brand-lime-vibrant: #d7e866; /* Neon lime for dark backgrounds */
+  --brand-yellow-faint: #fefdf0;
 }
 
 .dark {
@@ -44,9 +45,9 @@
   --destructive: #7f1d1d;
   --destructive-foreground: #ffffff;
   --ring: #2567e8;
-
   --brand-lime: #d7e866; /* Original vibrant lime for dark mode */
   --brand-lime-vibrant: #d7e866;
+  --brand-yellow-faint: #0c0c20;
 }
 
 @theme {
@@ -77,6 +78,7 @@
   --color-brand-dark: var(--brand-dark);
   --color-brand-lime: var(--brand-lime);
   --color-brand-lime-vibrant: var(--brand-lime-vibrant);
+  --color-brand-yellow-faint: var(--brand-yellow-faint);
   
   --container-max-width: 1248px;
   
