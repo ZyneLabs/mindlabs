@@ -47,7 +47,7 @@ export default function HealthcareOfferings() {
 
         {/* Accountability Footer Quote */}
         <div className="reveal">
-          <div className="bg-gradient-to-r from-brand-lime/15 to-card rounded-[2rem] p-10 border border-border/80 shadow-inner text-center">
+          <div className="bg-gradient-to-r from-brand-lime/15 to-brand-yellow-faint rounded-[2rem] p-10 border border-border/80 shadow-inner text-center">
             <p className="text-lg lg:text-xl text-foreground font-serif leading-relaxed italic">
               &ldquo;{offeringsFooter}&rdquo;
             </p>

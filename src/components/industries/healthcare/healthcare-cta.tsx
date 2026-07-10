@@ -11,7 +11,7 @@ export default function HealthcareCTA() {
     <section className="py-24 lg:py-32 bg-muted transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
-        <div className="bg-gradient-to-br from-brand-lime/10 via-card to-brand-blue/5 rounded-[3rem] p-10 lg:p-20 relative overflow-hidden border border-border shadow-2xl reveal">
+        <div className="bg-gradient-to-br from-brand-lime/10 via-brand-yellow-faint to-brand-blue/5 rounded-[3rem] p-10 lg:p-20 relative overflow-hidden border border-border shadow-2xl reveal">
           <div className="relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
             
             {/* Contact Details */}
