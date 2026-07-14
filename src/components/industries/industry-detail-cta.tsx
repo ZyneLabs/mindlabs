@@ -9,7 +9,7 @@ interface IndustryDetailCTAProps {
 
 export default function IndustryDetailCTA({ industry }: IndustryDetailCTAProps) {
   return (
-    <section className="py-32 px-5 bg-background transition-colors duration-500">
+    <section className="py-32 px-5 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px]">
         <div className="bg-gradient-to-br from-brand-lime/15 via-muted to-brand-blue/10 rounded-[2rem] p-12 lg:p-20 relative overflow-hidden border border-border shadow-2xl">
           <div className="relative z-10 text-center">

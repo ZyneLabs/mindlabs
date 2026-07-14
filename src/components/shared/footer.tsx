@@ -26,8 +26,8 @@ const Logo = () => {
       className={cn(
         "block max-w-full h-auto transition-all duration-500",
         resolvedTheme === "dark"
-          ? "brightness-0 invert"
-          : "brightness-0 invert-0",
+          ? "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"
+          : "brightness-0 invert-0 group-hover:brightness-100 group-hover:invert-0",
       )}
     />
   );
@@ -60,7 +60,7 @@ export default function Footer() {
           <div className="max-w-[400px]">
             <Link
               href="/"
-              className="inline-block transition-transform hover:scale-105"
+              className="inline-block transition-transform hover:scale-105 group"
             >
               <Logo />
             </Link>

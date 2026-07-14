@@ -170,6 +170,151 @@ export const SERVICES: Service[] = [
 export const INDUSTRIES: Industry[] = [
  
   {
+    slug: "education",
+    title: "Education — IT, Campus Network & Cybersecurity Partner",
+    description: "Connecting and protecting campuses, classrooms & student data.",
+    image: "/images/education_industry.jpg",
+    details: "Connecting and protecting campuses, classrooms & student data.",
+    icon: "GraduationCap",
+    features: [
+      "Campus Network Infrastructure",
+      "Student & Staff Identity Management",
+      "E-Learning Platform Infrastructure",
+      "Digital Classroom & Smart Board Solutions",
+      "Student Data Privacy & Compliance",
+      "Backup & Ransomware Recovery",
+      "Content Filtering & DNS Security",
+      "Device Management (MDM / BYOD)"
+    ],
+    tagline: "Connecting and protecting campuses, classrooms & student data",
+    badges: [
+      "K–12 to Higher-Ed — Scaled solutions for schools, colleges & universities",
+      "Student Data Privacy — Aligned to regional data-protection requirements",
+      "Budget-Conscious — Right-sized licensing & lifecycle models"
+    ],
+    aboutText: [
+      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering campus networking, IT infrastructure, and cybersecurity for schools, colleges, universities, and multi-campus education groups across the region. We help education institutions modernise their digital learning environment while protecting student, staff, and research data.",
+      "Education institutions manage one of the most diverse and high-volume user populations of any sector — students, faculty, administrative staff, and guest devices — often on constrained budgets and lean IT teams. Our approach focuses on resilient, easy-to-manage campus infrastructure and right-sized, prioritised security investment."
+    ],
+    whatWeBring: [
+      "Experience deploying campus-wide and multi-site networks for K–12 schools, colleges and universities",
+      "Pragmatic, budget-aware architecture and licensing recommendations suited to education funding cycles",
+      "OEM-certified engineers across networking, security, data centre, and classroom/end-user computing",
+      "Managed security services scoped to protect student data and support lean in-house IT teams",
+      "Familiarity with the unique BYOD, guest-access, and high-density connectivity demands of campus life"
+    ],
+    whyNeedTitle: "Why Education Needs a Specialised Technology Partner",
+    whyNeedIntro: "Education institutions face a distinct combination of open, high-volume access requirements and growing data-protection obligations:",
+    riskTable: [
+      { driver: "High-density, diverse users", why: "Thousands of student, staff and guest devices connect daily, demanding scalable Wi-Fi and identity controls." },
+      { driver: "BYOD & open access culture", why: "Campuses are inherently open environments, increasing exposure to malware, rogue devices and lateral movement." },
+      { driver: "Student & research data protection", why: "Academic records, health data and research IP require strong access control and data-loss prevention." },
+      { driver: "Ransomware targeting", why: "Education is consistently among the most-targeted sectors for ransomware globally, often due to under-resourced IT security." },
+      { driver: "Lean IT teams & constrained budgets", why: "Many institutions run large estates with comparatively small IT and security teams, increasing the value of managed services." },
+      { driver: "Distributed / multi-campus estates", why: "Schools, faculties and dormitories often span multiple buildings or sites needing consistent policy enforcement." }
+    ],
+    solutionsIntro: "Our recommended stack for education clients, with representative best-fit OEM brands per category:",
+    solutionsTable: [
+      { category: "Campus Networking (LAN/WAN)", useCase: "Resilient connectivity across faculties, dorms & multi-campus estates", brands: "Cisco, Aruba (HPE), Juniper" },
+      { category: "High-Density Campus Wi-Fi", useCase: "Classroom, library & lecture-hall connectivity at scale", brands: "Cisco Meraki, Aruba, Ruckus (CommScope)" },
+      { category: "Data Centre & Compute", useCase: "Hosting for learning management systems (LMS), ERP & research workloads", brands: "Dell Technologies, HPE, Lenovo" },
+      { category: "Storage & Backup/DR", useCase: "Protection for student records, research data & administrative systems", brands: "Dell EMC, NetApp, Veeam, Commvault" },
+      { category: "Virtualization & Cloud / VDI", useCase: "Computer-lab and remote-learning desktop delivery", brands: "VMware (Broadcom), Citrix, Microsoft Azure" },
+      { category: "Classroom & End-User Computing", useCase: "Classroom AV, interactive displays & student/staff devices", brands: "Dell, HP, Lenovo, Promethean, Logitech" },
+      { category: "Unified Communications & Collaboration", useCase: "Hybrid learning, lecture capture & administrative collaboration", brands: "Microsoft Teams, Zoom, Cisco Webex" },
+      { category: "Network Security (Firewall/NGFW)", useCase: "Perimeter protection across open, high-traffic campus networks", brands: "Fortinet, Palo Alto Networks, Sophos" },
+      { category: "Identity & Access (IAM)", useCase: "Single sign-on across LMS, email & administrative systems for students & staff", brands: "Microsoft Entra ID, Okta, Google Workspace Identity" },
+      { category: "Endpoint & Content Filtering", useCase: "Protecting student devices and enforcing safe-browsing policy", brands: "CrowdStrike, Microsoft Defender, Cisco Umbrella, Securly" }
+    ],
+    infraIntro: "Education infrastructure must scale to large, diverse user populations while remaining manageable for lean IT teams and sustainable within institutional budgets. Our recommended approach:",
+    infraSections: [
+      {
+        title: "1. Campus-Wide Network Fabric",
+        items: [
+          "Centrally managed, high-density Wi-Fi across classrooms, libraries, halls and dormitories — Cisco Meraki or Aruba Central",
+          "Segmented VLANs separating student/guest, staff/administrative, and IoT/AV device traffic",
+          "Resilient WAN connectivity between multiple campuses or faculties where applicable"
+        ]
+      },
+      {
+        title: "2. Data Centre, Cloud & Virtual Desktop Infrastructure",
+        items: [
+          "Centralised hosting for LMS, ERP/SIS (student information systems) and research computing workloads",
+          "VDI deployment for computer labs and remote/hybrid learning, reducing endpoint management overhead",
+          "Cloud adoption (Microsoft 365 / Google Workspace + Azure/AWS) to reduce on-premises infrastructure burden"
+        ]
+      },
+      {
+        title: "3. Classroom & End-User Technology",
+        items: [
+          "Standardised, centrally managed classroom devices, interactive displays and lecture-capture systems",
+          "Mobile device management (MDM) for student and staff devices, including BYOD policy enforcement"
+        ]
+      },
+      {
+        title: "4. Business Continuity & Disaster Recovery",
+        items: [
+          "Automated backup for student records, research data and administrative systems",
+          "DR planning to ensure continuity of LMS and examination systems during disruption"
+        ]
+      }
+    ],
+    managedSecurityIntro: "Given typically lean in-house IT security teams, education institutions benefit significantly from managed services that extend coverage without requiring large internal headcount. Our recommended prioritisation:",
+    managedSecurityTable: [
+      { service: "Backup & Ransomware Recovery Readiness", priority: "Critical", why: "Education is among the most ransomware-targeted sectors globally; tested recovery capability is the highest-priority control." },
+      { service: "SOC (Security Operations Centre)", priority: "Critical", why: "24/7 monitoring compensates for typically small in-house security teams, covering LMS, ERP and campus network activity." },
+      { service: "IAM (Identity & Access Management)", priority: "Critical", why: "Single sign-on and lifecycle management across the high-churn student/staff population (enrolments, graduations, staff turnover)." },
+      { service: "Email & Anti-Phishing Protection", priority: "Critical", why: "Phishing remains the leading initial-access vector for ransomware incidents against schools and universities." },
+      { service: "Content Filtering & DNS Security", priority: "High", why: "Enforces safe-browsing and duty-of-care obligations for student internet access, particularly for K–12." },
+      { service: "SIEM", priority: "High", why: "Centralised log visibility across campus network, LMS and administrative systems to support the SOC's detection capability." },
+      { service: "NAC (Network Access Control)", priority: "High", why: "Manages the high volume of BYOD, guest and IoT/AV devices connecting to open campus networks." },
+      { service: "VAPT (Vulnerability Assessment & Penetration Testing)", priority: "High", why: "Periodic testing of student portals, LMS and administrative systems, often required for funding or accreditation." },
+      { service: "PAM (Privileged Access Management)", priority: "Medium", why: "Protects administrative access to SIS, ERP and research systems from compromised credentials." },
+      { service: "WAF (Web Application Firewall)", priority: "Medium", why: "Protects student/parent portals, application and admissions systems from web-based attacks." },
+      { service: "DLP (Data Loss Prevention)", priority: "Medium", why: "Protects student records, exam content and research data from accidental or malicious exfiltration." }
+    ],
+    approachIntro: "Given typical budget cycles and lean IT teams in education, we recommend a phased programme that prioritises the highest-impact, most cost-effective protections first:",
+    approach: [
+      {
+        phase: "Phase 1 (0–3 months) — Foundational Protection",
+        items: [
+          "Deploy or validate backup and recovery for student records, LMS and administrative systems, with a tested restore process",
+          "Roll out email security and anti-phishing protection given its outsized role in ransomware incidents",
+          "Baseline VAPT on student/parent portals and admissions systems"
+        ]
+      },
+      {
+        phase: "Phase 2 (3–6 months) — Identity & Network Hardening",
+        items: [
+          "Implement IAM with single sign-on across LMS, email and administrative systems, automating enrolment/graduation lifecycle changes",
+          "Deploy NAC and network segmentation to manage BYOD, guest and IoT/AV devices safely",
+          "Introduce content filtering and DNS security for duty-of-care compliance"
+        ]
+      },
+      {
+        phase: "Phase 3 (6–12 months) — Managed Operations & Maturity",
+        items: [
+          "Transition to 24/7 managed SOC, extending coverage beyond in-house team capacity",
+          "Implement PAM for administrative and research-system access",
+          "Establish a recurring VAPT cycle aligned to accreditation or funding-body requirements"
+        ]
+      }
+    ],
+    suggestions: [
+      "Lead with backup and email security, not the most advanced tooling: given budget constraints, the highest return for education clients consistently comes from ransomware-recovery readiness and phishing defence.",
+      "Treat managed SOC as a force-multiplier for a small team: rather than competing for security hires, a managed service extends coverage to 24/7 without growing headcount.",
+      "Automate identity lifecycle events: the constant churn of enrolments, graduations and staff turnover makes manual access management one of the largest hidden risks on campus.",
+      "Plan licensing around academic calendars and funding cycles: align procurement and renewal timing with budget approval cycles to avoid coverage gaps."
+    ],
+    whyPartner: [
+      "A single accountable partner across campus networking, infrastructure and managed security",
+      "Pragmatic, budget-aware recommendations suited to institutional funding cycles",
+      "24x7x365 SOC that extends the reach of lean in-house IT teams",
+      "Flexible commercial models: project-based deployment, managed services, or co-managed arrangements"
+    ],
+    ctaText: "Let's discuss a tailored assessment for your institution."
+  },
+  {
     slug: "healthcare",
     title: "Healthcare — IT, Infrastructure & Cybersecurity Partner",
     description: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector.",
@@ -327,151 +472,6 @@ export const INDUSTRIES: Industry[] = [
       "Flexible commercial models: project-based deployment, managed services, or hybrid co-managed arrangements"
     ],
     ctaText: "Let's discuss a tailored compliance and security assessment for your institution."
-  },
-  {
-    slug: "education",
-    title: "Education — IT, Campus Network & Cybersecurity Partner",
-    description: "Connecting and protecting campuses, classrooms & student data.",
-    image: "/images/education_industry.jpg",
-    details: "Connecting and protecting campuses, classrooms & student data.",
-    icon: "GraduationCap",
-    features: [
-      "Campus Network Infrastructure",
-      "Student & Staff Identity Management",
-      "E-Learning Platform Infrastructure",
-      "Digital Classroom & Smart Board Solutions",
-      "Student Data Privacy & Compliance",
-      "Backup & Ransomware Recovery",
-      "Content Filtering & DNS Security",
-      "Device Management (MDM / BYOD)"
-    ],
-    tagline: "Connecting and protecting campuses, classrooms & student data",
-    badges: [
-      "K–12 to Higher-Ed — Scaled solutions for schools, colleges & universities",
-      "Student Data Privacy — Aligned to regional data-protection requirements",
-      "Budget-Conscious — Right-sized licensing & lifecycle models"
-    ],
-    aboutText: [
-      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering campus networking, IT infrastructure, and cybersecurity for schools, colleges, universities, and multi-campus education groups across the region. We help education institutions modernise their digital learning environment while protecting student, staff, and research data.",
-      "Education institutions manage one of the most diverse and high-volume user populations of any sector — students, faculty, administrative staff, and guest devices — often on constrained budgets and lean IT teams. Our approach focuses on resilient, easy-to-manage campus infrastructure and right-sized, prioritised security investment."
-    ],
-    whatWeBring: [
-      "Experience deploying campus-wide and multi-site networks for K–12 schools, colleges and universities",
-      "Pragmatic, budget-aware architecture and licensing recommendations suited to education funding cycles",
-      "OEM-certified engineers across networking, security, data centre, and classroom/end-user computing",
-      "Managed security services scoped to protect student data and support lean in-house IT teams",
-      "Familiarity with the unique BYOD, guest-access, and high-density connectivity demands of campus life"
-    ],
-    whyNeedTitle: "Why Education Needs a Specialised Technology Partner",
-    whyNeedIntro: "Education institutions face a distinct combination of open, high-volume access requirements and growing data-protection obligations:",
-    riskTable: [
-      { driver: "High-density, diverse users", why: "Thousands of student, staff and guest devices connect daily, demanding scalable Wi-Fi and identity controls." },
-      { driver: "BYOD & open access culture", why: "Campuses are inherently open environments, increasing exposure to malware, rogue devices and lateral movement." },
-      { driver: "Student & research data protection", why: "Academic records, health data and research IP require strong access control and data-loss prevention." },
-      { driver: "Ransomware targeting", why: "Education is consistently among the most-targeted sectors for ransomware globally, often due to under-resourced IT security." },
-      { driver: "Lean IT teams & constrained budgets", why: "Many institutions run large estates with comparatively small IT and security teams, increasing the value of managed services." },
-      { driver: "Distributed / multi-campus estates", why: "Schools, faculties and dormitories often span multiple buildings or sites needing consistent policy enforcement." }
-    ],
-    solutionsIntro: "Our recommended stack for education clients, with representative best-fit OEM brands per category:",
-    solutionsTable: [
-      { category: "Campus Networking (LAN/WAN)", useCase: "Resilient connectivity across faculties, dorms & multi-campus estates", brands: "Cisco, Aruba (HPE), Juniper" },
-      { category: "High-Density Campus Wi-Fi", useCase: "Classroom, library & lecture-hall connectivity at scale", brands: "Cisco Meraki, Aruba, Ruckus (CommScope)" },
-      { category: "Data Centre & Compute", useCase: "Hosting for learning management systems (LMS), ERP & research workloads", brands: "Dell Technologies, HPE, Lenovo" },
-      { category: "Storage & Backup/DR", useCase: "Protection for student records, research data & administrative systems", brands: "Dell EMC, NetApp, Veeam, Commvault" },
-      { category: "Virtualization & Cloud / VDI", useCase: "Computer-lab and remote-learning desktop delivery", brands: "VMware (Broadcom), Citrix, Microsoft Azure" },
-      { category: "Classroom & End-User Computing", useCase: "Classroom AV, interactive displays & student/staff devices", brands: "Dell, HP, Lenovo, Promethean, Logitech" },
-      { category: "Unified Communications & Collaboration", useCase: "Hybrid learning, lecture capture & administrative collaboration", brands: "Microsoft Teams, Zoom, Cisco Webex" },
-      { category: "Network Security (Firewall/NGFW)", useCase: "Perimeter protection across open, high-traffic campus networks", brands: "Fortinet, Palo Alto Networks, Sophos" },
-      { category: "Identity & Access (IAM)", useCase: "Single sign-on across LMS, email & administrative systems for students & staff", brands: "Microsoft Entra ID, Okta, Google Workspace Identity" },
-      { category: "Endpoint & Content Filtering", useCase: "Protecting student devices and enforcing safe-browsing policy", brands: "CrowdStrike, Microsoft Defender, Cisco Umbrella, Securly" }
-    ],
-    infraIntro: "Education infrastructure must scale to large, diverse user populations while remaining manageable for lean IT teams and sustainable within institutional budgets. Our recommended approach:",
-    infraSections: [
-      {
-        title: "1. Campus-Wide Network Fabric",
-        items: [
-          "Centrally managed, high-density Wi-Fi across classrooms, libraries, halls and dormitories — Cisco Meraki or Aruba Central",
-          "Segmented VLANs separating student/guest, staff/administrative, and IoT/AV device traffic",
-          "Resilient WAN connectivity between multiple campuses or faculties where applicable"
-        ]
-      },
-      {
-        title: "2. Data Centre, Cloud & Virtual Desktop Infrastructure",
-        items: [
-          "Centralised hosting for LMS, ERP/SIS (student information systems) and research computing workloads",
-          "VDI deployment for computer labs and remote/hybrid learning, reducing endpoint management overhead",
-          "Cloud adoption (Microsoft 365 / Google Workspace + Azure/AWS) to reduce on-premises infrastructure burden"
-        ]
-      },
-      {
-        title: "3. Classroom & End-User Technology",
-        items: [
-          "Standardised, centrally managed classroom devices, interactive displays and lecture-capture systems",
-          "Mobile device management (MDM) for student and staff devices, including BYOD policy enforcement"
-        ]
-      },
-      {
-        title: "4. Business Continuity & Disaster Recovery",
-        items: [
-          "Automated backup for student records, research data and administrative systems",
-          "DR planning to ensure continuity of LMS and examination systems during disruption"
-        ]
-      }
-    ],
-    managedSecurityIntro: "Given typically lean in-house IT security teams, education institutions benefit significantly from managed services that extend coverage without requiring large internal headcount. Our recommended prioritisation:",
-    managedSecurityTable: [
-      { service: "Backup & Ransomware Recovery Readiness", priority: "Critical", why: "Education is among the most ransomware-targeted sectors globally; tested recovery capability is the highest-priority control." },
-      { service: "SOC (Security Operations Centre)", priority: "Critical", why: "24/7 monitoring compensates for typically small in-house security teams, covering LMS, ERP and campus network activity." },
-      { service: "IAM (Identity & Access Management)", priority: "Critical", why: "Single sign-on and lifecycle management across the high-churn student/staff population (enrolments, graduations, staff turnover)." },
-      { service: "Email & Anti-Phishing Protection", priority: "Critical", why: "Phishing remains the leading initial-access vector for ransomware incidents against schools and universities." },
-      { service: "Content Filtering & DNS Security", priority: "High", why: "Enforces safe-browsing and duty-of-care obligations for student internet access, particularly for K–12." },
-      { service: "SIEM", priority: "High", why: "Centralised log visibility across campus network, LMS and administrative systems to support the SOC's detection capability." },
-      { service: "NAC (Network Access Control)", priority: "High", why: "Manages the high volume of BYOD, guest and IoT/AV devices connecting to open campus networks." },
-      { service: "VAPT (Vulnerability Assessment & Penetration Testing)", priority: "High", why: "Periodic testing of student portals, LMS and administrative systems, often required for funding or accreditation." },
-      { service: "PAM (Privileged Access Management)", priority: "Medium", why: "Protects administrative access to SIS, ERP and research systems from compromised credentials." },
-      { service: "WAF (Web Application Firewall)", priority: "Medium", why: "Protects student/parent portals, application and admissions systems from web-based attacks." },
-      { service: "DLP (Data Loss Prevention)", priority: "Medium", why: "Protects student records, exam content and research data from accidental or malicious exfiltration." }
-    ],
-    approachIntro: "Given typical budget cycles and lean IT teams in education, we recommend a phased programme that prioritises the highest-impact, most cost-effective protections first:",
-    approach: [
-      {
-        phase: "Phase 1 (0–3 months) — Foundational Protection",
-        items: [
-          "Deploy or validate backup and recovery for student records, LMS and administrative systems, with a tested restore process",
-          "Roll out email security and anti-phishing protection given its outsized role in ransomware incidents",
-          "Baseline VAPT on student/parent portals and admissions systems"
-        ]
-      },
-      {
-        phase: "Phase 2 (3–6 months) — Identity & Network Hardening",
-        items: [
-          "Implement IAM with single sign-on across LMS, email and administrative systems, automating enrolment/graduation lifecycle changes",
-          "Deploy NAC and network segmentation to manage BYOD, guest and IoT/AV devices safely",
-          "Introduce content filtering and DNS security for duty-of-care compliance"
-        ]
-      },
-      {
-        phase: "Phase 3 (6–12 months) — Managed Operations & Maturity",
-        items: [
-          "Transition to 24/7 managed SOC, extending coverage beyond in-house team capacity",
-          "Implement PAM for administrative and research-system access",
-          "Establish a recurring VAPT cycle aligned to accreditation or funding-body requirements"
-        ]
-      }
-    ],
-    suggestions: [
-      "Lead with backup and email security, not the most advanced tooling: given budget constraints, the highest return for education clients consistently comes from ransomware-recovery readiness and phishing defence.",
-      "Treat managed SOC as a force-multiplier for a small team: rather than competing for security hires, a managed service extends coverage to 24/7 without growing headcount.",
-      "Automate identity lifecycle events: the constant churn of enrolments, graduations and staff turnover makes manual access management one of the largest hidden risks on campus.",
-      "Plan licensing around academic calendars and funding cycles: align procurement and renewal timing with budget approval cycles to avoid coverage gaps."
-    ],
-    whyPartner: [
-      "A single accountable partner across campus networking, infrastructure and managed security",
-      "Pragmatic, budget-aware recommendations suited to institutional funding cycles",
-      "24x7x365 SOC that extends the reach of lean in-house IT teams",
-      "Flexible commercial models: project-based deployment, managed services, or co-managed arrangements"
-    ],
-    ctaText: "Let's discuss a tailored assessment for your institution."
   },
   {
     slug: "oil-gas",

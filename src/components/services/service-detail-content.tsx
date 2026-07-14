@@ -8,7 +8,7 @@ interface ServiceDetailContentProps {
 
 export default function ServiceDetailContent({ service }: ServiceDetailContentProps) {
   return (
-    <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="reveal">

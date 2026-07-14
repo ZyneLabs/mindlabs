@@ -7,7 +7,7 @@ export default function HealthcareFocus() {
   const { focusTitle, focusIntro, focusAreas, focusFooter, whyChooseUs } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         {/* ── Purpose Built Grid ── */}
