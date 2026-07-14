@@ -12,8 +12,10 @@ export default function ImageSection() {
   ];
 
   return (
-    <section className="bg-muted py-12 lg:py-20 relative overflow-hidden transition-colors duration-500">
+    <section className="py-12 lg:py-20 relative overflow-visible transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--color-brand-blue)_0%,_transparent_100%)] opacity-5 pointer-events-none"></div>
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
       
       <div className="mx-auto max-w-[1248px] px-5 mb-20 text-center relative z-10">
         <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-4 block">Our Process</span>

@@ -42,7 +42,7 @@ export const SERVICES: Service[] = [
       "Identity & Access Management",
       "SOC Enablement"
     ],
-    image: "/images/mission_vision_us_1777468862412.png",
+    image: "/images/cyber_security_banner.png",
     detailedContent: "Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust. We offer Vulnerability Assessment & Penetration Testing (VAPT), GRC Framework Implementation, and Red Team & Blue Team Exercises."
   },
   {
@@ -58,7 +58,7 @@ export const SERVICES: Service[] = [
       "Backup & Disaster Recovery",
       "Cloud Migration"
     ],
-    image: "/images/strategic_expertise_us_1777468846673.png",
+    image: "/images/infra_and_cloud_banner.png",
     detailedContent: "We design and implement secure, high-performance infrastructure environments. Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth."
   },
   {
@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
       "Intelligent Analytics",
       "Business Process Automation"
     ],
-    image: "/images/govt_public_sector_industry_new_1777473095832.png",
+    image: "/images/ai_banner.png",
     detailedContent: "By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed and accuracy. Our automation programs are designed to reduce repetitive workloads and minimize errors."
   },
   {
@@ -88,7 +88,7 @@ export const SERVICES: Service[] = [
       "Agile & DevSecOps",
       "Mobile App Development"
     ],
-    image: "/images/corporate_enterprises_industry_1777472956655.png",
+    image: "/images/enterprise_banner.png",
     detailedContent: "We help businesses modernize applications, integrate platforms, and improve digital experiences. From CRM solutions to custom application engineering and MDM."
   },
   {
@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
       "Performance Insights",
       "Data Governance"
     ],
-    image: "/images/retail_ecommerce_industry_new_1777472979277.png",
+    image: "/images/data_intelligence_banner.png",
     detailedContent: "Data is a strategic asset when structured and interpreted correctly. We provide comprehensive data analytics, reporting, and forecasting services."
   },
   {
@@ -118,7 +118,7 @@ export const SERVICES: Service[] = [
       "Secure Remote Access",
       "Employee Experience Platforms"
     ],
-    image: "/images/healthcare_education_industry_1777472995743.png",
+    image: "/images/digital_workspace.png",
     detailedContent: "Enable seamless collaboration and secure access with our modern workplace solutions, including unified communication and virtual meeting platforms."
   },
   {
@@ -133,7 +133,7 @@ export const SERVICES: Service[] = [
       "Managed IT Support",
       "Infrastructure Optimisation"
     ],
-    image: "/images/strategic_expertise_us_1777468846673.png",
+    image: "/images/doc_management_system.png",
     detailedContent: "Our managed services provide proactive oversight and support to ensure your IT operations remain uninterrupted and optimized for peak performance."
   },
   {
@@ -148,7 +148,7 @@ export const SERVICES: Service[] = [
       "Meeting Room Solutions",
       "Networking Equipment"
     ],
-    image: "/images/corporate_enterprises_industry_1777472956655.png",
+    image: "/images/managed_it_and_hardware.png",
     detailedContent: "We supply and configure enterprise-grade hardware from globally trusted brands, ensuring authenticity, rapid delivery, and dependable after-sales support."
   },
   {
@@ -162,7 +162,7 @@ export const SERVICES: Service[] = [
       "Video Monitoring",
       "Compliance & Maintenance"
     ],
-    image: "/images/mission_vision_us_1777468862412.png",
+    image: "/images/surveilance_and_physical_security.png",
     detailedContent: "Our advanced physical security solutions provide comprehensive monitoring and control, protecting your facilities with cutting-edge surveillance technology."
   }
 ];
@@ -771,7 +771,7 @@ export const WHY_CHOOSE_US = [
     title: 'Strategic Expertise',
     text: 'We align technology with your business objectives, delivering solutions that solve real operational challenges.',
     button: 'Start Journey',
-    img: '/images/strategic_expertise_us_1777468846673.png',
+    img: '/images/about-team.png',
     icon: 'Target'
   },
   {
@@ -826,7 +826,7 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
     title: 'Advisory',
     text: 'We begin with strategic consulting and digital roadmap development, understanding your unique operational realities to chart a clear path forward.',
     button: 'Learn More',
-    img: '/images/strategic_expertise_us_1777468846673.png',
+    img: '/images/about-team.png',
     icon: 'Compass',
     features: ['Technology Assessment', 'Digital Roadmap', 'Risk Analysis']
   },

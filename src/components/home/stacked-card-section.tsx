@@ -198,7 +198,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
   }, [isMobile, cards.length]);
 
   return (
-    <div className="bg-muted py-8 sm:py-12 lg:py-16 transition-colors duration-500 relative overflow-hidden" id={id}>
+    <div className="py-8 sm:py-12 lg:py-16 transition-colors duration-500 relative overflow-visible" id={id}>
       {/* Ambient gradient mesh */}
       <div className="gradient-mesh-section">
         <div className="blob-a" />

@@ -49,7 +49,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-background py-16 lg:py-24 border-t border-border/50 relative overflow-hidden transition-colors duration-500">
+    <footer className="py-16 lg:py-24 transition-colors duration-500 overflow-visible relative z-[5] bg-muted" >
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
       {/* Decorative Gradient */}
       <div className="absolute bottom-0 right-0 w-1/2 h-full bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -181,17 +183,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 pt-10 border-t border-border/10 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div className="mt-20 pt-10 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-sm text-muted-foreground font-medium">
             © {new Date().getFullYear()} MindLabs Technologies. All rights
             reserved.
           </p>
-          <div className="flex items-center gap-2">
+         {/*  <div className="flex items-center gap-2">
             <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse"></span>
             <p className="text-sm text-muted-foreground font-bold tracking-widest uppercase">
               Secure by Design
             </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer>

@@ -185,11 +185,19 @@ export default function ContactPopup() {
       ref={containerRef}
       className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden"
     >
-      {/* Background Overlay with Glassmorphism */}
+      {/* Background Overlay — soft dreamy pastel gradient */}
       <div
         ref={overlayRef}
         onClick={handleOverlayClick}
-        className="absolute inset-0 bg-brand-dark/70 backdrop-blur-xl transition-opacity duration-300"
+        className="absolute inset-0 backdrop-blur-2xl transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 15% 20%, rgba(255,200,170,0.55) 0%, transparent 60%), " +
+            "radial-gradient(ellipse 70% 60% at 85% 75%, rgba(180,210,255,0.5) 0%, transparent 60%), " +
+            "radial-gradient(ellipse 60% 50% at 50% 10%, rgba(230,240,255,0.45) 0%, transparent 55%), " +
+            "radial-gradient(ellipse 55% 45% at 70% 30%, rgba(255,230,220,0.35) 0%, transparent 50%), " +
+            "rgba(255, 255, 255, 0.75)",
+        }}
       />
 
       {/* Main Modal Card Container */}
@@ -207,7 +215,7 @@ export default function ContactPopup() {
         </button>
 
         {/* Left Column: Brand Section (Gradients & Details) */}
-        <div className="hidden md:flex md:w-[40%] bg-gradient-to-br from-brand-blue via-brand-blue/90 to-brand-dark p-8 md:p-10 text-white flex-col justify-between relative overflow-hidden shrink-0">
+        <div className="hidden md:flex md:w-[40%] p-8 md:p-10 text-white flex-col justify-between relative overflow-hidden shrink-0" style={{ background: "linear-gradient(145deg, #1a3a6e 0%, #1e50a2 40%, #0e2a52 100%)" }}>
           {/* Decorative SVG Halo */}
           <div className="absolute top-0 right-0 pointer-events-none opacity-20">
             <svg width="250" height="250" viewBox="0 0 300 300" fill="none">
@@ -295,12 +303,12 @@ export default function ContactPopup() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center gap-3 opacity-75">
+         {/*  <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center gap-3 opacity-75">
             <ShieldCheck className="w-5 h-5 text-brand-lime-vibrant" />
             <span className="text-[11px] font-bold uppercase tracking-widest">
               Secure by Design
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/* Right Column: Contact Form */}
@@ -396,7 +404,7 @@ export default function ContactPopup() {
                 </p>
                 <Button
                   type="submit"
-                  className="w-full sm:w-auto btn-lime py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto btn-primary h-auto py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
                   disabled={status.type === "loading"}
                 >
                   <span>

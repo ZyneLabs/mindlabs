@@ -33,7 +33,7 @@ export default function ClientsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-muted py-16 lg:py-24 overflow-hidden relative transition-colors duration-500"
+      className="py-16 lg:py-24 overflow-visible relative transition-colors duration-500"
       id="clients-section"
     >
       {/* Ambient gradient mesh */}
@@ -41,6 +41,8 @@ export default function ClientsSection() {
         <div className="blob-a" />
         <div className="blob-b" />
       </div>
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
       <div
         className="mx-auto max-w-[1248px] px-4 sm:px-6 lg:px-8 relative z-10 mb-12 lg:mb-16"
         style={{

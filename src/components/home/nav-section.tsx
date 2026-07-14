@@ -16,7 +16,7 @@ export default function NavSection() {
       subtitle: 'Resilience is not optional',
       description: 'Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.',
       features: ['Endpoint Protection & XDR', 'Zero Trust Architecture', 'Vulnerability Assessment (VAPT)'],
-      img: '/images/cybersecurity_hero_card_1777468690258.png',
+      img: '/images/cyber_security_banner.png',
       reverse: false
     },
     {
@@ -25,7 +25,7 @@ export default function NavSection() {
       subtitle: 'Secure & Scalable Backbone',
       description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
       features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
-      img: '/images/cloud_infrastructure_card_1777468707406.png',
+      img: '/images/infra_and_cloud_banner.png',
       reverse: true
     },
     {
@@ -34,7 +34,7 @@ export default function NavSection() {
       subtitle: 'Transition to Intelligent Ecosystems',
       description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
       features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
-      img: '/images/ai_automation_card_1777468723019.png',
+      img: '/images/ai_banner.png',
       reverse: false
     },
     {
@@ -43,7 +43,7 @@ export default function NavSection() {
       subtitle: 'Modernize & Integrate',
       description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
       features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
-      img: '/images/enterprise_apps_card_1777468741485.png',
+      img: '/images/enterprise_banner.png',
       reverse: true
     },
     {
@@ -52,7 +52,7 @@ export default function NavSection() {
       subtitle: 'Data as a Strategic Asset',
       description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
       features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
-      img: '/images/data_intelligence_card_1777468755888.png',
+      img: '/images/data_intelligence_banner.png',
       reverse: false
     },
     {
@@ -61,7 +61,7 @@ export default function NavSection() {
       subtitle: 'Proactive Support & Systems',
       description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
       features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
-      img: '/images/managed_it_hardware_card_1777468776173.png',
+      img: '/images/managed_it_and_hardware.png',
       reverse: true
     },
     {
@@ -70,7 +70,7 @@ export default function NavSection() {
       subtitle: 'Modernize Collaboration',
       description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
       features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
-      img: '/images/enterprise_apps_card_1777468741485.png',
+      img: '/images/digital_workspace.png',
       reverse: false
     },
     {
@@ -79,7 +79,7 @@ export default function NavSection() {
       subtitle: 'Complete Visibility & Control',
       description: 'Our advanced physical security solutions ensure you have eyes on your infrastructure at all times, integrated with smart access control.',
       features: ['CCTV Design & Installation', 'Access Control Systems', 'Compliance & Maintenance'],
-      img: '/images/managed_it_hardware_card_1777468776173.png',
+      img: '/images/surveilance_and_physical_security.png',
       reverse: true
     },
     {
@@ -88,7 +88,7 @@ export default function NavSection() {
       subtitle: 'Centralized Visibility',
       description: 'Manage enterprise documents with full control. Reduce paperwork, enhance compliance, and secure access across your organization.',
       features: ['Digital Operations', 'Role-Based Access Control', 'Cloud Database Integration'],
-      img: '/images/data_intelligence_card_1777468755888.png',
+      img: '/images/doc_management_system.png',
       reverse: false
     }
   ];
@@ -121,8 +121,10 @@ export default function NavSection() {
   }, []);
 
   return (
-    <section className="bg-muted py-16 lg:py-24 overflow-visible transition-colors duration-500" id="nav-section">
-      <div className="mx-auto max-w-[1248px] px-5" ref={containerRef}>
+    <section className="py-16 lg:py-24 overflow-visible relative transition-colors duration-500" id="nav-section">
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
+      <div className="mx-auto max-w-[1248px] px-5 relative z-10" ref={containerRef}>
         <div className="mb-24 max-w-[800px]">
           <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">End-to-End Solutions</span>
           <h2 className="text-4xl lg:text-7xl font-bold font-serif text-foreground leading-tight tracking-tight">

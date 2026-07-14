@@ -13,7 +13,7 @@ import { HOW_WE_WORK } from "@/core/constants";
 
 export default function Home() {
   return (
-    <>
+    <div className="bg-muted transition-colors duration-500">
       <Hero />
       <Features />
       <PartnersSection />
@@ -43,6 +43,6 @@ export default function Home() {
       <ClientsSection />
       <Testimonials />
       <ContactPopup />
-    </>
+    </div>
   );
 }

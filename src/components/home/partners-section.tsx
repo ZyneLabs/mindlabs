@@ -33,7 +33,7 @@ export default function PartnersSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-muted py-14 lg:py-20 overflow-hidden relative transition-colors duration-500"
+      className="py-14 lg:py-20 overflow-visible relative transition-colors duration-500"
       id="partners-section"
     >
       {/* Ambient gradient mesh */}
@@ -41,6 +41,8 @@ export default function PartnersSection() {
         <div className="blob-a" />
         <div className="blob-b" />
       </div>
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
       <div className="mx-auto max-w-[1248px] px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Compact header */}
         <div
