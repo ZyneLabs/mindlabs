@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 import { Header, Footer, WhatsAppButton } from "@/components/shared";
+import { ContactPopup } from "@/components/contact";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
@@ -47,6 +48,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <WhatsAppButton />
+            <ContactPopup />
           </div>
         </ThemeProvider>
       </body>
