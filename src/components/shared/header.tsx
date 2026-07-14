@@ -111,11 +111,11 @@ export default function Header() {
     return (
       <header
         className={cn(
-          "fixed w-full z-[100] transition-all duration-500 py-5 lg:py-8 bg-transparent",
+          "fixed w-full z-[100] transition-all duration-500 py-3 lg:py-4 bg-transparent",
         )}
       >
         <div className="mx-auto max-w-[1248px] px-5">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16">
             <div className="w-[180px] h-[40px]" />
             <div className="w-12 h-12" />
           </div>
@@ -137,10 +137,10 @@ export default function Header() {
       <div
         className={cn(
           "mx-auto max-w-[1248px] px-5 transition-all duration-500",
-          isScrolled ? "py-2" : "py-5 lg:py-8",
+          isScrolled ? "py-1.5" : "py-3 lg:py-4",
         )}
       >
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           <Link
             href="/"
             className="flex-shrink-0 transition-transform duration-300 hover:scale-105 group"
@@ -192,7 +192,7 @@ export default function Header() {
               <Button
                 asChild
                 className={cn(
-                  "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
+                  "h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
                   currentTheme === "light" ? "btn-primary" : "btn-lime",
                 )}
               >

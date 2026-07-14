@@ -21,7 +21,6 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { cn } from "@/core/lib/utils";
 import { useGsap } from "@/core/hooks/use-gsap";
 import { gsap } from "gsap";
 
