@@ -33,7 +33,7 @@ export default function ClientsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-brand-yellow-faint py-16 lg:py-24 overflow-hidden relative transition-colors duration-500"
+      className="bg-muted py-16 lg:py-24 overflow-hidden relative transition-colors duration-500"
       id="clients-section"
     >
       {/* Ambient gradient mesh */}
@@ -71,8 +71,8 @@ export default function ClientsSection() {
         }}
       >
         {/* Edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-brand-yellow-faint to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-brand-yellow-faint to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
 
         {/* Row 1 — scrolls left */}
         <div 

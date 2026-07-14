@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function AboutSection() {
   return (
-    <section className="py-16 lg:py-24 bg-brand-yellow-faint transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
+    <section className="py-16 lg:py-24 bg-muted transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
       {/* Ambient gradient mesh */}
       <div className="gradient-mesh-section">
         <div className="blob-a" />

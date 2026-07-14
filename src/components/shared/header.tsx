@@ -20,8 +20,8 @@ const Logo = ({ theme }: { theme?: string }) => {
 
   // In light mode, use dark logo. In dark mode, use white logo.
   // The header background (scrolled or transparent) is now aligned with the theme.
-  const isDarkTheme = theme === 'dark';
-  
+  const isDarkTheme = theme === "dark";
+
   return (
     <div
       className={cn(
@@ -59,10 +59,10 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    
+
     // Initialize the scroll state immediately on mount
     handleScroll();
-    
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -77,15 +77,18 @@ export default function Header() {
     document.body.style.overflow = "auto";
   };
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     // If it's a hash link and we are on the homepage, scroll smoothly
-    if (href.startsWith('/#') && window.location.pathname === '/') {
+    if (href.startsWith("/#") && window.location.pathname === "/") {
       e.preventDefault();
-      const hash = href.replace('/', '');
+      const hash = href.replace("/", "");
       const elem = document.querySelector(hash);
       if (elem) {
-        elem.scrollIntoView({ behavior: 'smooth' });
-        window.history.pushState(null, '', `/${hash}`);
+        elem.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", `/${hash}`);
       }
     }
     // Always close the mobile menu on click
@@ -100,34 +103,41 @@ export default function Header() {
   ];
 
   const currentTheme = resolvedTheme || theme;
-  const isDarkTheme = currentTheme === 'dark';
+  const isDarkTheme = currentTheme === "dark";
 
-  if (!mounted) return (
-    <header className={cn(
-      "fixed w-full z-[100] transition-all duration-500 py-5 lg:py-8 bg-transparent"
-    )}>
-      <div className="mx-auto max-w-[1248px] px-5">
-        <div className="flex items-center justify-between h-20">
-          <div className="w-[180px] h-[40px]" />
-          <div className="w-12 h-12" />
+  if (!mounted)
+    return (
+      <header
+        className={cn(
+          "fixed w-full z-[100] transition-all duration-500 py-5 lg:py-8 bg-transparent",
+        )}
+      >
+        <div className="mx-auto max-w-[1248px] px-5">
+          <div className="flex items-center justify-between h-20">
+            <div className="w-[180px] h-[40px]" />
+            <div className="w-12 h-12" />
+          </div>
         </div>
-      </div>
-    </header>
-  );
+      </header>
+    );
 
   return (
     <header className="fixed w-full z-[100] top-0 left-0">
       {/* Background Layer */}
-      <div 
+      <div
         className={cn(
           "absolute inset-0 -z-10 transition-all duration-500",
-          isScrolled ? "bg-background/95 backdrop-blur-md shadow-2xl" : "bg-transparent"
+          isScrolled
+            ? "bg-background/95 backdrop-blur-md shadow-2xl"
+            : "bg-transparent",
         )}
       />
-      <div className={cn(
-        "mx-auto max-w-[1248px] px-5 transition-all duration-500",
-        isScrolled ? "py-2" : "py-5 lg:py-8"
-      )}>
+      <div
+        className={cn(
+          "mx-auto max-w-[1248px] px-5 transition-all duration-500",
+          isScrolled ? "py-2" : "py-5 lg:py-8",
+        )}
+      >
         <div className="flex items-center justify-between h-20">
           <Link
             href="/"
@@ -145,10 +155,10 @@ export default function Header() {
                   className={cn(
                     "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
                     isActive(link.href)
-                      ? currentTheme === 'light'
+                      ? currentTheme === "light"
                         ? "text-brand-blue"
                         : "text-brand-lime"
-                      : currentTheme === 'light'
+                      : currentTheme === "light"
                         ? "text-foreground hover:text-brand-blue"
                         : "text-white/80 hover:text-white",
                   )}
@@ -158,7 +168,9 @@ export default function Header() {
                     className={cn(
                       "absolute -bottom-2 left-0 h-0.5 transition-all duration-300 group-hover:w-full",
                       isActive(link.href) ? "w-full" : "w-0",
-                      currentTheme === 'light' ? "bg-brand-blue" : "bg-brand-lime",
+                      currentTheme === "light"
+                        ? "bg-brand-blue"
+                        : "bg-brand-lime",
                     )}
                   ></span>
                 </Link>
@@ -167,18 +179,21 @@ export default function Header() {
           </ul>
 
           <div className="flex items-center gap-4 lg:gap-6">
-            <ThemeToggle className={cn(
-              "transition-colors duration-500",
-              currentTheme === 'light' ? "text-foreground" : "text-white"
-            )} />
-            
+            <ThemeToggle
+              className={cn(
+                "transition-colors duration-500",
+                currentTheme === "light" ? "text-foreground" : "text-white",
+              )}
+            />
+
             <div className="hidden sm:block">
-              <Button asChild className={cn(
-                "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
-                currentTheme === 'light'
-                  ? "btn-primary"
-                  : "btn-lime",
-              )}>
+              <Button
+                asChild
+                className={cn(
+                  "h-auto px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
+                  currentTheme === "light" ? "btn-primary" : "btn-lime",
+                )}
+              >
                 <Link href="/contact">
                   Get in Touch
                   <ArrowUpRight className="w-4.5 h-4.5" />
@@ -189,12 +204,18 @@ export default function Header() {
             <button
               className={cn(
                 "lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300",
-                currentTheme === 'light' ? "bg-brand-blue text-white" : "bg-brand-lime text-brand-dark",
+                currentTheme === "light"
+                  ? "bg-brand-blue text-white"
+                  : "bg-brand-lime text-brand-dark",
               )}
               onClick={toggleMenu}
               aria-label="Toggle menu"
             >
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>
@@ -226,7 +247,7 @@ export default function Header() {
                     "text-5xl font-bold transition-colors duration-300",
                     isActive(link.href)
                       ? "text-brand-blue dark:text-brand-lime"
-                      : "text-foreground hover:text-brand-blue dark:hover:text-brand-lime"
+                      : "text-foreground hover:text-brand-blue dark:hover:text-brand-lime",
                   )}
                 >
                   {link.name}
@@ -241,7 +262,10 @@ export default function Header() {
                   : "translate-y-10 opacity-0",
               )}
             >
-              <Button asChild className="btn-primary dark:btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300">
+              <Button
+                asChild
+                className="btn-primary dark:btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300"
+              >
                 <Link href="/contact" onClick={closeMenu}>
                   Get in Touch
                 </Link>
@@ -258,7 +282,7 @@ export default function Header() {
           )}
         >
           <p className="text-muted-foreground text-sm tracking-widest uppercase">
-            office@mindlabs-me.com
+            info@mindlabs-me.com
           </p>
         </div>
       </div>
