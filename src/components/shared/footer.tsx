@@ -77,10 +77,10 @@ export default function Footer() {
                 info@mindlabs-me.com
               </a>
               <a
-                href="tel:+971042400446"
+                href="tel:+971506582200"
                 className="text-foreground hover:text-brand-lime transition-colors"
               >
-                +971 04 240 0446
+                +971 50 658 2200
               </a>
             </div>
           </div>

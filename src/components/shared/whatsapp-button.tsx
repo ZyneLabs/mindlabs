@@ -6,7 +6,7 @@ export default function WhatsAppButton() {
       href="https://wa.me/971506582200"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 left-6 lg:bottom-8 lg:left-8 z-50 group flex items-center justify-center"
+      className="fixed bottom-6 right-6 lg:bottom-8 lg:right-8 z-50 group flex items-center justify-center"
       aria-label="Contact us on WhatsApp"
     >
       {/* Glow / Pulse rings */}

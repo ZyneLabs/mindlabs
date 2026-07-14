@@ -1097,7 +1097,7 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
     company: "MindLabs Technologies LLC",
     address: "2312, B2B Tower, Business Bay, Dubai, UAE",
     website: "www.mindlabs-me.com",
-    phone: "+971 04 240 0446",
+    phone: "+971 50 658 2200",
     steps: [
       { number: "1", title: "Discovery Call", description: "Share your facility’s current IT and clinical workflow priorities" },
       { number: "2", title: "Site Assessment", description: "We evaluate infrastructure, security posture, and compliance gaps" },

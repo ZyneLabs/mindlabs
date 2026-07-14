@@ -262,10 +262,10 @@ export default function ContactPopup() {
                   Call Us
                 </p>
                 <a
-                  href="tel:+971042400446"
+                  href="tel:+971506582200"
                   className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors"
                 >
-                  +971 04 240 0446
+                  +971 50 658 2200
                 </a>
               </div>
             </div>
