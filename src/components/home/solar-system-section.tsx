@@ -64,9 +64,9 @@ const ManufacturingIcon = () => (
 );
 
 const INDUSTRIES: IndustryNode[] = [
+  { id: 'education',     label: 'Education',          slug: 'education',         color: '#34d399', ringColor: '#34d39966', icon: <EducationIcon /> },
   { id: 'healthcare',    label: 'Healthcare',        slug: 'healthcare',        color: '#22d3ee', ringColor: '#22d3ee66', icon: <HealthcareIcon /> },
   { id: 'banking',       label: 'Banking & Finance',  slug: 'bfsi',              color: '#818cf8', ringColor: '#818cf866', icon: <BankingIcon /> },
-  { id: 'education',     label: 'Education',          slug: 'education',         color: '#34d399', ringColor: '#34d39966', icon: <EducationIcon /> },
   { id: 'oil-gas',       label: 'Oil & Gas',          slug: 'oil-gas',           color: '#fb923c', ringColor: '#fb923c66', icon: <OilGasIcon /> },
   { id: 'enterprise',    label: 'Enterprises',        color: '#a78bfa', ringColor: '#a78bfa66', icon: <EnterpriseIcon /> },
   { id: 'retail',        label: 'Retail & E-Comm',    color: '#f472b6', ringColor: '#f472b666', icon: <RetailIcon /> },

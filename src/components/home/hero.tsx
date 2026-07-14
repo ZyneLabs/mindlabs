@@ -12,6 +12,18 @@ import Link from 'next/link';
 
 const INDUSTRIES = [
   {
+    id: 'education',
+    label: 'Education',
+    slug: 'education',
+    color: '#34d399',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </svg>
+    ),
+  },
+  {
     id: 'healthcare',
     label: 'Healthcare',
     slug: 'healthcare',
@@ -35,18 +47,6 @@ const INDUSTRIES = [
         <line x1="14" y1="18" x2="14" y2="11" />
         <line x1="18" y1="18" x2="18" y2="11" />
         <polygon points="12 2 20 7 4 7" />
-      </svg>
-    ),
-  },
-  {
-    id: 'education',
-    label: 'Education',
-    slug: 'education',
-    color: '#34d399',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-        <path d="M6 12v5c3 3 9 3 12 0v-5" />
       </svg>
     ),
   },
@@ -77,8 +77,8 @@ const INDUSTRIES = [
 // ─── Orbit Ring Config ────────────────────────────────────────────────────────
 
 const RINGS = [
-  { radius: 110, duration: 18, clockwise: true,  nodes: [0, 1] },      // inner: Healthcare, BFSI
-  { radius: 220, duration: 32, clockwise: false, nodes: [2, 3, 4] },   // outer: Education, Oil&Gas, Aviation
+  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2] },      // inner: Healthcare, BFSI
+  { radius: 220, duration: 32, clockwise: false, nodes: [0, 3, 4] },   // outer: Education, Oil&Gas, Aviation
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
