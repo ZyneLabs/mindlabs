@@ -39,12 +39,9 @@ export default function ContactPopup() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  // 1. Intercept homepage contact link clicks & handle direct parameter trigger
+  // 1. Intercept contact link clicks globally & handle direct parameter trigger
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
-      // Only trigger popup on the homepage
-      if (window.location.pathname !== "/") return;
-
       // Intercept normal left-clicks only
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
         return;
@@ -296,7 +293,7 @@ export default function ContactPopup() {
                   Location
                 </p>
                 <p className="text-sm font-bold opacity-90">
-                  Dubai, United Arab Emirates
+                 2312 B2B Tower, Business Bay, Dubai
                 </p>
               </div>
             </div>
