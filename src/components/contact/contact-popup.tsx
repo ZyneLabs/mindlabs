@@ -404,7 +404,7 @@ export default function ContactPopup() {
                 </p>
                 <Button
                   type="submit"
-                  className="w-full sm:w-auto btn-primary h-auto py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
+                 className="btn-lime h-auto group flex gap-2 items-center"
                   disabled={status.type === "loading"}
                 >
                   <span>
