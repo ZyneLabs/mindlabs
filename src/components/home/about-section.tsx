@@ -4,13 +4,15 @@ import { ArrowRight } from 'lucide-react';
 
 export default function AboutSection() {
   return (
-    <section className="py-16 lg:py-24 bg-brand-yellow-faint transition-colors duration-500 overflow-hidden relative z-[5]" id="about-section">
+    <section className="py-16 lg:py-24 transition-colors duration-500 overflow-visible relative z-[5]" id="about-section">
       {/* Ambient gradient mesh */}
       <div className="gradient-mesh-section">
         <div className="blob-a" />
         <div className="blob-b" />
         <div className="blob-c" />
       </div>
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
       <div className="mx-auto max-w-[1248px] px-5 relative z-[1]">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="relative order-2 lg:order-1">

@@ -67,8 +67,10 @@ export default function Features() {
   const orderedIndustries = educationIndustry ? [educationIndustry, ...otherIndustries] : INDUSTRIES;
 
   return (
-    <section className="bg-muted py-16 lg:py-24 transition-colors duration-500" id="features">
-      <div className="mx-auto max-w-[1248px] px-5">
+    <section className="py-16 lg:py-24 transition-colors duration-500 relative overflow-visible" id="features">
+      {/* Dot field texture */}
+      <div className="dot-grid-overlay" />
+      <div className="mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">
             <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our Impact</span>

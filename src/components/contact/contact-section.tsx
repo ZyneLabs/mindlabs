@@ -108,10 +108,10 @@ export default function ContactSection() {
                     Email Us
                   </p>
                   <a
-                    href="mailto:office@mindlabs-me.com"
+                    href="mailto:info@mindlabs-me.com"
                     className="text-lg font-bold hover:text-brand-lime transition-colors"
                   >
-                    office@mindlabs-me.com
+                    info@mindlabs-me.com
                   </a>
                 </div>
               </div>

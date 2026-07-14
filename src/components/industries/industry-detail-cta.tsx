@@ -11,7 +11,7 @@ export default function IndustryDetailCTA({ industry }: IndustryDetailCTAProps) 
   return (
     <section className="py-32 px-5 bg-background transition-colors duration-500">
       <div className="mx-auto max-w-[1248px]">
-        <div className="bg-gradient-to-br from-brand-lime/15 via-brand-yellow-faint to-brand-blue/10 rounded-[2rem] p-12 lg:p-20 relative overflow-hidden border border-border shadow-2xl">
+        <div className="bg-gradient-to-br from-brand-lime/15 via-muted to-brand-blue/10 rounded-[2rem] p-12 lg:p-20 relative overflow-hidden border border-border shadow-2xl">
           <div className="relative z-10 text-center">
             <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Ready to Get Started?</span>
             <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-8 font-serif">

@@ -1,17 +1,38 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Button, Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui';
-import { Phone, Mail, MapPin, Send, X, ArrowRight, ShieldCheck } from 'lucide-react';
-import { cn } from '@/core/lib/utils';
-import { useGsap } from '@/core/hooks/use-gsap';
-import { gsap } from 'gsap';
+import React, { useState, useEffect, useRef } from "react";
+import {
+  Button,
+  Input,
+  Label,
+  Textarea,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Send,
+  X,
+  ArrowRight,
+  ShieldCheck,
+} from "lucide-react";
+import { cn } from "@/core/lib/utils";
+import { useGsap } from "@/core/hooks/use-gsap";
+import { gsap } from "gsap";
 
 export default function ContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'loading' | null; message: string }>({
+  const [status, setStatus] = useState<{
+    type: "success" | "loading" | null;
+    message: string;
+  }>({
     type: null,
-    message: '',
+    message: "",
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -22,19 +43,20 @@ export default function ContactPopup() {
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       // Only trigger popup on the homepage
-      if (window.location.pathname !== '/') return;
+      if (window.location.pathname !== "/") return;
 
       // Intercept normal left-clicks only
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        return;
 
       let target = e.target as HTMLElement | null;
-      while (target && target.tagName !== 'A') {
+      while (target && target.tagName !== "A") {
         target = target.parentElement;
       }
 
       if (target) {
-        const href = target.getAttribute('href');
-        if (href === '/contact' || href === '#contact-section') {
+        const href = target.getAttribute("href");
+        if (href === "/contact" || href === "#contact-section") {
           e.preventDefault();
           e.stopPropagation();
           setIsOpen(true);
@@ -42,35 +64,35 @@ export default function ContactPopup() {
       }
     };
 
-    window.addEventListener('click', handleGlobalClick, { capture: true });
+    window.addEventListener("click", handleGlobalClick, { capture: true });
 
     // Handle query parameter trigger (?contact=true) on initial load
     const params = new URLSearchParams(window.location.search);
-    if (params.get('contact') === 'true') {
+    if (params.get("contact") === "true") {
       setIsOpen(true);
     }
 
     return () => {
-      window.removeEventListener('click', handleGlobalClick, { capture: true });
+      window.removeEventListener("click", handleGlobalClick, { capture: true });
     };
   }, []);
 
   // 2. Lock scroll & handle Escape key when open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         handleClose();
       }
     };
 
     if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
     }
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -86,7 +108,7 @@ export default function ContactPopup() {
     tl.to(overlayRef.current, {
       opacity: 1,
       duration: 0.3,
-      ease: 'power2.out',
+      ease: "power2.out",
     }).to(
       modalRef.current,
       {
@@ -94,9 +116,9 @@ export default function ContactPopup() {
         y: 0,
         opacity: 1,
         duration: 0.45,
-        ease: 'back.out(1.1)',
+        ease: "back.out(1.1)",
       },
-      '-=0.15'
+      "-=0.15",
     );
   }, containerRef);
 
@@ -110,7 +132,7 @@ export default function ContactPopup() {
     const tl = gsap.timeline({
       onComplete: () => {
         setIsOpen(false);
-        setStatus({ type: null, message: '' });
+        setStatus({ type: null, message: "" });
       },
     });
 
@@ -119,15 +141,15 @@ export default function ContactPopup() {
       y: 20,
       opacity: 0,
       duration: 0.25,
-      ease: 'power2.in',
+      ease: "power2.in",
     }).to(
       overlayRef.current,
       {
         opacity: 0,
         duration: 0.2,
-        ease: 'power2.in',
+        ease: "power2.in",
       },
-      '-=0.15'
+      "-=0.15",
     );
   };
 
@@ -142,15 +164,15 @@ export default function ContactPopup() {
     const form = e.currentTarget;
 
     setStatus({
-      type: 'loading',
-      message: 'Sending your message...',
+      type: "loading",
+      message: "Sending your message...",
     });
 
     // Simulate form submission delay
     setTimeout(() => {
       setStatus({
-        type: 'success',
-        message: 'Thank you! Your message has been sent successfully.',
+        type: "success",
+        message: "Thank you! Your message has been sent successfully.",
       });
       form.reset();
     }, 1500);
@@ -163,11 +185,19 @@ export default function ContactPopup() {
       ref={containerRef}
       className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden"
     >
-      {/* Background Overlay with Glassmorphism */}
+      {/* Background Overlay — soft dreamy pastel gradient */}
       <div
         ref={overlayRef}
         onClick={handleOverlayClick}
-        className="absolute inset-0 bg-brand-dark/70 backdrop-blur-xl transition-opacity duration-300"
+        className="absolute inset-0 backdrop-blur-2xl transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 15% 20%, rgba(255,200,170,0.55) 0%, transparent 60%), " +
+            "radial-gradient(ellipse 70% 60% at 85% 75%, rgba(180,210,255,0.5) 0%, transparent 60%), " +
+            "radial-gradient(ellipse 60% 50% at 50% 10%, rgba(230,240,255,0.45) 0%, transparent 55%), " +
+            "radial-gradient(ellipse 55% 45% at 70% 30%, rgba(255,230,220,0.35) 0%, transparent 50%), " +
+            "rgba(255, 255, 255, 0.75)",
+        }}
       />
 
       {/* Main Modal Card Container */}
@@ -185,12 +215,19 @@ export default function ContactPopup() {
         </button>
 
         {/* Left Column: Brand Section (Gradients & Details) */}
-        <div className="hidden md:flex md:w-[40%] bg-gradient-to-br from-brand-blue via-brand-blue/90 to-brand-dark p-8 md:p-10 text-white flex-col justify-between relative overflow-hidden shrink-0">
+        <div className="hidden md:flex md:w-[40%] p-8 md:p-10 text-white flex-col justify-between relative overflow-hidden shrink-0" style={{ background: "linear-gradient(145deg, #1a3a6e 0%, #1e50a2 40%, #0e2a52 100%)" }}>
           {/* Decorative SVG Halo */}
           <div className="absolute top-0 right-0 pointer-events-none opacity-20">
             <svg width="250" height="250" viewBox="0 0 300 300" fill="none">
               <circle cx="300" cy="0" r="220" stroke="white" strokeWidth="1" />
-              <circle cx="300" cy="0" r="170" stroke="white" strokeWidth="1" strokeDasharray="8 8" />
+              <circle
+                cx="300"
+                cy="0"
+                r="170"
+                stroke="white"
+                strokeWidth="1"
+                strokeDasharray="8 8"
+              />
               <circle cx="300" cy="0" r="120" stroke="white" strokeWidth="1" />
             </svg>
           </div>
@@ -202,12 +239,15 @@ export default function ContactPopup() {
                 Connect Instantly
               </span>
             </div>
-            <h3 className="text-3xl font-bold font-serif leading-tight mb-4">
+            <h3 className="text-3xl font-bold font-serif leading-tight text-white mb-4">
               Let's Build the <br />
-              <span className="text-brand-lime-vibrant font-semibold">Future Together</span>
+              <span className="text-brand-lime-vibrant font-semibold">
+                Future Together
+              </span>
             </h3>
             <p className="text-sm opacity-80 leading-relaxed max-w-[280px]">
-              Secure, scalable, and modern IT solutions customized for your organization's needs.
+              Secure, scalable, and modern IT solutions customized for your
+              organization's needs.
             </p>
           </div>
 
@@ -218,8 +258,13 @@ export default function ContactPopup() {
                 <Phone className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">Call Us</p>
-                <a href="tel:+971042400446" className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors">
+                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">
+                  Call Us
+                </p>
+                <a
+                  href="tel:+971042400446"
+                  className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors"
+                >
                   +971 04 240 0446
                 </a>
               </div>
@@ -230,9 +275,14 @@ export default function ContactPopup() {
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">Email Us</p>
-                <a href="mailto:office@mindlabs-me.com" className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors">
-                  office@mindlabs-me.com
+                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">
+                  Email Us
+                </p>
+                <a
+                  href="mailto:info@mindlabs-me.com"
+                  className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors"
+                >
+                  info@mindlabs-me.com
                 </a>
               </div>
             </div>
@@ -242,19 +292,23 @@ export default function ContactPopup() {
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">Location</p>
-                <p className="text-sm font-bold opacity-90">Dubai, United Arab Emirates</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider opacity-60">
+                  Location
+                </p>
+                <p className="text-sm font-bold opacity-90">
+                  Dubai, United Arab Emirates
+                </p>
               </div>
             </div>
           </div>
 
           {/* Trust Indicators */}
-          <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center gap-3 opacity-75">
+         {/*  <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center gap-3 opacity-75">
             <ShieldCheck className="w-5 h-5 text-brand-lime-vibrant" />
             <span className="text-[11px] font-bold uppercase tracking-widest">
               Secure by Design
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/* Right Column: Contact Form */}
@@ -315,10 +369,16 @@ export default function ContactPopup() {
                     <SelectValue placeholder="What are you interested in?" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border text-foreground rounded-xl z-[200]">
-                    <SelectItem value="Cybersecurity">Cybersecurity Solutions</SelectItem>
+                    <SelectItem value="Cybersecurity">
+                      Cybersecurity Solutions
+                    </SelectItem>
                     <SelectItem value="Cloud">Cloud Infrastructure</SelectItem>
-                    <SelectItem value="ManagedIT">Managed IT Services</SelectItem>
-                    <SelectItem value="CustomDev">Custom Software / AI</SelectItem>
+                    <SelectItem value="ManagedIT">
+                      Managed IT Services
+                    </SelectItem>
+                    <SelectItem value="CustomDev">
+                      Custom Software / AI
+                    </SelectItem>
                     <SelectItem value="General">General Inquiry</SelectItem>
                   </SelectContent>
                 </Select>
@@ -339,19 +399,22 @@ export default function ContactPopup() {
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <p className="text-[10px] text-muted-foreground max-w-[260px] text-center sm:text-left leading-relaxed">
-                  By submitting this form, you agree to our privacy policy and terms.
+                  By submitting this form, you agree to our privacy policy and
+                  terms.
                 </p>
                 <Button
                   type="submit"
-                  className="w-full sm:w-auto btn-lime py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
-                  disabled={status.type === 'loading'}
+                  className="w-full sm:w-auto btn-primary h-auto py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
+                  disabled={status.type === "loading"}
                 >
-                  <span>{status.type === 'loading' ? 'Sending...' : 'Send Message'}</span>
+                  <span>
+                    {status.type === "loading" ? "Sending..." : "Send Message"}
+                  </span>
                   <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
 
-              {status.type === 'success' && (
+              {status.type === "success" && (
                 <div className="p-4 rounded-xl bg-green-500/10 text-green-500 border border-green-500/20 text-center font-bold text-xs animate-in fade-in slide-in-from-bottom-2 duration-300 mt-2">
                   {status.message}
                 </div>

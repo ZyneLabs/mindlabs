@@ -170,7 +170,7 @@ export default function Hero() {
     <section
       id="hero-section"
       ref={containerRef}
-      className="relative overflow-hidden min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 bg-brand-yellow-faint text-foreground transition-colors duration-500"
+      className="relative overflow-visible min-h-screen flex items-center pt-28 pb-16 lg:pt-28 lg:pb-16 text-foreground transition-colors duration-500"
     >
       {/* Ambient gradient mesh — multi-tone blobs for a vibrant backdrop */}
       <div className="gradient-mesh-hero">
@@ -187,9 +187,9 @@ export default function Hero() {
 
           {/* ── LEFT: Text ─────────────────────────────────────── */}
           <div>
-            <div className="hero-enter inline-flex items-center gap-3 bg-muted/50 backdrop-blur-xl border border-border/10 px-5 py-2.5 rounded-full mb-10 shadow-xl">
-              <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
+            <div className="hero-enter inline-flex items-center gap-3 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-brand-blue/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
+              <span className="w-2 h-2 bg-brand-blue rounded-full animate-pulse" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-blue">
                 Where Technology Meets Trust
               </span>
             </div>

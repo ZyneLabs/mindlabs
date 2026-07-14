@@ -3,17 +3,17 @@
 :root {
   --background: #ffffff;
   --foreground: #0c0c20;
-  --muted: #f8fafc;
+  --muted: #f0f4f8;
   --muted-foreground: #64748b;
   --border: #e2e8f0;
   --input: #e2e8f0;
   --card: #ffffff;
   --card-foreground: #0c0c20;
-  --accent: #f1f5f9;
+  --accent: #edf2f7;
   --accent-foreground: #0c0c20;
   --primary: #2567e8;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
+  --secondary: #edf2f7;
   --secondary-foreground: #0c0c20;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
@@ -24,7 +24,6 @@
   --brand-dark: #0c0c20;
   --brand-lime: #2567e8; /* Set to brand blue for readability in light mode as per user update */
   --brand-lime-vibrant: #d7e866; /* Neon lime for dark backgrounds */
-  --brand-yellow-faint: #fefdf0;
 }
 
 .dark {
@@ -47,7 +46,6 @@
   --ring: #2567e8;
   --brand-lime: #d7e866; /* Original vibrant lime for dark mode */
   --brand-lime-vibrant: #d7e866;
-  --brand-yellow-faint: #0c0c20;
 }
 
 @theme {
@@ -78,7 +76,6 @@
   --color-brand-dark: var(--brand-dark);
   --color-brand-lime: var(--brand-lime);
   --color-brand-lime-vibrant: var(--brand-lime-vibrant);
-  --color-brand-yellow-faint: var(--brand-yellow-faint);
   
   --container-max-width: 1248px;
   
@@ -171,106 +168,112 @@
 
 /* ── Ambient Gradient Mesh Backgrounds ────────────────────────────────── */
 /* Outside @layer so Tailwind v4 doesn't tree-shake these.                */
+/* Light-mode blobs have high visibility to break white blandness with    */
+/* flowing organic color washes in the brand palette.                     */
 
 .gradient-mesh-hero {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow: visible;
   z-index: 0;
 }
+/* Blob 1 — warm peach/salmon, top-right */
 .gradient-mesh-hero .blob-1 {
   position: absolute;
-  width: 70%;
-  height: 80%;
-  top: -25%;
+  width: 80%;
+  height: 90%;
+  top: -30%;
   right: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(37,103,232,0.35) 0%, rgba(37,103,232,0.12) 40%, transparent 70%);
-  filter: blur(40px);
+  background: radial-gradient(ellipse at center, rgba(255,190,150,0.52) 0%, rgba(255,160,120,0.22) 35%, transparent 65%);
+  filter: blur(72px);
 }
+/* Blob 2 — soft sky blue, bottom-left */
 .gradient-mesh-hero .blob-2 {
   position: absolute;
-  width: 60%;
-  height: 70%;
-  bottom: -30%;
-  left: -15%;
+  width: 72%;
+  height: 82%;
+  bottom: -35%;
+  left: -18%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(99,102,241,0.28) 0%, rgba(139,92,246,0.08) 40%, transparent 70%);
-  filter: blur(45px);
+  background: radial-gradient(ellipse at center, rgba(170,210,255,0.45) 0%, rgba(190,220,255,0.18) 38%, transparent 65%);
+  filter: blur(70px);
 }
+/* Blob 3 — pale rose, centre-left */
 .gradient-mesh-hero .blob-3 {
   position: absolute;
-  width: 45%;
-  height: 55%;
+  width: 55%;
+  height: 65%;
   top: 20%;
-  left: 15%;
+  left: 5%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(215,232,102,0.18) 0%, rgba(215,232,102,0.05) 40%, transparent 65%);
-  filter: blur(50px);
+  background: radial-gradient(ellipse at center, rgba(255,210,220,0.38) 0%, rgba(255,200,210,0.12) 38%, transparent 62%);
+  filter: blur(75px);
 }
+/* Blob 4 — airy lavender-white, top-left */
 .gradient-mesh-hero .blob-4 {
   position: absolute;
-  width: 40%;
-  height: 45%;
-  top: 0%;
-  left: -5%;
+  width: 50%;
+  height: 58%;
+  top: -8%;
+  left: -8%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(34,211,238,0.20) 0%, rgba(34,211,238,0.06) 40%, transparent 65%);
-  filter: blur(45px);
+  background: radial-gradient(ellipse at center, rgba(220,232,255,0.42) 0%, rgba(210,225,255,0.14) 38%, transparent 62%);
+  filter: blur(68px);
 }
 
-/* Dark mode hero — even punchier */
+/* Dark mode hero — more vivid so they read on dark bg */
 .dark .gradient-mesh-hero .blob-1 {
-  background: radial-gradient(ellipse at center, rgba(37,103,232,0.40) 0%, rgba(37,103,232,0.12) 40%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255,150,100,0.30) 0%, rgba(255,120,80,0.10) 40%, transparent 70%);
 }
 .dark .gradient-mesh-hero .blob-2 {
-  background: radial-gradient(ellipse at center, rgba(99,102,241,0.32) 0%, rgba(139,92,246,0.10) 40%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(100,170,255,0.28) 0%, rgba(80,150,255,0.08) 42%, transparent 70%);
 }
 .dark .gradient-mesh-hero .blob-3 {
-  background: radial-gradient(ellipse at center, rgba(215,232,102,0.22) 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(255,160,180,0.22) 0%, transparent 65%);
 }
 .dark .gradient-mesh-hero .blob-4 {
-  background: radial-gradient(ellipse at center, rgba(34,211,238,0.22) 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(160,190,255,0.22) 0%, transparent 65%);
 }
 
-/* Section gradient mesh */
+/* Section gradient mesh — prominent color washes */
 .gradient-mesh-section {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow: visible;
   z-index: 0;
 }
 .gradient-mesh-section .blob-a {
   position: absolute;
-  width: 55%;
-  height: 65%;
-  top: -20%;
-  right: -15%;
+  width: 65%;
+  height: 75%;
+  top: -25%;
+  right: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(37,103,232,0.22) 0%, rgba(37,103,232,0.06) 40%, transparent 65%);
-  filter: blur(45px);
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.12) 0%, rgba(37,103,232,0.05) 35%, transparent 60%);
+  filter: blur(55px);
 }
 .gradient-mesh-section .blob-b {
   position: absolute;
-  width: 50%;
-  height: 60%;
-  bottom: -20%;
-  left: -15%;
+  width: 60%;
+  height: 70%;
+  bottom: -25%;
+  left: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(99,102,241,0.18) 0%, rgba(99,102,241,0.05) 40%, transparent 65%);
-  filter: blur(50px);
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.10) 0%, rgba(99,102,241,0.04) 35%, transparent 60%);
+  filter: blur(60px);
 }
 .gradient-mesh-section .blob-c {
   position: absolute;
-  width: 35%;
-  height: 40%;
-  top: 30%;
-  left: 40%;
+  width: 45%;
+  height: 50%;
+  top: 25%;
+  left: 35%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(215,232,102,0.14) 0%, rgba(215,232,102,0.04) 40%, transparent 60%);
-  filter: blur(55px);
+  background: radial-gradient(ellipse at center, rgba(215,232,102,0.08) 0%, rgba(215,232,102,0.03) 35%, transparent 55%);
+  filter: blur(65px);
 }
 
 /* Dark mode section */
@@ -290,9 +293,9 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(circle, rgba(37,103,232,0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(37,103,232,0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 .dark .dot-grid-overlay {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
 }
