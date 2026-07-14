@@ -7,9 +7,7 @@ interface IndustryDetailHeroProps {
 
 export default function IndustryDetailHero({ industry }: IndustryDetailHeroProps) {
   return (
-    <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-40 bg-background overflow-hidden transition-colors duration-500">
-      {/* Background shapes */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-lime/5 rounded-l-[200px] blur-3xl"></div>
+    <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-40 bg-transparent overflow-hidden transition-colors duration-500">
 
       <div className="mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="max-w-[800px] reveal">

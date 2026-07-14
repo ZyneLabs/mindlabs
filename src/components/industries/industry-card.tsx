@@ -25,7 +25,7 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
         <img
           src={industry.image}
           alt={industry.title}
-          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-30 group-hover:opacity-50 grayscale group-hover:grayscale-0"
+          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-30 group-hover:opacity-100 grayscale group-hover:grayscale-0"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
       </div>
@@ -53,7 +53,7 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
 
         <div className="mt-auto pt-3">
           <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
-            {industry.features.slice(0, 4).map((feature, i) => (
+            {industry.features.slice(0, 3).map((feature, i) => (
               <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground border border-border px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/30 transition-all bg-muted/50">
                 {feature}
               </li>

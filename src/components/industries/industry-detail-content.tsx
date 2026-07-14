@@ -17,7 +17,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
     <>
       {/* ── About Us ── */}
       {industry.aboutText && (
-        <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="grid lg:grid-cols-2 gap-20 items-start">
               <div className="reveal">
@@ -77,7 +77,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Why This Sector Needs a Specialist ── */}
       {industry.riskTable && (
-        <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Risk & Compliance</span>
@@ -164,7 +164,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── IT Hardware, Networking & Infrastructure ── */}
       {industry.infraSections && (
-        <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Infrastructure</span>
@@ -250,7 +250,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Our Recommended Approach (Phases) ── */}
       {industry.approach && (
-        <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Our Approach</span>
@@ -323,7 +323,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Why Partner With Us ── */}
       {industry.whyPartner && (
-        <section className="py-24 lg:py-32 bg-background transition-colors duration-500">
+        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Why MindLabs</span>

@@ -15,7 +15,7 @@ export default function HealthcareClients() {
   const { trackRecordTitle, trackRecordIntro, trackRecord, trackRecordFooter } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 bg-background transition-colors duration-500">
+    <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         <div className="mb-20 max-w-[800px] reveal">

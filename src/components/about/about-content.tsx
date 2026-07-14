@@ -46,7 +46,7 @@ const STRENGTHS = [
 
 export default function AboutContent() {
   return (
-    <div className=" bg-background pb-10">
+    <div className=" bg-transparent pb-10">
       <div className="mx-auto max-w-[1248px] px-5">
         
         {/* Intro & Strategy Section */}

@@ -15,7 +15,7 @@ export default function HealthcareDetails() {
   const { details } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 lg:py-32 bg-muted transition-colors duration-500">
+    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5 flex flex-col gap-28">
         {details.map((section, idx) => {
           const IconComponent = sectionIcons[section.id] || HelpCircle;

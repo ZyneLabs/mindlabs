@@ -7,7 +7,7 @@ export default function HealthcareAbout() {
   const { whoWeAre, whatThisMeans } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 bg-muted transition-colors duration-500">
+    <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         {/* ── Who We Are Text ── */}
