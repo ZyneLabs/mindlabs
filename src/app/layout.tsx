@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Roboto } from "next/font/google";
+import { Sora, Figtree } from "next/font/google";
 import "./globals.css";
-import "@/styles/style.css";
-import "@/styles/css2.css";
-import "@/styles/swiper-bundle.min.css";
-import "@/styles/swiper-bundle.min_1.css";
-import { LanguageProvider } from "@/lib/LanguageContext";
 
-const inter = Inter({
-  variable: "--font-inter",
+
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
@@ -17,19 +13,16 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-});
+
 
 export const metadata: Metadata = {
-  title: "Racon360® - Die All-in-One Software für die smarte Baustelle",
-  description: "Verwalte jeden Aspekt deiner Baustelle mit einer intelligenten, vernetzten Lösung - effizient, transparent und zukunftssicher.",
-  icons: {
-    icon: "/favicon.svg",
-  },
+  title: "MindLabs Technologies | Where Technology Meets Trust",
+  description: "Empowering organizations with secure, scalable, and modern IT solutions. Cybersecurity, IT Infrastructure, Cloud, AI, and more.",
+
 };
+
+import { Header, Footer, WhatsAppButton } from "@/components/shared";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
   children,
@@ -37,13 +30,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${roboto.variable} flex flex-col antialiased`}
+        className={`${figtree.variable} ${sora.variable} antialiased`}
       >
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div className="wrapper">
+            <Header />
+            <main className="page">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppButton />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
