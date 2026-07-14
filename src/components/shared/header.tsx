@@ -26,7 +26,9 @@ const Logo = ({ theme }: { theme?: string }) => {
     <div
       className={cn(
         "transition-all duration-500",
-        isDarkTheme ? "brightness-0 invert" : "brightness-0 invert-0",
+        isDarkTheme
+          ? "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"
+          : "brightness-0 invert-0 group-hover:brightness-100 group-hover:invert-0",
       )}
     >
       <img
@@ -141,7 +143,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           <Link
             href="/"
-            className="flex-shrink-0 transition-transform duration-300 hover:scale-105"
+            className="flex-shrink-0 transition-transform duration-300 hover:scale-105 group"
           >
             <Logo theme={currentTheme} />
           </Link>
