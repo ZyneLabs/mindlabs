@@ -31,16 +31,14 @@ export default function IndustriesListPage() {
   }, containerRef);
 
   return (
-    <div className="bg-muted bg-dot-grid min-h-screen  overflow-hidden transition-colors duration-500" ref={containerRef}>
-      {/* Ambient gradient mesh — multi-tone blobs for a vibrant backdrop */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="relative w-full h-full">
-          <div className="gradient-mesh-hero">
-            <div className="blob-1 float-shape" />
-            <div className="blob-2 float-shape" />
-            <div className="blob-3 float-shape" />
-            <div className="blob-4 float-shape" />
-          </div>
+    <div className="bg-muted bg-dot-grid min-h-screen overflow-x-hidden transition-colors duration-500" ref={containerRef}>
+      {/* Ambient gradient mesh — fixed so blobs cover viewport just like the home hero */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="gradient-mesh-hero">
+          <div className="blob-1 float-shape" />
+          <div className="blob-2 float-shape" />
+          <div className="blob-3 float-shape" />
+          <div className="blob-4 float-shape" />
         </div>
       </div>
 
