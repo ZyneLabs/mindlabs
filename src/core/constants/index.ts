@@ -778,21 +778,21 @@ export const WHY_CHOOSE_US = [
     title: 'Client-First Approach',
     text: 'We prioritize transparency, responsiveness, and long-term relationships built on trust and reliability.',
     button: 'Start Journey',
-    img: '/images/contact_us_premium_1777468930318.png',
+    img: '/images/client-first.png',
     icon: 'Heart'
   },
   {
     title: 'Security Focused',
     text: 'We adopt industry best practices and evolving standards to ensure your data and infrastructure remain protected.',
     button: 'Start Journey',
-    img: '/images/cybersecurity_hero_card_1777468690258.png',
+    img: '/images/security-focused.png',
     icon: 'Shield'
   },
   {
     title: 'Innovation',
     text: 'Future-ready technologies that keep you ahead of the curve. Whether itâ€™s AI or market intelligence, weâ€™ve got you covered.',
     button: 'Start Journey',
-    img: '/images/mission_vision_us_1777468862412.png',
+    img: '/images/innovation.png',
     icon: 'Zap'
   }
 ];
@@ -802,14 +802,14 @@ export const MISSION_VISION = [
     title: 'Our Mission',
     text: 'To maximize shareholdersâ€™ value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards',
     button: 'Read More',
-    img: '/images/our_mission_corporate.png',
+    img: '/images/mission.png',
     icon: 'Flag'
   },
   {
     title: 'Our Vision',
     text: 'To become the Leader in the Middle Eastern Region as a Provider of IT Solutions & Services and to evolve and elevate as one of the leading IT System integration company in this region.',
     button: 'Read More',
-    img: '/images/mission_vision_us_1777468862412.png',
+    img: '/images/vision.png',
     icon: 'Eye'
   }
 ];
@@ -834,7 +834,7 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
     title: 'Design',
     text: 'Architecting secure and scalable IT ecosystems tailored to your business, ensuring every component aligns with your growth trajectory.',
     button: 'Learn More',
-    img: '/images/cloud_infrastructure_card_1777468707406.png',
+    img: '/images/design.png',
     icon: 'PenTool',
     features: ['Solution Architecture', 'Security Blueprint', 'Scalability Planning']
   },
@@ -842,7 +842,7 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
     title: 'Deploy',
     text: 'Professional implementation and seamless integration with minimal disruption to your operations, backed by rigorous testing and validation.',
     button: 'Learn More',
-    img: '/images/ai_automation_card_1777468723019.png',
+    img: '/images/deploy.png',
     icon: 'Rocket',
     features: ['Agile Implementation', 'Seamless Integration', 'Quality Assurance']
   },
@@ -850,7 +850,7 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
     title: 'Manage',
     text: '24/7 managed services and proactive IT support ensuring your systems run at peak performance with industry-leading uptime.',
     button: 'Learn More',
-    img: '/images/enterprise_apps_card_1777468741485.png',
+    img: '/images/manage.png',
     icon: 'Settings',
     features: ['24/7 Monitoring', 'Proactive Support', 'Incident Management']
   },
@@ -858,7 +858,7 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
     title: 'Optimize',
     text: 'Continuous automation and performance improvement through data-driven insights, keeping you ahead in an ever-evolving technology landscape.',
     button: 'Learn More',
-    img: '/images/data_intelligence_card_1777468755888.png',
+    img: '/images/optimize.png',
     icon: 'TrendingUp',
     features: ['Performance Tuning', 'Process Automation', 'Innovation Pipeline']
   }
