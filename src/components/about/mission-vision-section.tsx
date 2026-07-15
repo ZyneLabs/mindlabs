@@ -34,7 +34,7 @@ export default function MissionVisionSection() {
           {MISSION_VISION.map((item, index) => (
             <div 
               key={index}
-              className="group relative bg-card rounded-[32px] overflow-hidden border border-border/50 hover:border-brand-blue/30 transition-all duration-500 hover:shadow-2xl"
+              className="group relative bg-card dark:bg-white/[0.04] rounded-[32px] overflow-hidden border border-border dark:border-white/10 hover:border-brand-blue/30 dark:hover:border-brand-blue/50 transition-all duration-500 hover:shadow-2xl dark:shadow-[0_0_0_1px_rgba(255,255,255,0.06)] dark:hover:shadow-[0_8px_32px_rgba(37,103,232,0.15)]"
             >
               {/* Image Header */}
               <div className="relative h-[250px] sm:h-[300px] w-full overflow-hidden">
@@ -43,7 +43,7 @@ export default function MissionVisionSection() {
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent"></div>
+                {/* <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div> */}
                 
                 
               </div>
