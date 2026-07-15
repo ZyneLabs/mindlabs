@@ -33,7 +33,7 @@ export default function IndustriesListPage() {
   return (
     <div className="bg-muted bg-dot-grid min-h-screen  overflow-hidden transition-colors duration-500" ref={containerRef}>
       {/* Ambient gradient mesh — multi-tone blobs for a vibrant backdrop */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <div className="absolute inset-0 pointer-events-none z-0">
         <div className="relative w-full h-full">
           <div className="gradient-mesh-hero">
             <div className="blob-1 float-shape" />
