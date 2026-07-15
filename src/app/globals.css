@@ -110,7 +110,7 @@
   }
 
   body {
-    @apply font-figtree text-foreground leading-relaxed bg-background min-h-screen antialiased overflow-x-clip;
+    @apply font-figtree text-foreground leading-relaxed bg-background min-h-screen antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -124,7 +124,8 @@
 
 @layer components {
   .wrapper {
-    @apply min-h-screen flex flex-col overflow-x-clip;
+    @apply min-h-screen flex flex-col;
+    overflow-x: clip;
   }
 
   .page {
