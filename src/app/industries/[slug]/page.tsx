@@ -56,11 +56,11 @@ export default function IndustryDetailPage() {
   if (slug === "healthcare") {
     return (
       <div
-        className="bg-muted bg-dot-grid transition-colors duration-500 min-h-screen overflow-x-hidden"
+        className="relative bg-muted bg-dot-grid transition-colors duration-500 min-h-screen"
         ref={containerRef}
       >
-        {/* Ambient gradient mesh — fixed so blobs cover viewport just like the home hero */}
-        <div className="fixed inset-0 pointer-events-none z-0">
+        {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
+        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
           <div className="gradient-mesh-hero">
             <div className="blob-1 float-item" />
             <div className="blob-2 float-item" />
@@ -82,11 +82,11 @@ export default function IndustryDetailPage() {
 
   return (
     <div
-      className="bg-muted bg-dot-grid transition-colors duration-500 min-h-screen overflow-x-hidden"
+      className="relative bg-muted bg-dot-grid transition-colors duration-500 min-h-screen"
       ref={containerRef}
     >
-      {/* Ambient gradient mesh — fixed so blobs cover viewport just like the home hero */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
+      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
         <div className="gradient-mesh-hero">
           <div className="blob-1 float-item" />
           <div className="blob-2 float-item" />

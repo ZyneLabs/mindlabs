@@ -31,9 +31,9 @@ export default function IndustriesListPage() {
   }, containerRef);
 
   return (
-    <div className="bg-muted bg-dot-grid min-h-screen overflow-x-hidden transition-colors duration-500" ref={containerRef}>
-      {/* Ambient gradient mesh — fixed so blobs cover viewport just like the home hero */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+    <div className="relative bg-muted bg-dot-grid min-h-screen transition-colors duration-500" ref={containerRef}>
+      {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
+      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
         <div className="gradient-mesh-hero">
           <div className="blob-1 float-shape" />
           <div className="blob-2 float-shape" />

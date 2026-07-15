@@ -52,7 +52,7 @@ const getGradient = (id: number) => {
 
 export default function Testimonials() {
   return (
-    <section className="py-16 lg:py-24 overflow-visible relative transition-colors duration-500" id="testimonials">
+    <section className="py-16 lg:py-24 overflow-visible relative transition-colors duration-500 bg-muted" id="testimonials">
       {/* Decorative Glows */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[120px] rounded-full"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[120px] rounded-full"></div>
