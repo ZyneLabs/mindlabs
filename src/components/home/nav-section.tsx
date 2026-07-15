@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { cn } from '@/core/lib/utils';
+import { SOLUTIONS_ECOSYSTEM_ITEMS } from '@/core/constants';
 
 export default function NavSection() {
   const [activeSection, setActiveSection] = useState('cybersecurity');
@@ -9,89 +10,8 @@ export default function NavSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
-  const items = [
-    {
-      id: 'cybersecurity',
-      title: 'Cybersecurity Solutions',
-      subtitle: 'Resilience is not optional',
-      description: 'Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.',
-      features: ['Endpoint Protection & XDR', 'Zero Trust Architecture', 'Vulnerability Assessment (VAPT)'],
-      img: '/images/cyber_security_banner.png',
-      reverse: false
-    },
-    {
-      id: 'infrastructure',
-      title: 'Infrastructure & Cloud',
-      subtitle: 'Secure & Scalable Backbone',
-      description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
-      features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
-      img: '/images/infra_and_cloud_banner.png',
-      reverse: true
-    },
-    {
-      id: 'ai-automation',
-      title: 'AI & Intelligent Automation',
-      subtitle: 'Transition to Intelligent Ecosystems',
-      description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
-      features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
-      img: '/images/ai_banner.png',
-      reverse: false
-    },
-    {
-      id: 'enterprise-apps',
-      title: 'Enterprise Applications',
-      subtitle: 'Modernize & Integrate',
-      description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
-      features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
-      img: '/images/enterprise_banner.png',
-      reverse: true
-    },
-    {
-      id: 'data-intelligence',
-      title: 'Data Intelligence',
-      subtitle: 'Data as a Strategic Asset',
-      description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
-      features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
-      img: '/images/data_intelligence_banner.png',
-      reverse: false
-    },
-    {
-      id: 'managed-services',
-      title: 'Managed IT & Hardware',
-      subtitle: 'Proactive Support & Systems',
-      description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
-      features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
-      img: '/images/managed_it_and_hardware.png',
-      reverse: true
-    },
-    {
-      id: 'digital-workplace',
-      title: 'Digital Workplace Solutions',
-      subtitle: 'Modernize Collaboration',
-      description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
-      features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
-      img: '/images/digital_workspace.png',
-      reverse: false
-    },
-    {
-      id: 'surveillance',
-      title: 'Surveillance & Physical Security',
-      subtitle: 'Complete Visibility & Control',
-      description: 'Our advanced physical security solutions ensure you have eyes on your infrastructure at all times, integrated with smart access control.',
-      features: ['CCTV Design & Installation', 'Access Control Systems', 'Compliance & Maintenance'],
-      img: '/images/surveilance_and_physical_security.png',
-      reverse: true
-    },
-    {
-      id: 'dms',
-      title: 'Document Management System',
-      subtitle: 'Centralized Visibility',
-      description: 'Manage enterprise documents with full control. Reduce paperwork, enhance compliance, and secure access across your organization.',
-      features: ['Digital Operations', 'Role-Based Access Control', 'Cloud Database Integration'],
-      img: '/images/doc_management_system.png',
-      reverse: false
-    }
-  ];
+  const items = SOLUTIONS_ECOSYSTEM_ITEMS;
+
 
   useEffect(() => {
     // Intersection Observer for Active State
@@ -139,7 +59,7 @@ export default function NavSection() {
         <div className="flex flex-col lg:flex-row gap-20 items-start">
           
           {/* Sticky Sidebar */}
-          <div className="hidden lg:block lg:w-1/4 z-30 sticky top-[120px]" ref={sidebarRef}>
+          <div className="hidden lg:block lg:w-[35%] z-30 sticky top-[120px]" ref={sidebarRef}>
              <nav className="flex flex-col gap-1 pr-8 relative">
                 {/* Vertical Progress Line Background */}
                 <div className="absolute left-0 top-0 w-[2px] h-full bg-border/30 -ml-[2px]"></div>
@@ -166,13 +86,13 @@ export default function NavSection() {
                       }
                     }}
                     className={cn(
-                      "pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-nowrap",
+                      "pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-normal block",
                       activeSection === item.id 
                         ? "text-brand-blue border-brand-blue" 
                         : "text-muted-foreground border-transparent hover:text-foreground hover:border-border"
                     )}
                   >
-                    {item.title.replace(' Solutions', '').replace(' & Intelligent Automation', '').replace(' & Hardware', '').replace(' System', '')}
+                    {item.title}
                   </a>
                 ))}
              </nav>
