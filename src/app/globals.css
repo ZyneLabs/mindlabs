@@ -106,10 +106,11 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    overflow-x: hidden;
   }
 
   body {
-    @apply font-figtree text-foreground leading-relaxed bg-background min-h-screen antialiased;
+    @apply font-figtree text-foreground leading-relaxed bg-background min-h-screen antialiased overflow-x-hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
