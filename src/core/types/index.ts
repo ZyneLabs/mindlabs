@@ -153,3 +153,14 @@ export interface HealthcareContent {
   };
 }
 
+export interface SolutionsEcosystemItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  features: string[];
+  img: string;
+  reverse: boolean;
+}
+
+
