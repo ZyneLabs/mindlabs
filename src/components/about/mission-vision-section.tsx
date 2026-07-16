@@ -5,14 +5,11 @@ import { Target, Eye } from 'lucide-react';
 import { cn } from '@/core/lib/utils';
 import React from 'react';
 
-const IconMap: Record<string, React.ReactNode> = {
-  Flag: <Target className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />, // Changed from Flag to Target for better meaning
-  Eye: <Eye className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />
-};
+
 
 export default function MissionVisionSection() {
   return (
-    <section className="py-20 lg:py-32 bg-transparent transition-colors duration-500 relative overflow-hidden">
+    <section className="py-20 lg:py-32 transition-colors duration-500 relative overflow-visible">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>

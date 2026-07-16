@@ -124,12 +124,12 @@
 
 @layer components {
   .wrapper {
-    @apply min-h-screen flex flex-col;
+    @apply min-h-screen flex flex-col bg-muted;
     overflow-x: clip;
   }
 
   .page {
-    @apply flex-auto;
+    @apply flex-auto flex flex-col;
   }
   
   /* Modern Button Styles */
@@ -305,4 +305,10 @@
 .bg-dot-grid {
   background-image: radial-gradient(circle, var(--dot-grid-color) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
+}
+
+/* Smooth fade-out mask for ambient background gradient meshes to prevent hard division lines */
+.gradient-mask-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
 }

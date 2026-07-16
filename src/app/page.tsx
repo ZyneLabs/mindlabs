@@ -12,7 +12,7 @@ import { HOW_WE_WORK } from "@/core/constants";
 
 export default function Home() {
   return (
-    <div className="bg-muted transition-colors duration-500 ">
+    <div className="bg-muted transition-colors duration-500 min-h-full">
       <Hero />
       <Features />
       <PartnersSection />

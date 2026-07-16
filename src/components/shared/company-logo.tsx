@@ -8,6 +8,7 @@ export interface CompanyLogoProps {
   name: string;
   className?: string;
   alt?: string;
+  src?: string;
 }
 
 
@@ -16,6 +17,7 @@ export default function CompanyLogo({
   name,
   className,
   alt,
+  src
 }: CompanyLogoProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -62,13 +64,13 @@ export default function CompanyLogo({
 
   return (
     <img
-      src={logoUrl}
+      src={src||logoUrl}
       alt={alt || `${name} Logo`}
       onError={() => setHasError(true)}
       loading="lazy"
       decoding="async"
       className={cn(
-        "max-w-full max-h-full object-contain transition-all duration-500 select-none pointer-events-none",
+        "w-full h-full object-contain transition-all duration-500 select-none pointer-events-none",
         className
       )}
     />
