@@ -69,7 +69,7 @@ export default function AboutContent() {
             </div>
           </div>
           
-          <div className="bg-muted/50 rounded-[32px] p-8 sm:p-12 border border-border/50">
+          <div  className="group p-8 rounded-[24px] bg-card border border-border/50 hover:border-brand-blue/30 transition-all duration-300 hover:shadow-xl hover:shadow-brand-blue/5">
             <h3 className="text-2xl font-bold font-serif mb-6">Our Strengths</h3>
             <p className="text-muted-foreground mb-8">
               We have extensive relationships with the world's leading companies and governments and work with organizations of all sizes. Our commitment to client satisfaction strengthens and extends our relationships.

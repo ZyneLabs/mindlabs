@@ -800,7 +800,7 @@ export const WHY_CHOOSE_US = [
 export const MISSION_VISION = [
   {
     title: 'Our Mission',
-    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards",
+    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards.",
     button: 'Read More',
     img: '/images/mission.png',
     icon: 'Flag'
@@ -929,6 +929,18 @@ export const CLIENTS: import('../types').Client[] = [
   { name: 'Thumbay Hospital', domain: 'thumbayhospital.com' },
   { name: 'Brands For Less', domain: 'brandsforless.ae' },
 ];
+export const EDUCATION_CLIENTS = [
+  { src: '/logos/ajman uni.png', name: 'Ajman University' },
+  { src: '/logos/athena edy.png', name: 'Athena EDY' },
+  { src: '/logos/elizabeth school.png', name: 'Elizabeth School' },
+  { src: '/logos/middlesex uni.png', name: 'Middlesex University Dubai' },
+  { src: '/logos/sceffield.avif', name: 'Sheffield University' },
+  { src: '/logos/scholar school.png', name: 'Scholar School' },
+  { src: '/logos/symbiosis.png', name: 'Symbiosis' },
+  { src: '/logos/University-of-Dubai.webp', name: 'University of Dubai' },
+  { src: '/logos/wollongong dubai.png', name: 'University of Wollongong Dubai' },
+];
+
 
 export const HEALTHCARE_CONTENT: HealthcareContent = {
   slug: "healthcare",

@@ -49,7 +49,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="py-16 lg:py-24 transition-colors duration-500 overflow-visible relative z-[5] bg-muted" >
+    <footer className="pt-8 pb-16 lg:pb-24 transition-colors duration-500 relative overflow-visible" >
       {/* Dot field texture */}
       <div className="dot-grid-overlay" />
       {/* Decorative Gradient */}
