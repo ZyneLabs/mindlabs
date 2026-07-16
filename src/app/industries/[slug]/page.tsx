@@ -60,7 +60,7 @@ export default function IndustryDetailPage() {
         ref={containerRef}
       >
         {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
-        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0">
           <div className="gradient-mesh-hero">
             <div className="blob-1 float-item" />
             <div className="blob-2 float-item" />
@@ -86,7 +86,7 @@ export default function IndustryDetailPage() {
       ref={containerRef}
     >
       {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
-      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0">
         <div className="gradient-mesh-hero">
           <div className="blob-1 float-item" />
           <div className="blob-2 float-item" />

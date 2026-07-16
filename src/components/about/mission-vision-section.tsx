@@ -5,10 +5,7 @@ import { Target, Eye } from 'lucide-react';
 import { cn } from '@/core/lib/utils';
 import React from 'react';
 
-const IconMap: Record<string, React.ReactNode> = {
-  Flag: <Target className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />, // Changed from Flag to Target for better meaning
-  Eye: <Eye className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />
-};
+
 
 export default function MissionVisionSection() {
   return (
