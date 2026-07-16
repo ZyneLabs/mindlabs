@@ -2,11 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { cn } from "@/core/lib/utils";
 
 const Logo = () => {
-  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -23,12 +21,7 @@ const Logo = () => {
       alt="MindLabs Logo"
       width="180"
       height="auto"
-      className={cn(
-        "block max-w-full h-auto transition-all duration-500",
-        resolvedTheme === "dark"
-          ? "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"
-          : "brightness-0 invert-0 group-hover:brightness-100 group-hover:invert-0",
-      )}
+      className="block max-w-full h-auto"
     />
   );
 };
