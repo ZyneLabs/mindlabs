@@ -3,7 +3,6 @@ import {
   Features, 
   AboutSection, 
   NavSection, 
-  Testimonials,
   StackedCardSection,
   PartnersSection,
   ClientsSection
@@ -16,6 +15,7 @@ export default function Home() {
       <Hero />
       <Features />
       <PartnersSection />
+      <ClientsSection />
       <AboutSection />
       <NavSection />
 
@@ -38,9 +38,6 @@ export default function Home() {
           </div>
         }
       />
-
-      <ClientsSection />
-      <Testimonials />
     </div>
   );
 }
