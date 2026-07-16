@@ -71,8 +71,8 @@ export default function PartnersSection() {
         }}
       >
         {/* Edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
+        {/* <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-48 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div> */}
 
         {/* Row 1 — scrolls left */}
         <div 
