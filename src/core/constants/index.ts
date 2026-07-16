@@ -800,7 +800,7 @@ export const WHY_CHOOSE_US = [
 export const MISSION_VISION = [
   {
     title: 'Our Mission',
-    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards",
+    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards.",
     button: 'Read More',
     img: '/images/mission.png',
     icon: 'Flag'
