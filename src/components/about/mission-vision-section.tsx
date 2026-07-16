@@ -9,7 +9,7 @@ import React from 'react';
 
 export default function MissionVisionSection() {
   return (
-    <section className="py-20 lg:py-32 bg-transparent transition-colors duration-500 relative overflow-hidden">
+    <section className="py-20 lg:py-32 transition-colors duration-500 relative overflow-visible">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>

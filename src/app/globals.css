@@ -124,12 +124,12 @@
 
 @layer components {
   .wrapper {
-    @apply min-h-screen flex flex-col;
+    @apply min-h-screen flex flex-col bg-muted;
     overflow-x: clip;
   }
 
   .page {
-    @apply flex-auto;
+    @apply flex-auto flex flex-col;
   }
   
   /* Modern Button Styles */
