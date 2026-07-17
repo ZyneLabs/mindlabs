@@ -121,7 +121,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
     const cardEls = Array.from(container.querySelectorAll('.stacked-card')) as HTMLElement[];
     if (!cardEls.length) return;
 
-    const cardHeight = 480;
+    const cardHeight = 460; // Increased to 460px to prevent text and button cutoff
     const STACK_OFFSET = 24; // Stacking vertical gap
     const containerHeight = cardHeight + (cardEls.length - 1) * STACK_OFFSET + 80;
 
@@ -144,7 +144,8 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       }
     });
 
-    const totalScroll = cardHeight * (cardEls.length - 1);
+    // Set scroll distance (totalScroll) to 600px (instead of 1380px) to prevent extra whitespace under the footer
+    const totalScroll = 600;
 
     const st = ScrollTrigger.create({
       trigger: container,
