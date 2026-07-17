@@ -47,9 +47,9 @@ export default function HealthcareDetails() {
               </div>
 
               {/* Checklist & Stats Area */}
-              <div className={`flex flex-col gap-6 w-full ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+              <div className={`flex flex-col  gap-6 w-full ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                 {/* Checklist Card */}
-                <div className="bg-card rounded-[2rem] p-8 lg:p-10 border border-border hover:border-brand-lime/30 transition-all duration-300 group">
+                <div className="bg-background rounded-[2rem] p-8 lg:p-10 border border-border hover:border-brand-lime/30 transition-all duration-300 group">
                   <h4 className="text-sm font-bold text-foreground mb-6 uppercase tracking-wider">
                     Key Scope &amp; Focus Areas
                   </h4>
@@ -69,7 +69,7 @@ export default function HealthcareDetails() {
                 {section.stats && (
                   <div className="grid grid-cols-3 gap-4 w-full text-center mt-2">
                     {section.stats.map((stat, i) => (
-                      <div key={i} className="flex flex-col gap-2 p-5 rounded-2xl bg-card border border-border hover:border-brand-lime/30 transition-all duration-300">
+                      <div key={i} className="flex flex-col gap-2 p-5 rounded-2xl bg-background border border-border hover:border-brand-lime/30 transition-all duration-300">
                         <span className="text-xl lg:text-2xl font-bold text-brand-lime font-serif leading-none">{stat.value}</span>
                         <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground leading-tight">{stat.label}</span>
                       </div>

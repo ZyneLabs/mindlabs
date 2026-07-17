@@ -29,7 +29,7 @@ export default function HealthcareFocus() {
               return (
                 <div
                   key={i}
-                  className="flex gap-5 items-center p-6 rounded-2xl border border-border bg-card hover:border-brand-lime/30 hover:bg-brand-lime/5 transition-all duration-300 group"
+                  className="flex gap-5 items-center p-6 rounded-2xl border border-border bg-background hover:border-brand-lime/30 hover:bg-brand-lime/5 transition-all duration-300 group"
                 >
                   <div className="w-10 h-10 rounded-lg bg-brand-lime/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-lime/20 transition-colors">
                     <IconComponent className="w-5 h-5 text-brand-lime" />
@@ -54,9 +54,9 @@ export default function HealthcareFocus() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {whyChooseUs.map((item, i) => (
-              <Card key={i} className="rounded-[2rem] border border-border bg-card p-10 hover:border-brand-lime/25 transition-all duration-300">
+              <Card key={i} className="rounded-[2rem] border border-border bg-background p-10 hover:border-brand-lime/25 transition-all duration-300">
                 <CardContent className="p-0">
-                  <h3 className="text-xl font-bold text-foreground mb-4 font-serif">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-foreground mb-4 font-serif group-hover:text-brand-lime ">{item.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                 </CardContent>
               </Card>

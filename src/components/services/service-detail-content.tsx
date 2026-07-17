@@ -14,7 +14,7 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
           <div className="reveal">
             <h2 className="text-4xl lg:text-5xl font-bold mb-10 leading-tight text-foreground">
               Solving complex problems with{" "}
-              <span className="text-brand-blue">
+              <span className="text-brand-lime">
                 intelligent engineering.
               </span>
             </h2>
@@ -28,8 +28,8 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
             <div className="grid sm:grid-cols-2 gap-8">
               {service.features.map((feature, idx) => (
                 <div key={idx} className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-4 h-4 text-brand-blue" />
+                  <div className="w-8 h-8 rounded-lg bg-brand-lime/10 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-brand-lime" />
                   </div>
                   <span className="font-bold text-foreground/80">{feature}</span>
                 </div>

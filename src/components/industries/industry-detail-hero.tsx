@@ -31,7 +31,7 @@ export default function IndustryDetailHero({ industry }: IndustryDetailHeroProps
       {/* Decorative floating shape */}
       <div className="absolute top-1/2 right-[10%] -translate-y-1/2 hidden lg:block float-item">
         <div className="w-64 h-64 bg-brand-lime/10 dark:bg-brand-lime/15 rounded-[2rem] rotate-45 flex items-center justify-center backdrop-blur-3xl border border-border transition-colors duration-500">
-          <div className="w-32 h-32 bg-brand-blue/20 rounded-full blur-xl animate-pulse"></div>
+          <div className="w-32 h-32 bg-brand-lime/20 rounded-full blur-xl animate-pulse"></div>
         </div>
       </div>
     </section>

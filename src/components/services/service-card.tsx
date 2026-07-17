@@ -35,7 +35,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       <div className="relative h-full p-10 flex flex-col z-10 justify-between">
         <div>
           <div className="flex items-end justify-end mb-10 w-full">
-            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-blue group-hover:text-brand-blue transition-all duration-500 backdrop-blur-md">
+            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
               <ArrowUpRight className="w-6 h-6" />
             </div>
           </div>
@@ -55,12 +55,12 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         <div className="mt-auto pt-3">
           <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
             {service.features.slice(0, 3).map((feature, i) => (
-              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-blue group-hover:border-brand-blue/50 transition-all bg-white/5 backdrop-blur-sm">
+              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/50 transition-all bg-white/5 backdrop-blur-sm">
                 {feature}
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex items-center gap-4 text-brand-blue dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px]">
+          <div className="mt-10 flex items-center gap-4 text-brand-lime dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px]">
             <span className="w-10 h-[1px] bg-brand-blue/20 dark:bg-brand-lime/20 group-hover:w-24 transition-all duration-700"></span>
             <span>Explore Detail</span>
           </div>
