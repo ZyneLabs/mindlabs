@@ -1,13 +1,28 @@
 'use client';
 
 import { useRef } from 'react';
-import { SERVICES } from '@/core/constants';
+import { SERVICES, SOLUTIONS_ECOSYSTEM_ITEMS } from '@/core/constants';
 import { useGsap } from '@/core/hooks/use-gsap';
 import { gsap } from 'gsap';
 import { ServiceHero, ServiceCard, ServiceCTA } from '@/components/services';
 
 export default function ServicesListPage() {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Map the core services from SOLUTIONS_ECOSYSTEM_ITEMS to the details in SERVICES to ensure exact same 6 items and order
+  const coreServices = SERVICES;
+  // const coreServices = SOLUTIONS_ECOSYSTEM_ITEMS.map((item) => {
+  //   const slugMap: Record<string, string> = {
+  //     'cybersecurity': 'cybersecurity-solutions',
+  //     'infrastructure': 'infrastructure-cloud',
+  //     'ai-automation': 'ai-automation',
+  //     'data-intelligence': 'data-intelligence',
+  //     'digital-workplace': 'digital-workplace',
+  //     'managed-services': 'managed-it-cloud',
+  //   };
+  //   const targetSlug = slugMap[item.id];
+  //   return SERVICES.find((s) => s.slug === targetSlug);
+  // }).filter((s): s is typeof SERVICES[number] => !!s);
 
   useGsap(() => {
     // Entrance animation
@@ -48,7 +63,7 @@ export default function ServicesListPage() {
 
           {/* Services Grid - Ultra-Premium Bento Layout */}
           <div className="grid md:grid-cols-3 lg:grid-cols-12 gap-8 reveal">
-            {SERVICES.map((service, index) => (
+            {coreServices.map((service, index) => (
               <ServiceCard key={service.slug} service={service} index={index} />
             ))}
           </div>

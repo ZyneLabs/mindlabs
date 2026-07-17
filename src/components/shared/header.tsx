@@ -25,7 +25,14 @@ const Logo = () => {
         alt="MindLabs Logo"
         width="180"
         height="auto"
-        className="block max-w-full h-auto"
+        className="block dark:hidden max-w-full h-auto"
+      />
+      <img
+        src="/logo-dark.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="hidden dark:block max-w-full h-auto"
       />
     </div>
   );

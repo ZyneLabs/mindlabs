@@ -76,7 +76,7 @@ export const SERVICES: Service[] = [
     image: "/images/ai_banner.png",
     detailedContent: "By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed and accuracy. Our automation programs are designed to reduce repetitive workloads and minimize errors."
   },
-  {
+ /*  {
     slug: "enterprise-applications",
     title: "Enterprise Applications",
     description: "Modernize applications, integrate platforms, and improve digital experiences through agile engineering.",
@@ -90,12 +90,12 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/enterprise_banner.png",
     detailedContent: "We help businesses modernize applications, integrate platforms, and improve digital experiences. From CRM solutions to custom application engineering and MDM."
-  },
+  }, */
   {
     slug: "data-intelligence",
     title: "Data Intelligence & Analytics",
     description: "Transform raw information into actionable intelligence that drives informed decision-making.",
-    icon: "BarChart3",
+    icon: "Database",
     features: [
       "Data Engineering",
       "Competitive Intelligence",
@@ -121,11 +121,11 @@ export const SERVICES: Service[] = [
     image: "/images/digital_workspace.png",
     detailedContent: "Enable seamless collaboration and secure access with our modern workplace solutions, including unified communication and virtual meeting platforms."
   },
-  {
+   {
     slug: "managed-it-cloud",
     title: "Managed IT and Cloud Services",
     description: "Proactive IT management designed to reduce downtime and improve performance.",
-    icon: "Settings2",
+    icon: "Target",
     features: [
       "Cloud Migration & Deployment",
       "Backup & Disaster Recovery",
@@ -136,7 +136,7 @@ export const SERVICES: Service[] = [
     image: "/images/doc_management_system.png",
     detailedContent: "Our managed services provide proactive oversight and support to ensure your IT operations remain uninterrupted and optimized for peak performance."
   },
-  {
+/*  {
     slug: "hardware-peripherals",
     title: "Hardware & IT Peripherals",
     description: "Enterprise-grade IT hardware sourced from globally trusted brands with expert configuration.",
@@ -164,7 +164,7 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/surveilance_and_physical_security.png",
     detailedContent: "Our advanced physical security solutions provide comprehensive monitoring and control, protecting your facilities with cutting-edge surveillance technology."
-  }
+  } */
 ];
 
 export const INDUSTRIES: Industry[] = [
@@ -1146,15 +1146,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
     img: '/images/ai_banner.png',
     reverse: false
   },
-  {
-    id: 'enterprise-apps',
-    title: 'Enterprise Applications',
-    subtitle: 'Modernize & Integrate',
-    description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
-    features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
-    img: '/images/enterprise_banner.png',
-    reverse: true
-  },
+  
   {
     id: 'data-intelligence',
     title: 'Data Intelligence',
@@ -1182,24 +1174,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
     img: '/images/digital_workspace.png',
     reverse: false
   },
-  {
-    id: 'surveillance',
-    title: 'Surveillance & Physical Security',
-    subtitle: 'Complete Visibility & Control',
-    description: 'Our advanced physical security solutions ensure you have eyes on your infrastructure at all times, integrated with smart access control.',
-    features: ['CCTV Design & Installation', 'Access Control Systems', 'Compliance & Maintenance'],
-    img: '/images/surveilance_and_physical_security.png',
-    reverse: true
-  },
-  {
-    id: 'dms',
-    title: 'Document Management System',
-    subtitle: 'Centralized Visibility',
-    description: 'Manage enterprise documents with full control. Reduce paperwork, enhance compliance, and secure access across your organization.',
-    features: ['Digital Operations', 'Role-Based Access Control', 'Cloud Database Integration'],
-    img: '/images/doc_management_system.png',
-    reverse: false
-  }
+  
 ];
 
 
