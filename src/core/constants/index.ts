@@ -133,7 +133,7 @@ export const SERVICES: Service[] = [
       "Managed IT Support",
       "Infrastructure Optimisation"
     ],
-    image: "/images/doc_management_system.png",
+    image: "/images/managed_it_and_hardware.png",
     detailedContent: "Our managed services provide proactive oversight and support to ensure your IT operations remain uninterrupted and optimized for peak performance."
   },
 /*  {
