@@ -72,6 +72,7 @@ export interface StackedCard {
   img: string;
   icon: string;
   features?: string[];
+  link?: string;
 }
 
 export interface HealthcareOffering {

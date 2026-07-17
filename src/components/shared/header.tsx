@@ -9,7 +9,7 @@ import { cn } from "@/core/lib/utils";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const Logo = ({ theme }: { theme?: string }) => {
+const Logo = () => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -18,25 +18,21 @@ const Logo = ({ theme }: { theme?: string }) => {
 
   if (!mounted) return <div className="w-[180px] h-[40px]" />;
 
-  // In light mode, use dark logo. In dark mode, use white logo.
-  // The header background (scrolled or transparent) is now aligned with the theme.
-  const isDarkTheme = theme === "dark";
-
   return (
-    <div
-      className={cn(
-        "transition-all duration-500",
-        isDarkTheme
-          ? "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"
-          : "brightness-0 invert-0 group-hover:brightness-100 group-hover:invert-0",
-      )}
-    >
+    <div>
       <img
         src="/logo.png"
         alt="MindLabs Logo"
         width="180"
         height="auto"
-        className="block max-w-full h-auto"
+        className="block dark:hidden max-w-full h-auto"
+      />
+      <img
+        src="/logo-dark.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="hidden dark:block max-w-full h-auto"
       />
     </div>
   );
@@ -145,7 +141,7 @@ export default function Header() {
             href="/"
             className="flex-shrink-0 transition-transform duration-300 hover:scale-105 group"
           >
-            <Logo theme={currentTheme} />
+            <Logo />
           </Link>
 
           <ul className="hidden lg:flex items-center gap-12">
