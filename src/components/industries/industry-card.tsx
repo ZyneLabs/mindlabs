@@ -57,7 +57,7 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
         <div className="mt-auto pt-3">
           <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
             {industry.features.slice(0, 3).map((feature, i) => (
-              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-blue group-hover:border-brand-blue/50 transition-all bg-white/5 backdrop-blur-sm">
+              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-blue/50 transition-all bg-white/5 backdrop-blur-sm">
                 {feature}
               </li>
             ))}

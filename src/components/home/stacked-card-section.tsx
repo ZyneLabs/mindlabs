@@ -42,7 +42,7 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
       {/* Content Side */}
       <div className="w-full md:w-[48%] flex flex-col justify-center items-start md:pr-6 lg:pr-8 relative z-10">
         {/* Icon */}
-        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-blue dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
+        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-lime dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
           {IconMap[card.icon]}
         </div>
 

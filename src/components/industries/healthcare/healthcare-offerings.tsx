@@ -27,7 +27,7 @@ export default function HealthcareOfferings() {
             return (
               <Card
                 key={i}
-                className="rounded-[2rem] border border-border bg-card p-8 hover:border-brand-lime/30 transition-all duration-300 group flex flex-col justify-between"
+                className="rounded-[2rem] border border-border bg-background p-8 hover:border-brand-lime/30 transition-all duration-300 group flex flex-col justify-between"
               >
                 <CardContent className="p-0">
                   <div className="w-12 h-12 rounded-xl bg-brand-lime/10 flex items-center justify-center mb-8 group-hover:bg-brand-lime/20 transition-colors">

@@ -56,7 +56,7 @@ export default function ClientsSection() {
             Our Clients
           </span>
           <h3 className="text-3xl lg:text-5xl font-bold font-serif text-foreground tracking-tight mb-6">
-            Trusted by <span className="text-brand-blue">Industry Leaders</span>
+            Trusted by <span className="text-brand-lime">Industry Leaders</span>
           </h3>
           <p className="text-lg text-muted-foreground max-w-[600px] mx-auto leading-relaxed">
             Partnering with leading organizations across the region to deliver transformative technology solutions.

@@ -36,7 +36,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
               {/* What We Bring */}
               {industry.whatWeBring && (
                 <div className="reveal">
-                  <div className="bg-muted rounded-[2rem] p-8 lg:p-10 border border-border">
+                  <div className="  border border-border/50 bg-background hover:border-brand-lime/30 transition-all duration-300 hover:shadow-xl hover:shadow-brand-liime/5 rounded-[2rem] p-8 lg:p-10">
                     <h3 className="text-xl font-bold text-foreground mb-8">What We Bring to {industry.title.split(' — ')[0]} Clients</h3>
                     <div className="flex flex-col gap-5">
                       {industry.whatWeBring.map((item, i) => (
@@ -58,7 +58,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Badges ── */}
       {industry.badges && (
-        <section className="py-10 bg-muted border-y border-border transition-colors duration-500">
+        <section className="py-6 bg-transparent  transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="flex flex-wrap gap-4 justify-center">
               {industry.badges.map((badge, i) => (
@@ -120,10 +120,10 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Solutions & Services ── */}
       {industry.solutionsTable && (
-        <section className="py-24 bg-muted transition-colors duration-500">
+        <section className="py-24 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
-              <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">Solutions & Services</span>
+              <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Solutions & Services</span>
               <h2 className="text-3xl lg:text-5xl font-bold font-serif text-foreground leading-tight max-w-[700px] mb-6">
                 Solutions & Services — Aligned to {industry.title.split(' — ')[0]} Priorities
               </h2>
@@ -179,7 +179,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
               {industry.infraSections.map((section, i) => (
                 <div
                   key={i}
-                  className="p-8 rounded-[2rem] border border-border bg-card hover:border-brand-lime/30 hover:bg-brand-lime/5 transition-all duration-300 group"
+                  className="p-8 rounded-[2rem] border border-border bg-background hover:border-brand-lime/30 hover:bg-brand-lime/5 transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-9 h-9 rounded-xl bg-brand-lime/10 flex items-center justify-center group-hover:bg-brand-lime/20 transition-colors">
@@ -204,10 +204,10 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Managed Security Services ── */}
       {industry.managedSecurityTable && (
-        <section className="py-24 bg-muted transition-colors duration-500">
+        <section className="py-24 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
-              <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">Managed Security</span>
+              <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Managed Security</span>
               <h2 className="text-3xl lg:text-5xl font-bold font-serif text-foreground leading-tight max-w-[700px] mb-6">
                 Managed Security Services
               </h2>
@@ -265,7 +265,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
               {industry.approach.map((phase, i) => (
                 <div
                   key={i}
-                  className="relative p-8 rounded-[2rem] border border-border bg-card hover:border-brand-lime/30 transition-all duration-300 group"
+                  className="relative p-8 rounded-[2rem] border border-border bg-background hover:border-brand-lime/30 transition-all duration-300 group"
                 >
                 {/*   <div className="w-10 h-10 rounded-full border-2 border-brand-lime/30 flex items-center justify-center mb-6 group-hover:border-brand-lime transition-colors">
                     <span className="text-brand-lime font-bold text-sm">{String(i + 1).padStart(2, '0')}</span>
@@ -288,7 +288,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
 
       {/* ── Our Suggestions ── */}
       {industry.suggestions && (
-        <section className="py-24 bg-muted transition-colors duration-500">
+        <section className="py-24 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="mb-16 reveal">
               <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Key Recommendations</span>

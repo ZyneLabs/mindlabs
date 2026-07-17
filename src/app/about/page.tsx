@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1248px] px-5 relative z-10 text-center">
             <span className="text-brand-lime font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Company Profile</span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif text-foreground tracking-tight mb-6 max-w-[900px] mx-auto leading-tight">
-              Empowering High-Performance <span className="text-brand-blue">Businesses & Governments</span>
+              Empowering High-Performance <span className="text-brand-lime">Businesses & Governments</span>
             </h1>
           </div>
         </section>
@@ -54,7 +54,7 @@ export default function AboutPage() {
           header={
             <div key="why-choose-us-header" className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="max-w-[700px]">
-                <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-3 sm:mb-4 block">The MindLabs Advantage</span>
+                <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-3 sm:mb-4 block">The MindLabs Advantage</span>
                 <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
                   Why Choose <br />
                   <span className="text-muted-foreground">MindLabs?</span>
