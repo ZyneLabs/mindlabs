@@ -31,7 +31,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const SERVICES: Service[] = [
    {
     slug: "hardware-peripherals",
-    title: "Hardware & IT Peripherals",
+    title: "IT and Hardware",
     description: "Deliver enterprise technology with reliable hardware, expert deployment, and ongoing support.",
     icon: "Cpu",
     features: [
@@ -157,7 +157,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "infrastructure-cloud",
-    title: "Infrastructure & Cloud",
+    title: "Infrastructure",
     description: "Build secure, scalable infrastructure that powers resilient and future-ready digital transformation.",
     icon: "Cloud",
     features: [
@@ -237,7 +237,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "ai-automation",
-    title: "AI & Intelligent Automation",
+    title: "AI & Automation",
     description: "Accelerate innovation through intelligent automation that transforms productivity and business outcomes.",
     icon: "Zap",
     features: [
@@ -986,7 +986,7 @@ export const PARTNERS: import('../types').Partner[] = [
   { name: 'Cloudmon', domain: 'cloudmon' },
   { name: 'BluSapphire', domain: 'blusapphire.com' },
 
-  // Infrastructure & Cloud
+  // Infrastructure
   { name: 'Huawei', domain: 'huawei.com' },
   { name: 'Dell Technologies', domain: 'dell.com' },
   { name: 'HP', domain: 'hp.com' },
@@ -1242,7 +1242,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'infrastructure',
-    title: 'Infrastructure & Cloud',
+    title: 'Infrastructure',
     subtitle: 'Secure & Scalable Backbone',
     description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
     features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
@@ -1251,7 +1251,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'ai-automation',
-    title: 'AI & Intelligent Automation',
+    title: 'AI & Automation',
     subtitle: 'Transition to Intelligent Ecosystems',
     description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
     features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
@@ -1260,7 +1260,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'hardware-peripherals',
-    title: 'Hardware & IT Peripherals',
+    title: 'IT and Hardware',
     subtitle: 'Enterprise-Grade Procurement',
     description: 'We supply enterprise-grade IT hardware sourced from globally trusted brands with expert configuration and support.',
     features: ['High-Performance Workstations', 'Enterprise Servers & Storage', 'Smart Boards & Displays'],
