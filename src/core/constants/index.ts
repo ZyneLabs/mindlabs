@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
    {
     slug: "hardware-peripherals",
     title: "Hardware & IT Peripherals",
-    description: "We supply enterprise-grade IT hardware sourced from globally trusted brands.",
+    description: "Deliver enterprise technology with reliable hardware, expert deployment, and ongoing support.",
     icon: "Cpu",
     features: [
       "Desktops & High Performance Workstations",
@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
   {
     slug: "networking",
     title: "Networking",
-    description: "In today's connected enterprise, a reliable and secure network is the foundation of every digital initiative.",
+    description: "Enable secure, high-performance connectivity that keeps your business always connected seamlessly.",
     icon: "Network",
     features: [
       "Campus Networking",
@@ -115,7 +115,7 @@ export const SERVICES: Service[] = [
   {
     slug: "cybersecurity-solutions",
     title: "Cybersecurity Solutions",
-    description: "Strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.",
+    description: "Protect your business with proactive cybersecurity built for today’s evolving digital threats.",
     icon: "Shield",
     features: [
       "Endpoint Protection & Extended Detection and Response (XDR)",
@@ -158,7 +158,7 @@ export const SERVICES: Service[] = [
   {
     slug: "infrastructure-cloud",
     title: "Infrastructure & Cloud",
-    description: "We design and implement secure, high-performance infrastructure environments that balance scalability with operational efficiency.",
+    description: "Build secure, scalable infrastructure that powers resilient and future-ready digital transformation.",
     icon: "Cloud",
     features: [
       "Hybrid & Public Cloud Deployment",
@@ -189,7 +189,7 @@ export const SERVICES: Service[] = [
   {
     slug: "audio-visual-solutions",
     title: "Audio Visual Solutions",
-    description: "We design and implement intelligent audio visual environments that enhance communication, collaboration, and user experience.",
+    description: "Create immersive collaboration spaces with intelligent audio visual solutions for every workplace.",
     icon: "Tv",
     features: [
       "Smart Classrooms",
@@ -238,7 +238,7 @@ export const SERVICES: Service[] = [
   {
     slug: "ai-automation",
     title: "AI & Intelligent Automation",
-    description: "We enable organizations to transition from manual processes to intelligent, automated ecosystems.",
+    description: "Accelerate innovation through intelligent automation that transforms productivity and business outcomes.",
     icon: "Zap",
     features: [
       "AI / ML Solutions",
