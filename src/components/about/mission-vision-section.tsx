@@ -53,6 +53,9 @@ export default function MissionVisionSection() {
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                   {item.text}
                 </p>
+                <p className="text-base sm:text-lg mt-4 text-muted-foreground leading-relaxed">
+                  {item.text1}
+                </p>
               </div>
             </div>
           ))}
