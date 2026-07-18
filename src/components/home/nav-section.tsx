@@ -2,121 +2,95 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { cn } from '@/core/lib/utils';
+import { SOLUTIONS_ECOSYSTEM_ITEMS } from '@/core/constants';
+
+const TOP_OFFSET = 120;
 
 export default function NavSection() {
   const [activeSection, setActiveSection] = useState('cybersecurity');
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const sidebarWrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const flexRowRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
-  const items = [
-    {
-      id: 'cybersecurity',
-      title: 'Cybersecurity Solutions',
-      subtitle: 'Resilience is not optional',
-      description: 'Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.',
-      features: ['Endpoint Protection & XDR', 'Zero Trust Architecture', 'Vulnerability Assessment (VAPT)'],
-      img: '/images/cyber_security_banner.png',
-      reverse: false
-    },
-    {
-      id: 'infrastructure',
-      title: 'Infrastructure & Cloud',
-      subtitle: 'Secure & Scalable Backbone',
-      description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
-      features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
-      img: '/images/infra_and_cloud_banner.png',
-      reverse: true
-    },
-    {
-      id: 'ai-automation',
-      title: 'AI & Intelligent Automation',
-      subtitle: 'Transition to Intelligent Ecosystems',
-      description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
-      features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
-      img: '/images/ai_banner.png',
-      reverse: false
-    },
-    {
-      id: 'enterprise-apps',
-      title: 'Enterprise Applications',
-      subtitle: 'Modernize & Integrate',
-      description: 'We help businesses modernize applications, integrate platforms, and improve digital experiences through engineering excellence.',
-      features: ['Dynamics 365 & Power Platform', 'Custom Application Development', 'Agile & DevSecOps'],
-      img: '/images/enterprise_banner.png',
-      reverse: true
-    },
-    {
-      id: 'data-intelligence',
-      title: 'Data Intelligence',
-      subtitle: 'Data as a Strategic Asset',
-      description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
-      features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
-      img: '/images/data_intelligence_banner.png',
-      reverse: false
-    },
-    {
-      id: 'managed-services',
-      title: 'Managed IT & Hardware',
-      subtitle: 'Proactive Support & Systems',
-      description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
-      features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
-      img: '/images/managed_it_and_hardware.png',
-      reverse: true
-    },
-    {
-      id: 'digital-workplace',
-      title: 'Digital Workplace Solutions',
-      subtitle: 'Modernize Collaboration',
-      description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
-      features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
-      img: '/images/digital_workspace.png',
-      reverse: false
-    },
-    {
-      id: 'surveillance',
-      title: 'Surveillance & Physical Security',
-      subtitle: 'Complete Visibility & Control',
-      description: 'Our advanced physical security solutions ensure you have eyes on your infrastructure at all times, integrated with smart access control.',
-      features: ['CCTV Design & Installation', 'Access Control Systems', 'Compliance & Maintenance'],
-      img: '/images/surveilance_and_physical_security.png',
-      reverse: true
-    },
-    {
-      id: 'dms',
-      title: 'Document Management System',
-      subtitle: 'Centralized Visibility',
-      description: 'Manage enterprise documents with full control. Reduce paperwork, enhance compliance, and secure access across your organization.',
-      features: ['Digital Operations', 'Role-Based Access Control', 'Cloud Database Integration'],
-      img: '/images/doc_management_system.png',
-      reverse: false
-    }
-  ];
+  const items = SOLUTIONS_ECOSYSTEM_ITEMS;
 
+  // ── Active section tracker ─────────────────────────────────────
   useEffect(() => {
-    // Intersection Observer for Active State
     const observerOptions = {
       root: null,
       rootMargin: '-30% 0px -50% 0px',
-      threshold: 0
+      threshold: 0,
     };
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
       });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    }, observerOptions);
 
     Object.values(sectionRefs.current).forEach((section) => {
       if (section) observer.observe(section);
     });
 
+    return () => observer.disconnect();
+  }, []);
+
+  // ── JS sticky sidebar ──────────────────────────────────────────
+  // CSS position:sticky breaks when overflow-x:clip is set on <html>
+  // (Chromium treats body as the scroll root in that case).
+  // We replicate sticky with position:fixed + measured offsets.
+  useEffect(() => {
+    const handleSticky = () => {
+      if (window.innerWidth < 1024) return; // desktop only
+
+      const wrapper   = sidebarWrapperRef.current;
+      const sidebar   = sidebarRef.current;
+      const container = containerRef.current;
+      const flexRow   = flexRowRef.current;
+      if (!wrapper || !sidebar || !container || !flexRow) return;
+
+      // Use the flex row rect for trigger — avoids overlapping the heading
+      const flexRowRect   = flexRow.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
+      const wrapperRect   = wrapper.getBoundingClientRect();
+      const sidebarH      = sidebar.offsetHeight;
+
+      if (flexRowRect.top > TOP_OFFSET) {
+        // Flex row hasn't reached threshold yet → normal flow
+        sidebar.style.cssText = '';
+      } else if (containerRect.bottom > sidebarH + TOP_OFFSET) {
+        // In sticky zone → fix in place
+        sidebar.style.cssText = `
+          position: fixed;
+          top: ${TOP_OFFSET}px;
+          left: ${wrapperRect.left}px;
+          width: ${wrapperRect.width}px;
+          z-index: 30;
+        `;
+      } else {
+        // Past section bottom → pin to bottom
+        sidebar.style.cssText = `
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          z-index: 30;
+        `;
+      }
+    };
+
+    window.addEventListener('scroll', handleSticky, { passive: true });
+    window.addEventListener('resize', handleSticky);
+
+    // Run once after paint to capture initial positions
+    const raf = requestAnimationFrame(handleSticky);
+
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', handleSticky);
+      window.removeEventListener('resize', handleSticky);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -135,71 +109,71 @@ export default function NavSection() {
             We bridge the gap between complex infrastructure and seamless operation with expert consulting and precision deployment.
           </p>
         </div>
-        
-        <div className="flex flex-col lg:flex-row gap-20 items-start">
-          
-          {/* Sticky Sidebar */}
-          <div className="hidden lg:block lg:w-1/4 z-30 sticky top-[120px]" ref={sidebarRef}>
-             <nav className="flex flex-col gap-1 pr-8 relative">
-                {/* Vertical Progress Line Background */}
-                <div className="absolute left-0 top-0 w-[2px] h-full bg-border/30 -ml-[2px]"></div>
-                
+
+        <div className="flex flex-col lg:flex-row gap-20 items-start" ref={flexRowRef}>
+
+          {/* ── Sidebar wrapper (stays in flex flow as placeholder) ── */}
+          <div
+            ref={sidebarWrapperRef}
+            className="hidden lg:block lg:w-[35%] relative"
+          >
+            {/* Inner div gets JS sticky styles applied */}
+            <div ref={sidebarRef}>
+              <nav className="flex flex-col gap-1 pr-8 relative">
+                {/* Vertical progress line */}
+                <div className="absolute left-0 top-0 w-[2px] h-full bg-border/30 -ml-[2px]" />
+
                 {items.map((item) => (
-                  <a 
-                    key={item.id} 
+                  <a
+                    key={item.id}
                     href={`#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      // Smooth scroll to the element
-                      const element = document.getElementById(item.id);
-                      if (element) {
-                        const offset = 120;
-                        const bodyRect = document.body.getBoundingClientRect().top;
-                        const elementRect = element.getBoundingClientRect().top;
-                        const elementPosition = elementRect - bodyRect;
-                        const offsetPosition = elementPosition - offset;
-
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: 'smooth'
-                        });
+                      const el = document.getElementById(item.id);
+                      if (el) {
+                        const top =
+                          el.getBoundingClientRect().top +
+                          window.scrollY -
+                          TOP_OFFSET;
+                        window.scrollTo({ top, behavior: 'smooth' });
                       }
                     }}
                     className={cn(
-                      "pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-nowrap",
-                      activeSection === item.id 
-                        ? "text-brand-blue border-brand-blue" 
-                        : "text-muted-foreground border-transparent hover:text-foreground hover:border-border"
+                      'pl-8 py-3 text-[11px] font-extrabold uppercase tracking-[0.25em] transition-all relative border-l-2 -ml-[2px] whitespace-normal block',
+                      activeSection === item.id
+                        ? 'text-brand-blue border-brand-blue'
+                        : 'text-muted-foreground border-transparent hover:text-foreground hover:border-border'
                     )}
                   >
-                    {item.title.replace(' Solutions', '').replace(' & Intelligent Automation', '').replace(' & Hardware', '').replace(' System', '')}
+                    {item.title}
                   </a>
                 ))}
-             </nav>
+              </nav>
+            </div>
           </div>
-          
-          {/* Content Column */}
+
+          {/* ── Content column ── */}
           <div className="lg:w-3/4 flex flex-col gap-16 lg:gap-48">
             {items.map((item) => (
-              <div 
-                key={item.id} 
+              <div
+                key={item.id}
                 id={item.id}
                 ref={(el) => { sectionRefs.current[item.id] = el; }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center scroll-mt-[120px]"
               >
                 <div className={cn(
-                   "relative group transition-all duration-700",
-                   item.reverse ? "lg:order-last" : ""
+                  'relative group transition-all duration-700',
+                  item.reverse ? 'lg:order-last' : ''
                 )}>
                   <div className="relative rounded-[40px] overflow-hidden shadow-2xl border border-border/50 bg-muted/30 aspect-[4/3] group-hover:shadow-brand-blue/10 transition-all duration-700">
-                    <img 
-                      loading="lazy" 
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
-                      src={item.img} 
-                      alt={item.title} 
+                    <img
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                      src={item.img}
+                      alt={item.title}
                     />
                   </div>
-                  <div className="absolute -inset-4 bg-brand-blue/5 rounded-[48px] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                  <div className="absolute -inset-4 bg-brand-blue/5 rounded-[48px] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 </div>
 
                 <div className="flex flex-col gap-8">
@@ -218,19 +192,19 @@ export default function NavSection() {
                   <div className="grid grid-cols-1 gap-3">
                     {item.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center gap-4 group/item">
-                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue group-hover/item:scale-150 transition-transform duration-300"></div>
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue group-hover/item:scale-150 transition-transform duration-300" />
                         <p className="text-foreground/90 font-bold text-sm tracking-tight">{feature}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="pt-3 md:pt-6 border-t border-border/10">
-                     <a href="#contact-section" className="group text-brand-blue font-bold flex items-center gap-2 text-sm uppercase tracking-widest transition-all">
-                        <span className="border-b border-brand-blue/0 group-hover:border-brand-blue/100 pb-1">Get Technical Details</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">
-                          <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                     </a>
+                    <a href="#contact-section" className="group text-brand-blue font-bold flex items-center gap-2 text-sm uppercase tracking-widest transition-all">
+                      <span className="border-b border-brand-blue/0 group-hover:border-brand-blue/100 pb-1">Get Technical Details</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>

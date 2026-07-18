@@ -1,6 +1,6 @@
 'use client';
 
-import { CLIENTS } from '@/core/constants';
+import { CLIENTS,EDUCATION_CLIENTS } from '@/core/constants';
 import { CompanyLogo } from '@/components/shared';
 import { useRef, useEffect, useState } from 'react';
 
@@ -27,7 +27,7 @@ export default function ClientsSection() {
   }, []);
 
   // Double items for seamless loop
-  const marqueeItems = [...CLIENTS, ...CLIENTS];
+  const marqueeItems = [...EDUCATION_CLIENTS, ...EDUCATION_CLIENTS];
   const marqueeItemsReversed = [...CLIENTS].reverse().concat([...CLIENTS].reverse());
 
   return (
@@ -56,7 +56,7 @@ export default function ClientsSection() {
             Our Clients
           </span>
           <h3 className="text-3xl lg:text-5xl font-bold font-serif text-foreground tracking-tight mb-6">
-            Trusted by <span className="text-brand-blue">Industry Leaders</span>
+            Trusted by <span className="text-brand-lime">Industry Leaders</span>
           </h3>
           <p className="text-lg text-muted-foreground max-w-[600px] mx-auto leading-relaxed">
             Partnering with leading organizations across the region to deliver transformative technology solutions.
@@ -73,8 +73,8 @@ export default function ClientsSection() {
         }}
       >
         {/* Edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
+        {/* <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div> */}
+        {/* <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div> */}
 
         {/* Row 1 — scrolls left */}
         <div 
@@ -84,13 +84,16 @@ export default function ClientsSection() {
           {marqueeItems.map((client, index) => (
             <div
               key={`row1-${index}`}
-              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
+              className="flex-shrink-0 mx-4 md:mx-6"
             >
-              <CompanyLogo
-                domain={client.domain}
-                name={client.name}
-                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
-              />
+              <div className="bg-white rounded-xl px-5 py-3 w-44 md:w-56 h-24 md:h-28 flex items-center justify-center shadow-sm border border-white/10 hover:scale-105 transition-transform duration-300">
+                <CompanyLogo
+                  src={client.src}
+                  domain=""
+                  name={client.name}
+                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -103,13 +106,15 @@ export default function ClientsSection() {
           {marqueeItemsReversed.map((client, index) => (
             <div
               key={`row2-${index}`}
-              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
+              className="flex-shrink-0 mx-4 md:mx-6"
             >
-              <CompanyLogo
-                domain={client.domain}
-                name={client.name}
-                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
-              />
+              <div className="bg-white rounded-xl px-5 py-3 w-44 md:w-56 h-24 md:h-28 flex items-center justify-center shadow-sm border border-white/10 hover:scale-105 transition-transform duration-300">
+                <CompanyLogo
+                  domain={client.domain}
+                  name={client.name}
+                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                />
+              </div>
             </div>
           ))}
         </div>

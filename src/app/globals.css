@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* Robust theme-based logo display rules (vanilla CSS fallback for production) */
+.logo-light {
+  display: block;
+}
+.logo-dark {
+  display: none;
+}
+.dark .logo-light {
+  display: none !important;
+}
+.dark .logo-dark {
+  display: block !important;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0c0c20;
@@ -24,6 +38,7 @@
   --brand-dark: #0c0c20;
   --brand-lime: #2567e8; /* Set to brand blue for readability in light mode as per user update */
   --brand-lime-vibrant: #d7e866; /* Neon lime for dark backgrounds */
+  --dot-grid-color: rgba(37, 103, 232, 0.13);
 }
 
 .dark {
@@ -46,6 +61,7 @@
   --ring: #2567e8;
   --brand-lime: #d7e866; /* Original vibrant lime for dark mode */
   --brand-lime-vibrant: #d7e866;
+  --dot-grid-color: rgba(255, 255, 255, 0.07);
 }
 
 @theme {
@@ -121,11 +137,12 @@
 
 @layer components {
   .wrapper {
-    @apply min-h-screen flex flex-col overflow-x-clip;
+    @apply min-h-screen flex flex-col bg-muted;
+    overflow-x: clip;
   }
 
   .page {
-    @apply flex-auto;
+    @apply flex-auto flex flex-col;
   }
   
   /* Modern Button Styles */
@@ -293,9 +310,18 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(circle, rgba(37,103,232,0.13) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot-grid-color) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
 }
-.dark .dot-grid-overlay {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+
+/* Background Dot Grid Utility class using dynamic color variables */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, var(--dot-grid-color) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Smooth fade-out mask for ambient background gradient meshes to prevent hard division lines */
+.gradient-mask-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
 }

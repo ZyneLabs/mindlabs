@@ -15,11 +15,11 @@ export default function HealthcareEcosystem() {
   const { ecosystemTitle, ecosystemIntro, ecosystem } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 bg-muted transition-colors duration-500">
+    <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         <div className="mb-20 max-w-[800px] reveal">
-          <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-6 block">Ecosystem</span>
+          <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Ecosystem</span>
           <h2 className="text-3xl lg:text-5xl font-bold font-serif text-foreground leading-tight mb-8">
             {ecosystemTitle}
           </h2>

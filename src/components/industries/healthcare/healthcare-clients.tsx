@@ -15,7 +15,7 @@ export default function HealthcareClients() {
   const { trackRecordTitle, trackRecordIntro, trackRecord, trackRecordFooter } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 bg-background transition-colors duration-500">
+    <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         <div className="mb-20 max-w-[800px] reveal">
@@ -35,13 +35,13 @@ export default function HealthcareClients() {
             return (
               <div
                 key={idx}
-                className="p-8 rounded-[2rem] border border-border bg-card hover:border-brand-lime/30 transition-all duration-300 group flex flex-col justify-between"
+                className="p-8 rounded-[2rem] border border-border bg-background hover:border-brand-lime/30 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
                   <div className="w-9 h-9 rounded-xl bg-brand-lime/10 flex items-center justify-center mb-8 group-hover:bg-brand-lime/20 transition-colors">
                     <IconComponent className="w-5 h-5 text-brand-lime" />
                   </div>
-                  <h3 className="font-bold text-foreground text-sm tracking-wide uppercase mb-6">{group.category}</h3>
+                  <h3 className="font-bold text-foreground text-sm tracking-wide uppercase mb-6 group-hover:text-brand-lime ">{group.category}</h3>
                   <ul className="flex flex-col gap-3">
                     {group.clients.map((client, i) => (
                       <li key={i} className="text-sm text-muted-foreground leading-snug flex gap-2.5 items-start">

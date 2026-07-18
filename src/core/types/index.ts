@@ -72,6 +72,7 @@ export interface StackedCard {
   img: string;
   icon: string;
   features?: string[];
+  link?: string;
 }
 
 export interface HealthcareOffering {
@@ -152,4 +153,15 @@ export interface HealthcareContent {
     steps: { number: string; title: string; description: string }[];
   };
 }
+
+export interface SolutionsEcosystemItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  features: string[];
+  img: string;
+  reverse: boolean;
+}
+
 

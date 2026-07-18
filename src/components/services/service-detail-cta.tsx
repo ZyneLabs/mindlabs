@@ -9,7 +9,7 @@ interface ServiceDetailCTAProps {
 
 export default function ServiceDetailCTA({ service }: ServiceDetailCTAProps) {
   return (
-    <section className="pb-32 px-5 bg-background transition-colors duration-500">
+    <section className="pb-32 px-5 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] bg-card rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden reveal border border-border shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/10 via-transparent to-transparent opacity-50"></div>
         <div className="relative z-10">

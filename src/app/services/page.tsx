@@ -1,13 +1,28 @@
 'use client';
 
 import { useRef } from 'react';
-import { SERVICES } from '@/core/constants';
+import { SERVICES, SOLUTIONS_ECOSYSTEM_ITEMS } from '@/core/constants';
 import { useGsap } from '@/core/hooks/use-gsap';
 import { gsap } from 'gsap';
 import { ServiceHero, ServiceCard, ServiceCTA } from '@/components/services';
 
 export default function ServicesListPage() {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Map the core services from SOLUTIONS_ECOSYSTEM_ITEMS to the details in SERVICES to ensure exact same 6 items and order
+  const coreServices = SERVICES;
+  // const coreServices = SOLUTIONS_ECOSYSTEM_ITEMS.map((item) => {
+  //   const slugMap: Record<string, string> = {
+  //     'cybersecurity': 'cybersecurity-solutions',
+  //     'infrastructure': 'infrastructure-cloud',
+  //     'ai-automation': 'ai-automation',
+  //     'data-intelligence': 'data-intelligence',
+  //     'digital-workplace': 'digital-workplace',
+  //     'managed-services': 'managed-it-cloud',
+  //   };
+  //   const targetSlug = slugMap[item.id];
+  //   return SERVICES.find((s) => s.slug === targetSlug);
+  // }).filter((s): s is typeof SERVICES[number] => !!s);
 
   useGsap(() => {
     // Entrance animation
@@ -31,11 +46,15 @@ export default function ServicesListPage() {
   }, containerRef);
 
   return (
-    <div className="bg-background min-h-screen relative overflow-hidden transition-colors duration-500" ref={containerRef}>
-      {/* Background Elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[120px] float-shape"></div>
-        <div className="absolute bottom-[10%] left-[5%] w-[400px] h-[400px] bg-brand-lime/5 rounded-full blur-[100px] float-shape"></div>
+    <div className="relative bg-muted bg-dot-grid transition-colors duration-500 min-h-screen" ref={containerRef}>
+      {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
+      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0">
+        <div className="gradient-mesh-hero">
+          <div className="blob-1 float-shape" />
+          <div className="blob-2 float-shape" />
+          <div className="blob-3 float-shape" />
+          <div className="blob-4 float-shape" />
+        </div>
       </div>
 
       <div className="pt-32 lg:pt-48 pb-32">
@@ -44,7 +63,7 @@ export default function ServicesListPage() {
 
           {/* Services Grid - Ultra-Premium Bento Layout */}
           <div className="grid md:grid-cols-3 lg:grid-cols-12 gap-8 reveal">
-            {SERVICES.map((service, index) => (
+            {coreServices.map((service, index) => (
               <ServiceCard key={service.slug} service={service} index={index} />
             ))}
           </div>

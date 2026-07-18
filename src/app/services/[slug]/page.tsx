@@ -39,7 +39,17 @@ export default function ServiceDetailPage() {
   }, containerRef);
 
   return (
-    <div className="bg-background min-h-screen transition-colors duration-500" ref={containerRef}>
+    <div className="relative bg-muted bg-dot-grid transition-colors duration-500 min-h-screen" ref={containerRef}>
+      {/* Ambient gradient mesh — covers the top viewport area, no footer bleed */}
+      <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0">
+        <div className="gradient-mesh-hero">
+          <div className="blob-1 float-item" />
+          <div className="blob-2 float-item" />
+          <div className="blob-3 float-item" />
+          <div className="blob-4 float-item" />
+        </div>
+      </div>
+
       <ServiceDetailHero service={service} />
       <ServiceDetailContent service={service} />
       <ServiceDetailCTA service={service} />

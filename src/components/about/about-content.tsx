@@ -46,7 +46,7 @@ const STRENGTHS = [
 
 export default function AboutContent() {
   return (
-    <div className=" bg-background pb-10">
+    <div className=" bg-transparent pb-10">
       <div className="mx-auto max-w-[1248px] px-5">
         
         {/* Intro & Strategy Section */}
@@ -55,10 +55,10 @@ export default function AboutContent() {
            
             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                <span className="text-brand-blue">Mindlabs Technologies LLC</span> is an IT management, consulting, technology services and outsourcing company. Combining unparalleled experience, comprehensive capabilities across all industries and business functions, and extensive research on the world’s most successful companies, <span className="text-brand-blue">Mindlabs Technologies LLC</span> collaborates with clients to help them become high-performance businesses and governments. With a strong team coupled with expertise in various verticals, <span className="text-brand-blue">Mindlabs Technologies LLC</span> launches its’ first platform in Dubai to focus on the clientele base in Middle East, Africa & Levant region.
+                <span className="text-brand-lime">Mindlabs Technologies LLC</span> is an IT management, consulting, technology services and outsourcing company. Combining unparalleled experience, comprehensive capabilities across all industries and business functions, and extensive research on the world’s most successful companies, <span className="text-brand-lime">Mindlabs Technologies LLC</span> collaborates with clients to help them become high-performance businesses and governments. With a strong team coupled with expertise in various verticals, <span className="text-brand-lime">Mindlabs Technologies LLC</span> launches its’ first platform in Dubai to focus on the clientele base in Middle East, Africa & Levant region.
               </p>
               <p>
-                Our <span className="text-brand-blue">"high performance business" </span>strategy builds on our expertise in consulting, technology and outsourcing to help clients perform at the highest levels so they can create sustainable value for their customers and shareholders. Using our industry knowledge, service-offering expertise and technology capabilities, we identify new business and technology trends and develop solutions to help clients around the region:
+                Our <span className="text-brand-lime">"high performance business" </span>strategy builds on our expertise in consulting, technology and outsourcing to help clients perform at the highest levels so they can create sustainable value for their customers and shareholders. Using our industry knowledge, service-offering expertise and technology capabilities, we identify new business and technology trends and develop solutions to help clients around the region:
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-4 text-foreground/80 font-medium">
                 <li>Enter new markets</li>
@@ -69,7 +69,7 @@ export default function AboutContent() {
             </div>
           </div>
           
-          <div className="bg-muted/50 rounded-[32px] p-8 sm:p-12 border border-border/50">
+          <div  className="group p-8 rounded-[24px] border-border/10 bg-background transition-all duration-700 hover:border-brand-lime/50 hover:shadow-[0_20px_50px_rgba(100,200,50,0.08)] ring-0 shadow-sm">
             <h3 className="text-2xl font-bold font-serif mb-6">Our Strengths</h3>
             <p className="text-muted-foreground mb-8">
               We have extensive relationships with the world's leading companies and governments and work with organizations of all sizes. Our commitment to client satisfaction strengthens and extends our relationships.
@@ -79,8 +79,8 @@ export default function AboutContent() {
             <ul className="space-y-4">
               {STRENGTHS.map((strength, index) => (
                 <li key={index} className="flex items-start gap-4">
-                  <div className="mt-1 w-6 h-6 rounded-full bg-brand-blue/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-brand-blue" />
+                  <div className="mt-1 w-6 h-6 rounded-full bg-brand-lime/10 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-brand-lime" />
                   </div>
                   <span className="text-foreground/90 font-medium leading-relaxed">{strength}</span>
                 </li>
@@ -104,12 +104,12 @@ export default function AboutContent() {
           {CORE_VALUES.map((value, index) => (
             <div 
               key={index}
-              className="group p-8 rounded-[24px] bg-card border border-border/50 hover:border-brand-blue/30 transition-all duration-300 hover:shadow-xl hover:shadow-brand-blue/5"
+              className="group p-8 rounded-[24px]  bg-background  border border-border/50 hover:border-brand-lime/30 transition-all duration-300 hover:shadow-xl hover:shadow-brand-lime/5"
             >
-              <div className="w-14 h-14 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform duration-300">
-                <value.icon className="w-7 h-7 text-brand-blue" />
+              <div className="w-14 h-14 rounded-2xl bg-brand-lime/10 flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform duration-300 ">
+                <value.icon className="w-7 h-7 text-brand-lime" />
               </div>
-              <h3 className="text-xl font-bold font-serif mb-4 group-hover:text-brand-blue transition-colors">{value.title}</h3>
+              <h3 className="text-xl font-bold font-serif mb-4 group-hover:text-brand-lime  transition-colors">{value.title}</h3>
               <p className="text-muted-foreground leading-relaxed text-sm">
                 {value.description}
               </p>

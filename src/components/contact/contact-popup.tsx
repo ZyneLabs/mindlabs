@@ -21,7 +21,6 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { cn } from "@/core/lib/utils";
 import { useGsap } from "@/core/hooks/use-gsap";
 import { gsap } from "gsap";
 
@@ -39,12 +38,9 @@ export default function ContactPopup() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  // 1. Intercept homepage contact link clicks & handle direct parameter trigger
+  // 1. Intercept contact link clicks globally & handle direct parameter trigger
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
-      // Only trigger popup on the homepage
-      if (window.location.pathname !== "/") return;
-
       // Intercept normal left-clicks only
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
         return;
@@ -262,10 +258,10 @@ export default function ContactPopup() {
                   Call Us
                 </p>
                 <a
-                  href="tel:+971042400446"
+                  href="tel:+971506582200"
                   className="text-sm font-bold hover:text-brand-lime-vibrant transition-colors"
                 >
-                  +971 04 240 0446
+                  +971 50 658 2200
                 </a>
               </div>
             </div>
@@ -296,7 +292,7 @@ export default function ContactPopup() {
                   Location
                 </p>
                 <p className="text-sm font-bold opacity-90">
-                  Dubai, United Arab Emirates
+                 2312 B2B Tower, Business Bay, Dubai
                 </p>
               </div>
             </div>
@@ -404,7 +400,7 @@ export default function ContactPopup() {
                 </p>
                 <Button
                   type="submit"
-                  className="w-full sm:w-auto btn-primary h-auto py-5 px-8 font-bold text-sm tracking-wider uppercase group flex items-center justify-center gap-2 disabled:opacity-50"
+                 className="btn-lime h-auto group flex gap-2 items-center"
                   disabled={status.type === "loading"}
                 >
                   <span>

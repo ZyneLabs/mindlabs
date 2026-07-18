@@ -8,7 +8,7 @@ export default function HealthcareCTA() {
   const { cta } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 lg:py-32 bg-muted transition-colors duration-500">
+    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         <div className="bg-gradient-to-br from-brand-lime/10 via-muted to-brand-blue/5 rounded-[3rem] p-10 lg:p-20 relative overflow-hidden border border-border shadow-2xl reveal">

@@ -2,11 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { cn } from "@/core/lib/utils";
 
 const Logo = () => {
-  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -18,18 +16,22 @@ const Logo = () => {
   }
 
   return (
-    <img
-      src="/logo.png"
-      alt="MindLabs Logo"
-      width="180"
-      height="auto"
-      className={cn(
-        "block max-w-full h-auto transition-all duration-500",
-        resolvedTheme === "dark"
-          ? "brightness-0 invert"
-          : "brightness-0 invert-0",
-      )}
-    />
+    <>
+      <img
+        src="/logo.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="logo-light max-w-full h-auto"
+      />
+      <img
+        src="/logo-dark.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="logo-dark max-w-full h-auto"
+      />
+    </>
   );
 };
 
@@ -49,7 +51,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="py-16 lg:py-24 transition-colors duration-500 overflow-visible relative z-[5] bg-muted" >
+    <footer className="pt-8 pb-16 lg:pb-24 transition-colors duration-500 relative overflow-visible" >
       {/* Dot field texture */}
       <div className="dot-grid-overlay" />
       {/* Decorative Gradient */}
@@ -60,7 +62,7 @@ export default function Footer() {
           <div className="max-w-[400px]">
             <Link
               href="/"
-              className="inline-block transition-transform hover:scale-105"
+              className="inline-block transition-transform hover:scale-105 group"
             >
               <Logo />
             </Link>
@@ -77,10 +79,10 @@ export default function Footer() {
                 info@mindlabs-me.com
               </a>
               <a
-                href="tel:+971042400446"
+                href="tel:+971506582200"
                 className="text-foreground hover:text-brand-lime transition-colors"
               >
-                +971 04 240 0446
+                +971 50 658 2200
               </a>
             </div>
           </div>

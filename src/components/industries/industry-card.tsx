@@ -25,36 +25,39 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
         <img
           src={industry.image}
           alt={industry.title}
-          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-30 group-hover:opacity-50 grayscale group-hover:grayscale-0"
+          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-50 group-hover:opacity-100 grayscale group-hover:grayscale-0"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+        {/* Always-on gradient — covers bottom half for base readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/20"></div>
+        {/* Hover scrim — additional darkness on hover */}
+        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
       </div>
 
       {/* Content Layer */}
       <div className="relative h-full p-10 flex flex-col z-10 justify-between">
         <div>
           <div className="flex items-end justify-end mb-10 w-full">
-            <div className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
+            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
               <ArrowUpRight className="w-6 h-6" />
             </div>
           </div>
 
           <h3 className={cn(
-            "font-bold text-foreground mb-6 tracking-tight leading-[1.05] text-3xl",
+            "font-bold text-white mb-6 tracking-tight leading-[1.05] text-3xl",
             index === 0 ? " lg:text-8xl" : " lg:text-4xl"
           )}>
             {industry.title.split(' — ')[0]}
           </h3>
 
-          <p className="text-muted-foreground text-lg lg:text-xl leading-relaxed max-w-[500px] group-hover:text-foreground transition-colors">
+          <p className="text-white/70 text-lg lg:text-xl leading-relaxed max-w-[500px] group-hover:text-white/90 transition-colors duration-500">
             {industry.description}
           </p>
         </div>
 
         <div className="mt-auto pt-3">
           <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
-            {industry.features.slice(0, 4).map((feature, i) => (
-              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground border border-border px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/30 transition-all bg-muted/50">
+            {industry.features.slice(0, 3).map((feature, i) => (
+              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-blue/50 transition-all bg-white/5 backdrop-blur-sm">
                 {feature}
               </li>
             ))}

@@ -7,7 +7,7 @@ export default function HealthcareAbout() {
   const { whoWeAre, whatThisMeans } = HEALTHCARE_CONTENT;
 
   return (
-    <section className="py-24 bg-muted transition-colors duration-500">
+    <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         
         {/* ── Who We Are Text ── */}
@@ -62,7 +62,7 @@ export default function HealthcareAbout() {
                     <div className="w-12 h-12 rounded-xl bg-brand-lime/10 flex items-center justify-center mb-8 group-hover:bg-brand-lime/20 transition-colors">
                       <IconComponent className="w-6 h-6 text-brand-lime" />
                     </div>
-                    <h3 className="text-lg font-bold text-foreground mb-4 leading-snug">{item.title}</h3>
+                    <h3 className="text-lg font-bold group-hover:text-brand-lime text-foreground mb-4 leading-snug">{item.title}</h3>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-auto">{item.description}</p>
                 </div>

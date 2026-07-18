@@ -12,6 +12,18 @@ import Link from 'next/link';
 
 const INDUSTRIES = [
   {
+    id: 'education',
+    label: 'Education',
+    slug: 'education',
+    color: '#34d399',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </svg>
+    ),
+  },
+  {
     id: 'healthcare',
     label: 'Healthcare',
     slug: 'healthcare',
@@ -35,18 +47,6 @@ const INDUSTRIES = [
         <line x1="14" y1="18" x2="14" y2="11" />
         <line x1="18" y1="18" x2="18" y2="11" />
         <polygon points="12 2 20 7 4 7" />
-      </svg>
-    ),
-  },
-  {
-    id: 'education',
-    label: 'Education',
-    slug: 'education',
-    color: '#34d399',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-        <path d="M6 12v5c3 3 9 3 12 0v-5" />
       </svg>
     ),
   },
@@ -77,8 +77,8 @@ const INDUSTRIES = [
 // ─── Orbit Ring Config ────────────────────────────────────────────────────────
 
 const RINGS = [
-  { radius: 110, duration: 18, clockwise: true,  nodes: [0, 1] },      // inner: Healthcare, BFSI
-  { radius: 220, duration: 32, clockwise: false, nodes: [2, 3, 4] },   // outer: Education, Oil&Gas, Aviation
+  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2] },      // inner: Healthcare, BFSI
+  { radius: 220, duration: 32, clockwise: false, nodes: [0, 3, 4] },   // outer: Education, Oil&Gas, Aviation
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -187,16 +187,16 @@ export default function Hero() {
 
           {/* ── LEFT: Text ─────────────────────────────────────── */}
           <div>
-            <div className="hero-enter inline-flex items-center gap-3 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-brand-blue/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
-              <span className="w-2 h-2 bg-brand-blue rounded-full animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-blue">
+            <div className="hero-enter inline-flex items-center gap-3 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-brand-lime/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
+              <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
                 Where Technology Meets Trust
               </span>
             </div>
 
             <h1 className="hero-enter text-4xl lg:text-6xl  font-bold font-serif leading-[1.05] tracking-tight text-foreground mb-8">
               Secure Scalable <br />
-              <span className="text-brand-blue">Modern IT Solutions</span>
+              <span className="text-brand-lime">Modern IT Solutions</span>
             </h1>
 
             <p className="hero-enter text-lg lg:text-xl text-muted-foreground font-medium leading-relaxed mb-12 max-w-[540px]">

@@ -5,14 +5,11 @@ import { Target, Eye } from 'lucide-react';
 import { cn } from '@/core/lib/utils';
 import React from 'react';
 
-const IconMap: Record<string, React.ReactNode> = {
-  Flag: <Target className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />, // Changed from Flag to Target for better meaning
-  Eye: <Eye className="w-8 h-8 lg:w-10 lg:h-10 text-brand-blue" />
-};
+
 
 export default function MissionVisionSection() {
   return (
-    <section className="py-20 lg:py-32 bg-muted transition-colors duration-500 relative overflow-hidden">
+    <section className="py-20 lg:py-32 transition-colors duration-500 relative overflow-visible">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-blue/5 blur-[150px] rounded-full pointer-events-none"></div>
@@ -34,7 +31,7 @@ export default function MissionVisionSection() {
           {MISSION_VISION.map((item, index) => (
             <div 
               key={index}
-              className="group relative bg-card rounded-[32px] overflow-hidden border border-border/50 hover:border-brand-blue/30 transition-all duration-500 hover:shadow-2xl"
+               className="group relative bg-card rounded-[32px] overflow-hidden border border-border/50 hover:border-brand-blue/30 transition-all duration-500 hover:shadow-2xl"
             >
               {/* Image Header */}
               <div className="relative h-[250px] sm:h-[300px] w-full overflow-hidden">
@@ -43,7 +40,7 @@ export default function MissionVisionSection() {
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent"></div>
+                {/* <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div> */}
                 
                 
               </div>
