@@ -8,7 +8,7 @@ import { StackedCard } from '@/core/types';
 import {
   Target, Heart, Shield, Zap, Flag, Eye, ArrowRight,
   Compass, PenTool, Rocket, Settings, TrendingUp,
-  Cloud, Database, Monitor
+  Cloud, Database, Monitor, Cpu, Network, Tv
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import Link from 'next/link';
@@ -34,6 +34,9 @@ const IconMap: Record<string, React.ReactNode> = {
   Cloud: <Cloud className="w-6 h-6 lg:w-7 lg:h-7" />,
   Database: <Database className="w-6 h-6 lg:w-7 lg:h-7" />,
   Monitor: <Monitor className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Cpu: <Cpu className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Network: <Network className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Tv: <Tv className="w-6 h-6 lg:w-7 lg:h-7" />,
 };
 
 function CardContent({ card, index, total }: { card: StackedCard; index: number; total: number }) {
