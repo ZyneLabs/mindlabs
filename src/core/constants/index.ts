@@ -936,9 +936,12 @@ export const EDUCATION_CLIENTS = [
   { src: '/logos/middlesex uni.png', name: 'Middlesex University Dubai' },
   { src: '/logos/sceffield.avif', name: 'Sheffield University' },
   { src: '/logos/scholar school.png', name: 'Scholar School' },
-  { src: '/logos/symbiosis.png', name: 'Symbiosis' },
-  { src: '/logos/University-of-Dubai.webp', name: 'University of Dubai' },
-  { src: '/logos/wollongong dubai.png', name: 'University of Wollongong Dubai' },
+  { src: '/logos/symbiosis-logo.png', name: 'Symbiosis' },
+  { src: '/logos/UD.png', name: 'University of Dubai' },
+  { src: '/logos/UOWD.webp', name: 'University of Wollongong Dubai' },
+  { src: '/logos/habitat-schools.png',name:'Habitat Schools'},
+  { src: '/logos/taaleem.png',name:'Taaleem'},
+  { src: '/logos/new-indian-model-school.png',name:'New Indian Model School'},  
 ];
 
 
