@@ -6,6 +6,11 @@ export interface Service {
   features: string[];
   image: string;
   detailedContent?: string;
+  footerText?: string;
+  solutionsTitle?: string;
+  solutions?: string[];
+  servicesTitle?: string;
+  services?: string[];
 }
 
 export interface IndustryRiskRow { driver: string; why: string; }
