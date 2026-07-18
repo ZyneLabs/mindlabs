@@ -800,14 +800,16 @@ export const WHY_CHOOSE_US = [
 export const MISSION_VISION = [
   {
     title: 'Our Mission',
-    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards.",
+    text: "Our mission is to equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.",
+    text1:'We aim to deliver dependable technology experiences across cloud, data, hardware, applications, and digital environments, ensuring our clients remain secure, agile, and future-ready.',
     button: 'Read More',
     img: '/images/mission.png',
     icon: 'Flag'
   },
   {
     title: 'Our Vision',
-    text: 'To become the Leader in the Middle Eastern Region as a Provider of IT Solutions & Services and to evolve and elevate as one of the leading IT System integration company in this region.',
+    text: 'Our vision is to become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
+     text1:'We envision a business landscape where technology is seamlessly integrated, intelligently automated, and securely governed, empowering organizations to scale with confidence.',
     button: 'Read More',
     img: '/images/vision.png',
     icon: 'Eye'
