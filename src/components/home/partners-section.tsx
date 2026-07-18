@@ -26,9 +26,13 @@ export default function PartnersSection() {
     return () => observer.disconnect();
   }, []);
 
+  // Split partners into first 20 and second half
+  const first20Partners = PARTNERS.slice(0, 20);
+  const secondHalfPartners = PARTNERS.slice(20);
+
   // Double items for seamless marquee loop
-  const marqueeItems = [...PARTNERS, ...PARTNERS];
-  const marqueeItemsReversed = [...PARTNERS].reverse().concat([...PARTNERS].reverse());
+  const marqueeItems1 = [...first20Partners, ...first20Partners];
+  const marqueeItems2 = [...secondHalfPartners].reverse().concat([...secondHalfPartners].reverse());
 
   return (
     <section
@@ -77,9 +81,9 @@ export default function PartnersSection() {
         {/* Row 1 — scrolls left */}
         <div 
           className="flex w-max animate-marquee-left will-change-transform hover:[animation-play-state:paused] items-center mb-6 md:mb-10"
-          style={{ animationDuration: `${marqueeItems.length * 1.5}s` }}
+          style={{ animationDuration: `${marqueeItems1.length * 1.5}s` }}
         >
-          {marqueeItems.map((partner, index) => (
+          {marqueeItems1.map((partner, index) => (
             <div
               key={`row1-${index}`}
               className="flex-shrink-0 mx-4 md:mx-6"
@@ -98,9 +102,9 @@ export default function PartnersSection() {
         {/* Row 2 — scrolls right */}
         <div 
           className="flex w-max animate-marquee-right will-change-transform hover:[animation-play-state:paused] items-center"
-          style={{ animationDuration: `${marqueeItemsReversed.length * 1.5}s` }}
+          style={{ animationDuration: `${marqueeItems2.length * 1.5}s` }}
         >
-          {marqueeItemsReversed.map((partner, index) => (
+          {marqueeItems2.map((partner, index) => (
             <div
               key={`row2-${index}`}
               className="flex-shrink-0 mx-4 md:mx-6"

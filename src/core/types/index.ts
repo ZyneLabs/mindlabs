@@ -59,6 +59,7 @@ export interface Testimonial {
 }
 
 export interface Partner {
+  id: number;
   name: string;
   domain: string;
   logo?: string;
