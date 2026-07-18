@@ -29,142 +29,249 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const SERVICES: Service[] = [
+   {
+    slug: "hardware-peripherals",
+    title: "IT and Hardware",
+    description: "Deliver enterprise technology with reliable hardware, expert deployment, and ongoing support.",
+    icon: "Cpu",
+    features: [
+      "Desktops & High Performance Workstations",
+      "Business Laptops, Tablets & Mobile Devices",
+      "Enterprise Servers & Storage Solutions",
+      "Server Accessories & Infrastructure Components",
+      "Smart Boards & Interactive Displays",
+      "Meeting Room Solutions",
+      "Printers, Scanners & Office Accessories",
+      "Signature Pads & Biometric Devices",
+      "POS Systems",
+      "Warranty & Lifecycle Services"
+    ],
+    image: "/images/hardware_and_IT_peripherals.png",
+    detailedContent: "We supply enterprise-grade IT hardware sourced from globally trusted brands. Every deployment is backed by expert configuration and continued support.",
+    footerText:'',
+    solutionsTitle: "Product Portfolio",
+    solutions: [
+      "Desktops & High Performance Workstations",
+      "Business Laptops, Tablets & Mobile Devices",
+      "Enterprise Servers & Storage Solutions",
+      "Server Accessories & Infrastructure Components",
+      "Smart Boards & Interactive Displays",
+      "Meeting Room Solutions",
+      "Printers, Scanners & Office Accessories",
+      "Signature Pads & Biometric Devices",
+      "POS Systems",
+      "Warranty & Lifecycle Services"
+    ],
+    servicesTitle: "",
+    services: [
+      
+    ]
+  },
+  {
+    slug: "networking",
+    title: "Networking",
+    description: "Enable secure, high-performance connectivity that keeps your business always connected seamlessly.",
+    icon: "Network",
+    features: [
+      "Campus Networking",
+      "Data Center Networking",
+      "SD-WAN",
+      "Enterprise Wi-Fi",
+      "Routing & Switching",
+      "Network Access Control",
+      "Load Balancers",
+      "VPN Solutions",
+      "Structured Cabling",
+      "Network Architecture & Design",
+      "Wireless Site Surveys",
+      "Network Monitoring",
+      "Network Optimization",
+      "Deployment & Support"
+    ],
+    image: "/images/networking.png",
+    detailedContent: "In today's connected enterprise, a reliable and secure network is the foundation of every digital initiative. Our networking solutions are designed to deliver high-performance connectivity, enhanced security, and business resilience. Our focus is to build secure, scalable, and high-performing network environments that keep businesses connected and operations running efficiently.",
+    footerText:'Our focus is to build secure, scalable, and high-performing network environments that keep businesses connected and operations running efficiently.',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Campus Networking",
+      "Data Center Networking",
+      "SD-WAN",
+      "Enterprise Wi-Fi",
+      "Routing & Switching",
+      "Network Access Control",
+      "Load Balancers",
+      "VPN Solutions"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Structured Cabling",
+      "Network Architecture & Design",
+      "Wireless Site Surveys",
+      "Network Monitoring",
+      "Network Optimization",
+      "Deployment & Support"
+    ]
+  },
   {
     slug: "cybersecurity-solutions",
     title: "Cybersecurity Solutions",
-    description: "Strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance in an evolving threat landscape.",
+    description: "Protect your business with proactive cybersecurity built for today’s evolving digital threats.",
     icon: "Shield",
     features: [
-      "Endpoint Protection & XDR",
-      "Email Security & Anti-Phishing",
+      "Endpoint Protection & Extended Detection and Response (XDR)",
+      "Email Security & Anti-Phishing Systems",
       "Next-Gen Firewalls (NGFW)",
+      "Identity and Access Management",
       "Zero Trust Architecture",
-      "Identity & Access Management",
-      "SOC Enablement"
+      "Brand Protection & Digital Risk Monitoring",
+      "Security Operations Center (SOC) Enablement",
+      "Vulnerability Assessment & Penetration Testing (VAPT)",
+      "GRC Framework Implementation",
+      "Red Team & Blue Team Exercises",
+      "Security Audits & Policy Development",
+      "Risk Advisory & Cyber Maturity Assessments",
+      "Data Protection & Privacy Readiness"
     ],
     image: "/images/cyber_security_banner.png",
-    detailedContent: "Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust. We offer Vulnerability Assessment & Penetration Testing (VAPT), GRC Framework Implementation, and Red Team & Blue Team Exercises."
+    detailedContent: "In a landscape where cyber threats evolve daily, resilience is not optional. Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.",
+    footerText:'',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Endpoint Protection & Extended Detection and Response (XDR)",
+      "Email Security & Anti-Phishing Systems",
+      "Next-Gen Firewalls (NGFW)",
+      "Identity and Access Management",
+      "Zero Trust Architecture",
+      "Brand Protection & Digital Risk Monitoring",
+      "Security Operations Center (SOC) Enablement"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Vulnerability Assessment & Penetration Testing (VAPT)",
+      "GRC Framework Implementation",
+      "Red Team & Blue Team Exercises",
+      "Security Audits & Policy Development",
+      "Risk Advisory & Cyber Maturity Assessments",
+      "Data Protection & Privacy Readiness"
+    ]
   },
   {
     slug: "infrastructure-cloud",
-    title: "Infrastructure & Cloud",
-    description: "Secure, high-performance environments that balance scalability with operational efficiency across on-premise, hybrid, or cloud-native setups.",
+    title: "Infrastructure",
+    description: "Build secure, scalable infrastructure that powers resilient and future-ready digital transformation.",
     icon: "Cloud",
     features: [
       "Hybrid & Public Cloud Deployment",
       "Private Cloud Infrastructure",
-      "Network Architecture",
-      "Server Virtualisation",
-      "Backup & Disaster Recovery",
-      "Cloud Migration"
+      "Network Architecture & Secure Connectivity",
+      "Server Virtualisation & Containerisation",
+      "Cloud Migration & Managed Services",
+      "Remote Monitoring & Management (RMM)",
+      "Backup & Disaster Recovery"
     ],
     image: "/images/infra_and_cloud_banner.png",
-    detailedContent: "We design and implement secure, high-performance infrastructure environments. Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth."
+    detailedContent: "We design and implement secure, high-performance infrastructure environments that balance scalability with operational efficiency. Whether on-premise, hybrid, or fully cloud native, our solutions enable seamless digital operations. Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth.",
+    footerText:'Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth.',
+    solutionsTitle: "Includes",
+    solutions: [
+      "Hybrid & Public Cloud Deployment",
+      "Private Cloud Infrastructure",
+      "Network Architecture & Secure Connectivity",
+      "Server Virtualisation & Containerisation","Cloud Migration & Managed Services",
+      "Remote Monitoring & Management (RMM)",
+      "Backup & Disaster Recovery"
+    ],
+    servicesTitle: "",
+    services: [
+      
+    ]
+  },
+  {
+    slug: "audio-visual-solutions",
+    title: "Audio Visual Solutions",
+    description: "Create immersive collaboration spaces with intelligent audio visual solutions for every workplace.",
+    icon: "Tv",
+    features: [
+      "Smart Classrooms",
+      "Interactive Displays",
+      "LED Walls",
+      "Video Conferencing",
+      "Boardrooms",
+      "Auditoriums",
+      "Digital Signage",
+      "Command & Control Centers",
+      "Room Automation",
+      "Wireless Presentation",
+      "Professional Audio Systems",
+      "DSP",
+      "Ceiling Microphones",
+      "PTZ Cameras",
+      "AV over IP",
+      "Installation & Support"
+    ],
+    image: "/images/audio_visual.png",
+    detailedContent: "We design and implement intelligent audio visual environments that enhance communication, collaboration, and user experience. From meeting rooms to large enterprise spaces, our solutions deliver seamless, reliable, and engaging AV experiences. Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.",
+    footerText:'Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Smart Classrooms",
+      "Interactive Displays",
+      "LED Walls",
+      "Video Conferencing",
+      "Boardrooms",
+      "Auditoriums",
+      "Digital Signage",
+      "Command & Control Centers"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Room Automation",
+      "Wireless Presentation",
+      "Professional Audio Systems",
+      "DSP",
+      "Ceiling Microphones",
+      "PTZ Cameras",
+      "AV over IP",
+      "Installation & Support"
+    ]
   },
   {
     slug: "ai-automation",
-    title: "AI & Intelligent Automation",
-    description: "Transition from manual processes to intelligent, automated ecosystems delivering speed, accuracy, and measurable efficiency.",
+    title: "AI & Automation",
+    description: "Accelerate innovation through intelligent automation that transforms productivity and business outcomes.",
     icon: "Zap",
     features: [
       "AI / ML Solutions",
       "Gen AI & LLMs",
+      "Conversational AI & AI Contact Centers",
+      "Smart Analytics & Predictive Insights",
+      "AI Strategy & Readiness Assessment",
+      "Intelligent Automation",
       "Robotic Process Automation (RPA)",
-      "Intelligent Analytics",
-      "Business Process Automation"
+      "Business Process Automation",
+      "Enterprise Workflow Integration",
+      "Custom Automation Frameworks"
     ],
     image: "/images/ai_banner.png",
-    detailedContent: "By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed and accuracy. Our automation programs are designed to reduce repetitive workloads and minimize errors."
-  },
- /*  {
-    slug: "enterprise-applications",
-    title: "Enterprise Applications",
-    description: "Modernize applications, integrate platforms, and improve digital experiences through agile engineering.",
-    icon: "AppWindow",
-    features: [
-      "Dynamics 365 CRM",
-      "Dynamics Business Central",
-      "Power Platform & Low Code",
-      "Agile & DevSecOps",
-      "Mobile App Development"
+    detailedContent: "We enable organizations to transition from manual processes to intelligent, automated ecosystems. By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed, accuracy, and measurable efficiency. Our automation programs are designed to reduce repetitive workloads, minimize errors, and allow teams to focus on strategic initiatives.",
+    footerText:'Our automation programs are designed to reduce repetitive workloads, minimize errors, and allow teams to focus on strategic initiatives.',
+    solutionsTitle: "Artificial Intelligence",
+    solutions: [
+      "AI / ML Solutions",
+      "Gen AI & LLMs",
+      "Conversational AI & AI Contact Centers",
+      "Smart Analytics & Predictive Insights",
+      "AI Strategy & Readiness Assessment"
     ],
-    image: "/images/enterprise_banner.png",
-    detailedContent: "We help businesses modernize applications, integrate platforms, and improve digital experiences. From CRM solutions to custom application engineering and MDM."
-  }, */
-  {
-    slug: "data-intelligence",
-    title: "Data Intelligence & Analytics",
-    description: "Transform raw information into actionable intelligence that drives informed decision-making.",
-    icon: "Database",
-    features: [
-      "Data Engineering",
-      "Competitive Intelligence",
-      "Business Dashboards",
-      "Performance Insights",
-      "Data Governance"
-    ],
-    image: "/images/data_intelligence_banner.png",
-    detailedContent: "Data is a strategic asset when structured and interpreted correctly. We provide comprehensive data analytics, reporting, and forecasting services."
-  },
-  {
-    slug: "digital-workplace",
-    title: "Digital Workplace Solutions",
-    description: "Modern workplace platforms demanding collaboration, mobility, and secure access.",
-    icon: "Monitor",
-    features: [
-      "Collaboration Platforms",
-      "DMS & Record Management",
-      "Enterprise Content Management",
-      "Secure Remote Access",
-      "Employee Experience Platforms"
-    ],
-    image: "/images/digital_workspace.png",
-    detailedContent: "Enable seamless collaboration and secure access with our modern workplace solutions, including unified communication and virtual meeting platforms."
-  },
-   {
-    slug: "managed-it-cloud",
-    title: "Managed IT and Cloud Services",
-    description: "Proactive IT management designed to reduce downtime and improve performance.",
-    icon: "Target",
-    features: [
-      "Cloud Migration & Deployment",
-      "Backup & Disaster Recovery",
-      "Remote Monitoring (RMM)",
-      "Managed IT Support",
-      "Infrastructure Optimisation"
-    ],
-    image: "/images/managed_it_and_hardware.png",
-    detailedContent: "Our managed services provide proactive oversight and support to ensure your IT operations remain uninterrupted and optimized for peak performance."
-  },
-/*  {
-    slug: "hardware-peripherals",
-    title: "Hardware & IT Peripherals",
-    description: "Enterprise-grade IT hardware sourced from globally trusted brands with expert configuration.",
-    icon: "Cpu",
-    features: [
-      "High-Performance Workstations",
-      "Enterprise Servers & Storage",
-      "Smart Boards & Interactive Displays",
-      "Meeting Room Solutions",
-      "Networking Equipment"
-    ],
-    image: "/images/managed_it_and_hardware.png",
-    detailedContent: "We supply and configure enterprise-grade hardware from globally trusted brands, ensuring authenticity, rapid delivery, and dependable after-sales support."
-  },
-  {
-    slug: "surveillance-security",
-    title: "Surveillance and Physical Security",
-    description: "Advanced physical security solutions ensuring complete visibility and control.",
-    icon: "Camera",
-    features: [
-      "CCTV Design & Installation",
-      "Access Control Systems",
-      "Video Monitoring",
-      "Compliance & Maintenance"
-    ],
-    image: "/images/surveilance_and_physical_security.png",
-    detailedContent: "Our advanced physical security solutions provide comprehensive monitoring and control, protecting your facilities with cutting-edge surveillance technology."
-  } */
+    servicesTitle: "Automation",
+    services: [
+      "Intelligent Automation",
+      "Robotic Process Automation (RPA)",
+      "Business Process Automation",
+      "Enterprise Workflow Integration",
+      "Custom Automation Frameworks"
+    ]
+  }
 ];
 
 export const INDUSTRIES: Industry[] = [
@@ -800,14 +907,16 @@ export const WHY_CHOOSE_US = [
 export const MISSION_VISION = [
   {
     title: 'Our Mission',
-    text: "To maximize shareholders value by providing profitable and high quality IT Solutions to customers, to ensure that employees get both professional and financial rewards, to incorporate business processes that adhere to industry standards.",
+    text: "Our mission is to equip enterprises with resilient cybersecurity frameworks and modern infrastructure solutions that enable sustainable growth.",
+    text1:'We aim to deliver dependable technology experiences across cloud, data, hardware, applications, and digital environments, ensuring our clients remain secure, agile, and future-ready.',
     button: 'Read More',
     img: '/images/mission.png',
     icon: 'Flag'
   },
   {
     title: 'Our Vision',
-    text: 'To become the Leader in the Middle Eastern Region as a Provider of IT Solutions & Services and to evolve and elevate as one of the leading IT System integration company in this region.',
+    text: 'Our vision is to become a trusted innovation partner in Information Technology, Cybersecurity, Cloud, and Intelligent Automation across the region.',
+     text1:'We envision a business landscape where technology is seamlessly integrated, intelligently automated, and securely governed, empowering organizations to scale with confidence.',
     button: 'Read More',
     img: '/images/vision.png',
     icon: 'Eye'
@@ -877,7 +986,7 @@ export const PARTNERS: import('../types').Partner[] = [
   { name: 'Cloudmon', domain: 'cloudmon' },
   { name: 'BluSapphire', domain: 'blusapphire.com' },
 
-  // Infrastructure & Cloud
+  // Infrastructure
   { name: 'Huawei', domain: 'huawei.com' },
   { name: 'Dell Technologies', domain: 'dell.com' },
   { name: 'HP', domain: 'hp.com' },
@@ -1133,7 +1242,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'infrastructure',
-    title: 'Infrastructure & Cloud',
+    title: 'Infrastructure',
     subtitle: 'Secure & Scalable Backbone',
     description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
     features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
@@ -1142,42 +1251,40 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'ai-automation',
-    title: 'AI & Intelligent Automation',
+    title: 'AI & Automation',
     subtitle: 'Transition to Intelligent Ecosystems',
     description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
     features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
     img: '/images/ai_banner.png',
     reverse: false
   },
-  
   {
-    id: 'data-intelligence',
-    title: 'Data Intelligence',
-    subtitle: 'Data as a Strategic Asset',
-    description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
-    features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
-    img: '/images/data_intelligence_banner.png',
-    reverse: false
-  },
-  {
-    id: 'managed-services',
-    title: 'Managed IT & Hardware',
-    subtitle: 'Proactive Support & Systems',
-    description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
-    features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
+    id: 'hardware-peripherals',
+    title: 'IT and Hardware',
+    subtitle: 'Enterprise-Grade Procurement',
+    description: 'We supply enterprise-grade IT hardware sourced from globally trusted brands with expert configuration and support.',
+    features: ['High-Performance Workstations', 'Enterprise Servers & Storage', 'Smart Boards & Displays'],
     img: '/images/managed_it_and_hardware.png',
     reverse: true
   },
   {
-    id: 'digital-workplace',
-    title: 'Digital Workplace Solutions',
-    subtitle: 'Modernize Collaboration',
-    description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
-    features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
-    img: '/images/digital_workspace.png',
+    id: 'networking',
+    title: 'Networking',
+    subtitle: 'Secure & Resilient Connectivity',
+    description: 'We build secure, scalable, and high-performing network environments to deliver connectivity, security, and resilience.',
+    features: ['Campus & Data Center Networks', 'SD-WAN & Enterprise Wi-Fi', 'Network Access Control (NAC)'],
+    img: '/images/managed_it_and_hardware.png',
     reverse: false
   },
-  
+  {
+    id: 'audio-visual',
+    title: 'Audio Visual Solutions',
+    subtitle: 'Intelligent Collaboration Spaces',
+    description: 'We design and implement audio visual environments that enhance communication, collaboration, and user experience.',
+    features: ['Smart Classrooms & LED Walls', 'Video Conferencing & Boardrooms', 'Professional Audio & DSP'],
+    img: '/images/digital_workspace.png',
+    reverse: true
+  }
 ];
 
 

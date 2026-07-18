@@ -46,13 +46,11 @@ export default function AboutSection() {
             <p className="text-lg lg:text-xl leading-relaxed mb-8 text-muted-foreground font-normal max-w-[550px]">
               At MindLabs, we design and deliver secure, scalable, and high-performance IT ecosystems for organizations to operate smarter, safer, and more efficiently. We specialize in cybersecurity, IT infrastructure, cloud ecosystems, AI, and enterprise applications.
             </p>
-            <p className="text-muted-foreground/80 leading-relaxed mb-12 max-w-[550px]">
-              Every organization has unique operational realities. By understanding these deeply, we architect performance-driven systems that align technology with business strategy. We do it right the first time.
-            </p>
+          
             
             <div className="grid grid-cols-2 gap-6 mt-12">
               {STATS.map((stat, index) => (
-                <div key={index} className="group p-8 bg-muted/30 rounded-[2rem] transition-all duration-500 hover:bg-card hover:shadow-2xl hover:shadow-brand-lime/5 border border-transparent hover:border-border/50">
+                <div key={index} className="group p-8 bg-background rounded-[2rem] transition-all duration-500 hover:bg-card hover:shadow-2xl hover:shadow-brand-lime/5 border border-transparent hover:border-border/50">
                   <div className="font-serif text-4xl lg:text-5xl font-extrabold text-foreground mb-2 group-hover:text-brand-lime transition-colors">{stat.value}</div>
                   <div className="font-sans text-xs font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">{stat.label}</div>
                 </div>
