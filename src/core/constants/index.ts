@@ -939,9 +939,9 @@ export const EDUCATION_CLIENTS = [
   { src: '/logos/symbiosis-logo.png', name: 'Symbiosis' },
   { src: '/logos/UD.png', name: 'University of Dubai' },
   { src: '/logos/UOWD.webp', name: 'University of Wollongong Dubai' },
-  { src: '/logos/habitat-schools.png',name:'Habitat Schools'},
-  { src: '/logos/taaleem.png',name:'Taaleem'},
-  { src: '/logos/new-indian-model-school.png',name:'New Indian Model School'},  
+  { src: '/logos/habitat-schools.PNG',name:'Habitat Schools'},
+  { src: '/logos/taaleem.PNG',name:'Taaleem'},
+  { src: '/logos/new-indian-model-school.PNG',name:'New Indian Model School'},  
 ];
 
 
