@@ -278,7 +278,7 @@ export const INDUSTRIES: Industry[] = [
  
   {
     slug: "education",
-    title: "Education — IT, Campus Network & Cybersecurity Partner",
+    title: "Education",
     description: "Connecting and protecting campuses, classrooms & student data.",
     image: "/images/education_industry.jpg",
     details: "Connecting and protecting campuses, classrooms & student data.",
@@ -423,7 +423,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "healthcare",
-    title: "Healthcare — IT, Infrastructure & Cybersecurity Partner",
+    title: "Healthcare",
     description: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector.",
     image: "/images/healthcare_industry.jpg",
     details: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector — from bedside to data center.",
@@ -438,7 +438,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "bfsi",
-    title: "BFSI — IT, Infrastructure & Cybersecurity Partner",
+    title: "BFSI",
     description: "Engineering resilient, compliant technology for banking, financial services & insurance.",
     image: "/images/bfsi_industry.jpg",
     details: "Engineering resilient, compliant technology for banking, financial services & insurance.",
@@ -582,7 +582,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "oil-gas",
-    title: "Oil & Gas — IT, OT & Cybersecurity Partner",
+    title: "Oil & Gas",
     description: "Securing upstream, midstream & downstream operations end to end.",
     image: "/images/oil_gas_industry.jpg",
     details: "Securing upstream, midstream & downstream operations end to end.",
@@ -726,7 +726,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "aviation-airlines",
-    title: "Aviation & Airlines — IT, Infrastructure & Cybersecurity Partner",
+    title: "Aviation & Airlines",
     description: "Engineering resilient, compliant, always-on technology for the skies.",
     image: "/images/aviation_industry.jpg",
     details: "Engineering resilient, compliant, always-on technology for the skies.",
@@ -1024,6 +1024,9 @@ export const PARTNERS: import('../types').Partner[] = [
   { id: 37, name: 'Microsoft', domain: 'microsoft.com' },
   { id: 38, name: 'Google', domain: 'google.com' },
   { id: 39, name: 'Anthropic', domain: 'anthropic.com' },
+
+  // Healthcare
+  { id: 40, name: 'apar', domain: 'apar' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [
@@ -1071,8 +1074,8 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
       { value: "24x7", label: "SOC & infrastructure monitoring" },
       { value: "UAE-wide", label: "Government to private healthcare networks" }
     ],
-    mission: "To equip healthcare providers with resilient cybersecurity, dependable infrastructure, and clinical mobility solutions that protect patient data and keep critical systems running — every hour of every day.",
-    vision: "To be the UAE's most trusted technology partner for healthcare, recognized for security-first engineering, clinical-grade reliability, and long-term partnership with every facility we serve."
+    mission: "",
+    vision: ""
   },
   whatThisMeans: [
     { title: "Regulatory Compliance", description: "Built around healthcare data protection standards", icon: "ShieldAlert" },
@@ -1092,90 +1095,7 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
   ],
   offeringsFooter: "One accountable partner across hardware, security, cloud, and support — so your IT and biomedical teams manage fewer vendors and resolve issues faster.",
   details: [
-    {
-      id: "mobility",
-      title: "MEDICAL CARTS & HEALTHCARE MOBILITY",
-      description: "We deploy Ergotron medical carts, clinical workstations, and point-of-care mobility solutions that bring secure computing directly to the bedside — supporting clinicians with reliable, ergonomic, and infection-control-friendly equipment throughout the care environment.",
-      items: [
-        "Ergotron mobile medical carts & cArts",
-        "LCD pivot & height-adjustable clinical workstations",
-        "Medication administration & nursing carts",
-        "Telehealth and virtual-care mobile stations",
-        "Battery-powered point-of-care computing carts",
-        "Antimicrobial, easy-to-clean cart finishes"
-      ],
-      footer: "Designed for the realities of clinical workflows — fast roll-up access, all-shift battery life, and hygiene-conscious materials at every touchpoint."
-    },
-    {
-      id: "infra",
-      title: "IT INFRASTRUCTURE & HARDWARE SOLUTIONS",
-      description: "We design, supply, and support the physical and virtual infrastructure that hospital systems run on — built for the continuous uptime, scalability, and resilience that patient care demands.",
-      items: [
-        "Enterprise servers & storage solutions",
-        "Network architecture & secure connectivity",
-        "Server virtualisation & containerisation",
-        "End-user computing: desktops, laptops & tablets",
-        "Structured cabling & networking equipment",
-        "Hybrid, private & public cloud deployment"
-      ],
-      footer: "One partner for the full infrastructure stack — from procurement to deployment to day-two support."
-    },
-    {
-      id: "cyber",
-      title: "CYBERSECURITY SOLUTIONS",
-      description: "Healthcare data is among the most targeted information in the world. Our layered security architecture protects patient records, clinical systems, and connected medical devices against evolving threats — while supporting regulatory compliance.",
-      items: [
-        "Next-Generation Firewall (NGFW)",
-        "EDR / XDR endpoint protection",
-        "Email & network security",
-        "Privileged Access Management (PAM)",
-        "Identity & Access Management (IAM)",
-        "Vulnerability assessment & management",
-        "Brand Protection & Digital Risk Monitoring (iZOOlogic)",
-        "Security Operations Center (SOC) enablement"
-      ],
-      footer: "Built on Zero Trust principles — every user, device, and connection is verified before access is granted."
-    },
-    {
-      id: "soc",
-      title: "24X7 MANAGED SOC & SIEM MONITORING",
-      description: "Our Security Operations Center provides round-the-clock visibility across your environment, correlating signals through SIEM platforms to detect, investigate, and respond to threats before they impact patient care.",
-      items: [
-        "24x7 threat detection & monitoring",
-        "SIEM log correlation & analytics",
-        "Incident response & escalation",
-        "Cyber maturity & risk advisory"
-      ],
-      stats: [
-        { value: "24/7", label: "Continuous Monitoring" },
-        { value: "100%", label: "Logged & Auditable" },
-        { value: "Zero Trust", label: "Access Model" }
-      ]
-    },
-    {
-      id: "cloud",
-      title: "CLOUD, DATA CENTER & BUSINESS CONTINUITY",
-      description: "Clinical systems cannot afford downtime. We build resilient cloud and data center environments with continuity planning that keeps critical applications and patient records available, even through disruption.",
-      items: [
-        "Hybrid & public cloud migration",
-        "Private cloud & data center modernization",
-        "Backup & disaster recovery",
-        "Business continuity planning",
-        "Remote monitoring & management (RMM)",
-        "Infrastructure optimisation"
-      ]
-    },
-    {
-      id: "managed",
-      title: "IT MANAGED SERVICES & PROFESSIONAL SERVICES",
-      description: "From day-to-day IT operations to large-scale implementation projects, our managed and professional services give healthcare IT teams the bandwidth and expertise to focus on what matters most — patient outcomes.",
-      items: [
-        "Managed IT support & helpdesk",
-        "Project & professional services delivery",
-        "Application maintenance & support",
-        "Quality engineering & testing services"
-      ]
-    }
+  
   ],
   focusTitle: "PURPOSE-BUILT FOR HEALTHCARE",
   focusIntro: "Our solutions are shaped around the regulatory frameworks, clinical workflows, and continuous-operation demands specific to healthcare delivery across the UAE.",
