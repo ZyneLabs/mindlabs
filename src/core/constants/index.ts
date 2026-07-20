@@ -300,8 +300,8 @@ export const INDUSTRIES: Industry[] = [
       "Budget-Conscious — Right-sized licensing & lifecycle models"
     ],
     aboutText: [
-      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering campus networking, IT infrastructure, and cybersecurity for schools, colleges, universities, and multi-campus education groups across the region. We help education institutions modernise their digital learning environment while protecting student, staff, and research data.",
-      "Education institutions manage one of the most diverse and high-volume user populations of any sector — students, faculty, administrative staff, and guest devices — often on constrained budgets and lean IT teams. Our approach focuses on resilient, easy-to-manage campus infrastructure and right-sized, prioritised security investment."
+      "MindLabs Technologies designs and delivers secure, scalable, and future-ready IT ecosystems purpose-built for the evolving needs of modern education. Since 2018, we have partnered with schools, colleges, universities, and educational institutions across the UAE to transform digital learning environments while ensuring secure access, reliable connectivity, and uninterrupted academic operations.",
+      "From smart classrooms to campus-wide infrastructure, our expertise spans enterprise networking, cybersecurity, cloud solutions, classroom technology, AI and robotics education, IT infrastructure, and fully managed services. Every solution is engineered to support collaborative learning, protect student and institutional data, simplify IT management, and provide the performance, resilience, and scalability required by today’s connected educational environments."
     ],
     whatWeBring: [
       "Experience deploying campus-wide and multi-site networks for K–12 schools, colleges and universities",
@@ -459,8 +459,8 @@ export const INDUSTRIES: Industry[] = [
       "24x7x365 SOC — Coverage for transaction-critical systems"
     ],
     aboutText: [
-      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering technology infrastructure and cybersecurity for banks, insurers, asset managers, and financial services firms across the region. We combine certified engineering talent, top-tier OEM partnerships, and a 24x7 Security Operations Centre (SOC) to keep transaction-critical systems available, compliant, and protected.",
-      "BFSI is among the most heavily regulated and consistently targeted sectors in the world. A breach or outage carries direct financial loss, regulatory penalty, and reputational risk. Our practice is purpose-built around that reality — zero-trust architecture, rigorous identity and access control, and audit-ready managed security."
+      "MindLabs Technologies designs and delivers secure, resilient, and high-performance IT ecosystems purpose-built for the demanding requirements of the banking, financial services, and insurance (BFSI) sector. Since 2018, we have partnered with financial institutions across the UAE to strengthen digital operations, safeguard sensitive financial data, and ensure uninterrupted access to mission-critical systems.",
+      "Our expertise spans enterprise networking, cybersecurity, cloud infrastructure, identity and access management, security operations, business continuity, and fully managed IT services. Every solution is engineered to support regulatory compliance, strengthen cyber resilience, protect customer and financial information, and provide the availability, scalability, and operational excellence required in today’s rapidly evolving financial landscape."
     ],
     whatWeBring: [
       "Deep familiarity with core banking, payments, and insurance policy/claims systems and their compliance obligations",
@@ -1194,27 +1194,6 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
     { title: "Security-Focused Innovation", description: "Industry best practices and evolving standards keep patient data protected, backed by continuous monitoring." },
     { title: "End-to-End Capabilities", description: "From advisory to implementation and managed services — complete lifecycle support under one roof." }
   ],
-  ecosystemTitle: "TRUSTED TECHNOLOGY PARTNERS",
-  ecosystemIntro: "We work with leading global technology brands to deliver best-in-class, vendor-grade solutions across every layer of the healthcare IT stack.",
-  ecosystem: [
-    { category: "Cybersecurity", brands: ["Fortinet", "Check Point", "SentinelOne", "SonicWall", "ESET", "WatchGuard", "Trend Micro", "Sophos", "IBM QRadar", "ZeroFox", "iZOOlogic"] },
-    { category: "Infrastructure, Cloud & Data Center", brands: ["Dell", "HP", "Lenovo", "Huawei", "Nutanix", "Sangfor", "Citrix", "Veeam"] },
-    { category: "Networking", brands: ["Cisco", "Palo Alto Networks", "TP-Link"] },
-    { category: "Healthcare Mobility & End-User Computing", brands: ["Ergotron", "Hexnode", "Interceed", "ASUS", "Acer", "Samsung", "LG", "Epson", "Zebra"] },
-    { category: "Collaboration & Audio-Visual", brands: ["Crestron", "Extron", "Shure", "Bose", "ClearOne", "Yealink", "Logitech"] },
-    { category: "AI, Automation & Physical Security", brands: ["Microsoft", "Google", "ZKTeco", "Hikvision"] }
-  ],
-  trackRecordTitle: "ORGANIZATIONS THAT TRUST MINDLABS",
-  trackRecordIntro: "From government healthcare networks to leading hospital groups and universities, our client relationships span sectors that depend on uncompromising security and reliability.",
-  trackRecord: [
-    { category: "Healthcare", clients: ["Thumbay Hospital Group", "Queen Elizabeth Hospital", "EHS UAE"] },
-    { category: "Education", clients: ["Middlesex University Dubai", "University of Wollongong in Dubai"] },
-    { category: "Government & Public Sector", clients: ["Dubai World Trade Centre", "Government of Dubai", "Dubai Immigration", "Sharjah RTA", "Sharjah Museums Authority"] },
-    { category: "Real Estate", clients: ["Danube Group", "Arada Developers"] },
-    { category: "FoodTech", clients: ["Kitopi", "American-Kuwait Food Co."] },
-    { category: "Retail & eCommerce", clients: ["Brands For Less"] }
-  ],
-  trackRecordFooter: "Every engagement, regardless of sector, is held to the same security-first standard we apply across healthcare deployments.",
   cta: {
     title: "Connect With Us",
     subtitle: "Build a stronger, smarter, and more secure IT foundation for your healthcare facility with MindLabs.",
