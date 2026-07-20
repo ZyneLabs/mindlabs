@@ -145,10 +145,10 @@ export interface HealthcareContent {
   ecosystemTitle?: string;
   ecosystemIntro?: string;
   ecosystem?: HealthcareEcosystemGroup[];
-  trackRecordTitle: string;
-  trackRecordIntro: string;
-  trackRecord: HealthcareClientGroup[];
-  trackRecordFooter: string;
+  trackRecordTitle?: string;
+  trackRecordIntro?: string;
+  trackRecord?: HealthcareClientGroup[];
+  trackRecordFooter?: string;
   cta: {
     title: string;
     subtitle: string;

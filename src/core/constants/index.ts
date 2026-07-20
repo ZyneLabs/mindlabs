@@ -1194,17 +1194,6 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
     { title: "Security-Focused Innovation", description: "Industry best practices and evolving standards keep patient data protected, backed by continuous monitoring." },
     { title: "End-to-End Capabilities", description: "From advisory to implementation and managed services — complete lifecycle support under one roof." }
   ],
-  trackRecordTitle: "ORGANIZATIONS THAT TRUST MINDLABS",
-  trackRecordIntro: "From government healthcare networks to leading hospital groups and universities, our client relationships span sectors that depend on uncompromising security and reliability.",
-  trackRecord: [
-    { category: "Healthcare", clients: ["Thumbay Hospital Group", "Queen Elizabeth Hospital", "EHS UAE"] },
-    { category: "Education", clients: ["Middlesex University Dubai", "University of Wollongong in Dubai"] },
-    { category: "Government & Public Sector", clients: ["Dubai World Trade Centre", "Government of Dubai", "Dubai Immigration", "Sharjah RTA", "Sharjah Museums Authority"] },
-    { category: "Real Estate", clients: ["Danube Group", "Arada Developers"] },
-    { category: "FoodTech", clients: ["Kitopi", "American-Kuwait Food Co."] },
-    { category: "Retail & eCommerce", clients: ["Brands For Less"] }
-  ],
-  trackRecordFooter: "Every engagement, regardless of sector, is held to the same security-first standard we apply across healthcare deployments.",
   cta: {
     title: "Connect With Us",
     subtitle: "Build a stronger, smarter, and more secure IT foundation for your healthcare facility with MindLabs.",
