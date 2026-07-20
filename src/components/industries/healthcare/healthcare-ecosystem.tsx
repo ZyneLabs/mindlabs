@@ -29,7 +29,7 @@ export default function HealthcareEcosystem() {
         </div>
 
         <div className="flex flex-col gap-12 reveal">
-          {ecosystem.map((group, idx) => {
+          {ecosystem?.map((group, idx) => {
             const IconComponent = categoryIcons[group.category] || HelpCircle;
 
             return (

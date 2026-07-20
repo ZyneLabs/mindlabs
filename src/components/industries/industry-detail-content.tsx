@@ -137,7 +137,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                   <tr className="bg-muted border-b border-border">
                     <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Category</th>
                     <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Use Case</th>
-                    <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Suggested Top Brands</th>
+                    {/* <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Suggested Top Brands</th> */}
                   </tr>
                 </thead>
                 <tbody>
@@ -150,9 +150,9 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                         <span className="font-bold text-foreground text-sm">{row.category}</span>
                       </td>
                       <td className="py-4 px-6 text-muted-foreground text-sm leading-snug align-top">{row.useCase}</td>
-                      <td className="py-4 px-6 align-top">
+                      {/* <td className="py-4 px-6 align-top">
                         <span className="text-brand-lime text-sm font-medium leading-snug">{row.brands}</span>
-                      </td>
+                      </td> */}
                     </tr>
                   ))}
                 </tbody>
@@ -220,7 +220,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                 <thead>
                   <tr className="bg-muted border-b border-border">
                     <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Managed Service</th>
-                    <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground w-28">Priority</th>
+                    {/* <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground w-28">Priority</th> */}
                     <th className="text-left py-4 px-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Why It Matters Here</th>
                   </tr>
                 </thead>
@@ -233,11 +233,11 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                           <span className="font-bold text-foreground text-sm">{row.service}</span>
                         </div>
                       </td>
-                      <td className="py-4 px-6 align-top">
+                      {/* <td className="py-4 px-6 align-top">
                         <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${priorityColors[row.priority] ?? 'bg-muted text-muted-foreground border-border'}`}>
                           {row.priority}
                         </span>
-                      </td>
+                      </td> */}
                       <td className="py-4 px-6 text-muted-foreground text-sm leading-relaxed align-top">{row.why}</td>
                     </tr>
                   ))}
