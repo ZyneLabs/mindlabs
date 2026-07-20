@@ -14,6 +14,8 @@ const categoryIcons: Record<string, any> = {
 export default function HealthcareClients() {
   const { trackRecordTitle, trackRecordIntro, trackRecord, trackRecordFooter } = HEALTHCARE_CONTENT;
 
+  if (!trackRecord) return null;
+
   return (
     <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
@@ -29,7 +31,7 @@ export default function HealthcareClients() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 reveal">
-          {trackRecord.map((group, idx) => {
+          {trackRecord?.map((group, idx) => {
             const IconComponent = categoryIcons[group.category] || HelpCircle;
 
             return (
