@@ -59,6 +59,7 @@ export interface Testimonial {
 }
 
 export interface Partner {
+  id: number;
   name: string;
   domain: string;
   logo?: string;
@@ -141,13 +142,13 @@ export interface HealthcareContent {
     title: string;
     description: string;
   }[];
-  ecosystemTitle: string;
-  ecosystemIntro: string;
-  ecosystem: HealthcareEcosystemGroup[];
-  trackRecordTitle: string;
-  trackRecordIntro: string;
-  trackRecord: HealthcareClientGroup[];
-  trackRecordFooter: string;
+  ecosystemTitle?: string;
+  ecosystemIntro?: string;
+  ecosystem?: HealthcareEcosystemGroup[];
+  trackRecordTitle?: string;
+  trackRecordIntro?: string;
+  trackRecord?: HealthcareClientGroup[];
+  trackRecordFooter?: string;
   cta: {
     title: string;
     subtitle: string;

@@ -14,6 +14,8 @@ const categoryIcons: Record<string, any> = {
 export default function HealthcareEcosystem() {
   const { ecosystemTitle, ecosystemIntro, ecosystem } = HEALTHCARE_CONTENT;
 
+  if (!ecosystem) return null;
+
   return (
     <section className="py-24 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
@@ -29,7 +31,7 @@ export default function HealthcareEcosystem() {
         </div>
 
         <div className="flex flex-col gap-12 reveal">
-          {ecosystem.map((group, idx) => {
+          {ecosystem?.map((group, idx) => {
             const IconComponent = categoryIcons[group.category] || HelpCircle;
 
             return (
