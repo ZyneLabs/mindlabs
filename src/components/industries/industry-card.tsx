@@ -1,7 +1,15 @@
+'use client';
+
+import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGsap } from '@/core/hooks/use-gsap';
 import { Industry } from '@/core/types';
 import { cn } from '@/core/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface IndustryCardProps {
   industry: Industry;
@@ -9,8 +17,36 @@ interface IndustryCardProps {
 }
 
 export default function IndustryCard({ industry, index }: IndustryCardProps) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+
+  useGsap(() => {
+    if (!cardRef.current) return;
+
+    // fadeInUp scroll entrance animation for IndustryCard
+    gsap.fromTo(
+      cardRef.current,
+      {
+        y: 60,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay: (index % 2) * 0.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: cardRef.current,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+  }, cardRef);
+
   return (
     <Link
+      ref={cardRef}
       href={`/industries/${industry.slug}`}
       className={cn(
         "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card",
@@ -74,3 +110,4 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
     </Link>
   );
 }
+

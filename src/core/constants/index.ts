@@ -209,7 +209,7 @@ export const SERVICES: Service[] = [
       "AV over IP",
       "Installation & Support"
     ],
-    image: "/images/audio_visual.png",
+    image: "/images/audio_visual.jpeg",
     detailedContent: "We design and implement intelligent audio visual environments that enhance communication, collaboration, and user experience. From meeting rooms to large enterprise spaces, our solutions deliver seamless, reliable, and engaging AV experiences. Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.",
     footerText:'Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.',
     solutionsTitle: "Solutions",
@@ -300,7 +300,7 @@ export const INDUSTRIES: Industry[] = [
       "Budget-Conscious — Right-sized licensing & lifecycle models"
     ],
     aboutText: [
-      "MindLabs Technologies designs and delivers secure, scalable, and future-ready IT ecosystems purpose-built for the evolving needs of modern education. Since 2018, we have partnered with schools, colleges, universities, and educational institutions across the UAE to transform digital learning environments while ensuring secure access, reliable connectivity, and uninterrupted academic operations.",
+      "MindLabs Technologies designs and delivers secure, scalable, and future-ready IT ecosystems purpose-built for the evolving needs of modern education. Since 2017, we have partnered with schools, colleges, universities, and educational institutions across the UAE to transform digital learning environments while ensuring secure access, reliable connectivity, and uninterrupted academic operations.",
       "From smart classrooms to campus-wide infrastructure, our expertise spans enterprise networking, cybersecurity, cloud solutions, classroom technology, AI and robotics education, IT infrastructure, and fully managed services. Every solution is engineered to support collaborative learning, protect student and institutional data, simplify IT management, and provide the performance, resilience, and scalability required by today’s connected educational environments."
     ],
     whatWeBring: [
@@ -459,7 +459,7 @@ export const INDUSTRIES: Industry[] = [
       "24x7x365 SOC — Coverage for transaction-critical systems"
     ],
     aboutText: [
-      "MindLabs Technologies designs and delivers secure, resilient, and high-performance IT ecosystems purpose-built for the demanding requirements of the banking, financial services, and insurance (BFSI) sector. Since 2018, we have partnered with financial institutions across the UAE to strengthen digital operations, safeguard sensitive financial data, and ensure uninterrupted access to mission-critical systems.",
+      "MindLabs Technologies designs and delivers secure, resilient, and high-performance IT ecosystems purpose-built for the demanding requirements of the banking, financial services, and insurance (BFSI) sector. Since 2017, we have partnered with financial institutions across the UAE to strengthen digital operations, safeguard sensitive financial data, and ensure uninterrupted access to mission-critical systems.",
       "Our expertise spans enterprise networking, cybersecurity, cloud infrastructure, identity and access management, security operations, business continuity, and fully managed IT services. Every solution is engineered to support regulatory compliance, strengthen cyber resilience, protect customer and financial information, and provide the availability, scalability, and operational excellence required in today’s rapidly evolving financial landscape."
     ],
     whatWeBring: [
@@ -924,10 +924,10 @@ export const MISSION_VISION = [
 ];
 
 export const STATS = [
-  { label: 'Founded', value: '2018' },
-  { label: 'Global Offices', value: '3+' },
+  { label: 'Founded', value: '2017' },
+  { label: 'Support', value: '24/7' },
   { label: 'Industries Served', value: '7+' },
-  { label: 'Experts', value: '50+' },
+  { label: 'Projects', value: '200+' },
 ];
 
 export const HOW_WE_WORK: import('../types').StackedCard[] = [
@@ -1066,11 +1066,11 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
   whoWeAre: {
     title: "ENGINEERING TRUST INTO HEALTHCARE IT",
     text: [
-      "MindLabs Technologies designs and delivers secure, scalable, and high-performance IT ecosystems purpose-built for the realities of modern healthcare. Since 2018, we have partnered with hospitals, clinics, and healthcare groups across the UAE to modernize clinical and operational technology without compromising on patient data security or system uptime.",
+      "MindLabs Technologies designs and delivers secure, scalable, and high-performance IT ecosystems purpose-built for the realities of modern healthcare. Since 2017, we have partnered with hospitals, clinics, and healthcare groups across the UAE to modernize clinical and operational technology without compromising on patient data security or system uptime.",
       "From the bedside to the data center, our scope spans clinical mobility hardware, IT infrastructure, cybersecurity, 24x7 monitored security operations, cloud and business continuity, and fully managed services — engineered to meet the compliance, availability, and operational demands unique to healthcare environments."
     ],
     stats: [
-      { value: "2018", label: "Serving healthcare clients since" },
+      { value: "2017", label: "Serving healthcare clients since" },
       { value: "24x7", label: "SOC & infrastructure monitoring" },
       { value: "UAE-wide", label: "Government to private healthcare networks" }
     ],
