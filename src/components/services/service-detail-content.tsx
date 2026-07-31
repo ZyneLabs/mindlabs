@@ -1,19 +1,59 @@
-import React from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { Check } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGsap } from '@/core/hooks/use-gsap';
 import { Service } from '@/core/types';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ServiceDetailContentProps {
   service: Service;
 }
 
 export default function ServiceDetailContent({ service }: ServiceDetailContentProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGsap(() => {
+    if (!containerRef.current) return;
+
+    // Text & Solutions list reveal on scroll
+    gsap.from('.detail-text-col', {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top 80%',
+        toggleActions: 'play none none reverse',
+      },
+    });
+
+    // Image card entrance on scroll
+    gsap.from('.detail-img-col', {
+      scale: 0.92,
+      y: 60,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top 78%',
+        toggleActions: 'play none none reverse',
+      },
+    });
+  }, containerRef);
+
   return (
-    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
+    <section ref={containerRef} className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px] px-5">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="reveal">
+          <div className="detail-text-col">
             <h2 className="text-4xl lg:text-5xl font-bold mb-10 leading-tight text-foreground">
-              Solving complex problems with{" "}
+              Solving complex problems with{' '}
               <span className="text-brand-lime">
                 intelligent engineering.
               </span>
@@ -28,7 +68,7 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                 <div className="space-y-6">
                   <h3 className="text-xl font-bold text-foreground flex items-center gap-2 border-b border-border/50 pb-3">
                     <span className="w-2 h-2 bg-brand-lime rounded-full" />
-                    {service.solutionsTitle || "Solutions"}
+                    {service.solutionsTitle || 'Solutions'}
                   </h3>
                   <div className="space-y-4">
                     {service.solutions.map((item, idx) => (
@@ -43,60 +83,52 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                 </div>
 
                 {/* Services Column */}
-              {service.servicesTitle&&  <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-foreground flex items-center gap-2 border-b border-border/50 pb-3">
-                    <span className="w-2 h-2 bg-brand-lime rounded-full" />
-                    {service.servicesTitle }
-                  </h3>
-                  <div className="space-y-4">
-                    {service.services.map((item, idx) => (
-                      <div key={idx} className="flex gap-3 items-start">
-                        <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check className="w-3.5 h-3.5 text-brand-lime" />
+                {service.servicesTitle && (
+                  <div className="space-y-6">
+                    <h3 className="text-xl font-bold text-foreground flex items-center gap-2 border-b border-border/50 pb-3">
+                      <span className="w-2 h-2 bg-brand-lime rounded-full" />
+                      {service.servicesTitle}
+                    </h3>
+                    <div className="space-y-4">
+                      {service.services.map((item, idx) => (
+                        <div key={idx} className="flex gap-3 items-start">
+                          <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Check className="w-3.5 h-3.5 text-brand-lime" />
+                          </div>
+                          <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
                         </div>
-                        <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>}
+                )}
               </div>
             ) : (
-             /*  <div className='space-y-4'>
-                {service.features.map((feature, idx) => (
-                  <div key={idx} className="flex gap-4 items-start">
-                    <div className="w-8 h-8 rounded-lg bg-brand-lime/10 flex items-center justify-center flex-shrink-0">
-                      <Check className="w-4 h-4 text-brand-lime" />
-                    </div>
-                    <span className="font-bold text-foreground/80">{feature}</span>
-                  </div>
-                ))}
-              </div> */
               <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-foreground flex items-center gap-2 border-b border-border/50 pb-3">
-                    <span className="w-2 h-2 bg-brand-lime rounded-full" />
-                    {service.solutionsTitle || service.services}
-                  </h3>
-                  <div className="space-y-4">
-                    {service.features.map((item, idx) => (
-                      <div key={idx} className="flex gap-3 items-start">
-                        <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check className="w-3.5 h-3.5 text-brand-lime" />
-                        </div>
-                        <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
+                <h3 className="text-xl font-bold text-foreground flex items-center gap-2 border-b border-border/50 pb-3">
+                  <span className="w-2 h-2 bg-brand-lime rounded-full" />
+                  {service.solutionsTitle || service.services}
+                </h3>
+                <div className="space-y-4">
+                  {service.features.map((item, idx) => (
+                    <div key={idx} className="flex gap-3 items-start">
+                      <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Check className="w-3.5 h-3.5 text-brand-lime" />
                       </div>
-                    ))}
-                  </div>
+                      <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
+                    </div>
+                  ))}
                 </div>
+              </div>
             )}
 
             {service.footerText && (
-              <p className="mt-10 text-sm sm:text-base text-muted-foreground  pt-6 font-medium italic leading-relaxed">
+              <p className="mt-10 text-sm sm:text-base text-muted-foreground pt-6 font-medium italic leading-relaxed">
                 {service.footerText}
               </p>
             )}
           </div>
 
-          <div className="relative reveal">
+          <div className="detail-img-col relative">
             <div className="rounded-[2rem] overflow-hidden shadow-3xl aspect-[4/5] border border-border bg-muted/20">
               <img
                 src={service.image}
@@ -112,3 +144,4 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
     </section>
   );
 }
+

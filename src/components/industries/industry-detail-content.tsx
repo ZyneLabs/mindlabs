@@ -1,6 +1,13 @@
-import React from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { Check, ChevronRight, AlertTriangle, Shield, Cpu, Lightbulb, Users } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGsap } from '@/core/hooks/use-gsap';
 import { Industry } from '@/core/types';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface IndustryDetailContentProps {
   industry: Industry;
@@ -13,14 +20,40 @@ const priorityColors: Record<string, string> = {
 };
 
 export default function IndustryDetailContent({ industry }: IndustryDetailContentProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGsap(() => {
+    if (!containerRef.current) return;
+
+    // Scroll-triggered entry reveal for sections
+    const sections = containerRef.current.querySelectorAll('.detail-sec');
+    sections.forEach((sec) => {
+      gsap.fromTo(
+        sec,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 82%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    });
+  }, containerRef);
+
   return (
-    <>
+    <div ref={containerRef}>
       {/* ── About Us ── */}
       {industry.aboutText && (
-        <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
+        <section className="detail-sec py-24 lg:py-32 bg-transparent transition-colors duration-500">
           <div className="mx-auto max-w-[1248px] px-5">
             <div className="grid lg:grid-cols-2 gap-20 items-start">
-              <div className="reveal">
+              <div>
                 <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">About Us</span>
                 <h2 className="text-4xl lg:text-5xl font-bold font-serif text-foreground leading-tight mb-10">
                   Your specialist technology partner for{' '}
@@ -32,6 +65,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                   ))}
                 </div>
               </div>
+
 
               {/* What We Bring */}
               {industry.whatWeBring && (
@@ -347,6 +381,7 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }
+

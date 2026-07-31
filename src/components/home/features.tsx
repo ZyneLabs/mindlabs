@@ -1,10 +1,16 @@
 "use client";
 
+import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGsap } from '@/core/hooks/use-gsap';
 import { INDUSTRIES } from "@/core/constants";
 import { Card, CardContent } from "@/components/ui";
 import { cn } from "@/core/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FeatureCard = ({
   title,
@@ -19,7 +25,7 @@ const FeatureCard = ({
   slug: string;
   className?: string;
 }) => (
-  <Link href={`/industries/${slug}`} className={cn("block group", className)}>
+  <Link href={`/industries/${slug}`} className={cn("feature-card block group", className)}>
     <Card
       className={cn(
         "relative rounded-[2rem] overflow-hidden border-border/10 bg-background p-0 transition-all duration-700 hover:border-brand-lime/50 hover:shadow-[0_20px_50px_rgba(100,200,50,0.08)] ring-0 shadow-sm h-full"
@@ -62,16 +68,59 @@ const FeatureCard = ({
 );
 
 export default function Features() {
+  const containerRef = useRef<HTMLElement>(null);
   const educationIndustry = INDUSTRIES.find((ind) => ind.slug === "education");
   const otherIndustries = INDUSTRIES.filter((ind) => ind.slug !== "education");
   const orderedIndustries = educationIndustry ? [educationIndustry, ...otherIndustries] : INDUSTRIES;
 
+  useGsap(() => {
+    if (!containerRef.current) return;
+
+    // Header fadeInUp on scroll
+    gsap.fromTo(
+      containerRef.current.querySelector('.impact-header'),
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: containerRef.current.querySelector('.impact-header'),
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+
+    // Feature Cards fadeInUp stagger on scroll
+    const cards = containerRef.current.querySelectorAll('.feature-card');
+    cards.forEach((card, i) => {
+      gsap.fromTo(
+        card,
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          delay: (i % 3) * 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    });
+  }, containerRef);
+
   return (
-    <section className="py-16 lg:py-24 transition-colors duration-500 relative overflow-visible" id="features">
+    <section ref={containerRef} className="py-16 lg:py-24 transition-colors duration-500 relative overflow-visible" id="features">
       {/* Dot field texture */}
       <div className="dot-grid-overlay" />
       <div className="mx-auto max-w-[1248px] px-5 relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
+        <div className="impact-header flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12">
           <div className="max-w-[800px]">
             <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-6 block">Our Impact</span>
             <h3 className="text-4xl lg:text-7xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
@@ -113,3 +162,4 @@ export default function Features() {
     </section>
   );
 }
+
