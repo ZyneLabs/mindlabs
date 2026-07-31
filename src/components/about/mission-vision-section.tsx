@@ -31,7 +31,8 @@ export default function MissionVisionSection() {
           {MISSION_VISION.map((item, index) => (
             <div 
               key={index}
-               className="group relative bg-card rounded-[32px] overflow-hidden border border-border/50 hover:border-brand-blue/30 transition-all duration-500 hover:shadow-2xl"
+              id={item.title.toLowerCase().replace('our ', '')}
+              className="group relative bg-card rounded-[32px] overflow-hidden border border-border/50 hover:border-brand-blue/30 transition-all duration-500 hover:shadow-2xl"
             >
               {/* Image Header */}
               <div className="relative h-[250px] sm:h-[300px] w-full overflow-hidden">

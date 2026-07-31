@@ -29,149 +29,256 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const SERVICES: Service[] = [
+   {
+    slug: "hardware-peripherals",
+    title: "IT and Hardware",
+    description: "Deliver enterprise technology with reliable hardware, expert deployment, and ongoing support.",
+    icon: "Cpu",
+    features: [
+      "Desktops & High Performance Workstations",
+      "Business Laptops, Tablets & Mobile Devices",
+      "Enterprise Servers & Storage Solutions",
+      "Server Accessories & Infrastructure Components",
+      "Smart Boards & Interactive Displays",
+      "Meeting Room Solutions",
+      "Printers, Scanners & Office Accessories",
+      "Signature Pads & Biometric Devices",
+      "POS Systems",
+      "Warranty & Lifecycle Services"
+    ],
+    image: "/images/hardware_and_IT_peripherals.png",
+    detailedContent: "We supply enterprise-grade IT hardware sourced from globally trusted brands. Every deployment is backed by expert configuration and continued support.",
+    footerText:'',
+    solutionsTitle: "Product Portfolio",
+    solutions: [
+      "Desktops & High Performance Workstations",
+      "Business Laptops, Tablets & Mobile Devices",
+      "Enterprise Servers & Storage Solutions",
+      "Server Accessories & Infrastructure Components",
+      "Smart Boards & Interactive Displays",
+      "Meeting Room Solutions",
+      "Printers, Scanners & Office Accessories",
+      "Signature Pads & Biometric Devices",
+      "POS Systems",
+      "Warranty & Lifecycle Services"
+    ],
+    servicesTitle: "",
+    services: [
+      
+    ]
+  },
+  {
+    slug: "networking",
+    title: "Networking",
+    description: "Enable secure, high-performance connectivity that keeps your business always connected seamlessly.",
+    icon: "Network",
+    features: [
+      "Campus Networking",
+      "Data Center Networking",
+      "SD-WAN",
+      "Enterprise Wi-Fi",
+      "Routing & Switching",
+      "Network Access Control",
+      "Load Balancers",
+      "VPN Solutions",
+      "Structured Cabling",
+      "Network Architecture & Design",
+      "Wireless Site Surveys",
+      "Network Monitoring",
+      "Network Optimization",
+      "Deployment & Support"
+    ],
+    image: "/images/networking.png",
+    detailedContent: "In today's connected enterprise, a reliable and secure network is the foundation of every digital initiative. Our networking solutions are designed to deliver high-performance connectivity, enhanced security, and business resilience. Our focus is to build secure, scalable, and high-performing network environments that keep businesses connected and operations running efficiently.",
+    footerText:'Our focus is to build secure, scalable, and high-performing network environments that keep businesses connected and operations running efficiently.',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Campus Networking",
+      "Data Center Networking",
+      "SD-WAN",
+      "Enterprise Wi-Fi",
+      "Routing & Switching",
+      "Network Access Control",
+      "Load Balancers",
+      "VPN Solutions"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Structured Cabling",
+      "Network Architecture & Design",
+      "Wireless Site Surveys",
+      "Network Monitoring",
+      "Network Optimization",
+      "Deployment & Support"
+    ]
+  },
   {
     slug: "cybersecurity-solutions",
     title: "Cybersecurity Solutions",
-    description: "Strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance in an evolving threat landscape.",
+    description: "Protect your business with proactive cybersecurity built for today’s evolving digital threats.",
     icon: "Shield",
     features: [
-      "Endpoint Protection & XDR",
-      "Email Security & Anti-Phishing",
+      "Endpoint Protection & Extended Detection and Response (XDR)",
+      "Email Security & Anti-Phishing Systems",
       "Next-Gen Firewalls (NGFW)",
+      "Identity and Access Management",
       "Zero Trust Architecture",
-      "Identity & Access Management",
-      "SOC Enablement"
+      "Brand Protection & Digital Risk Monitoring",
+      "Security Operations Center (SOC) Enablement",
+      "Vulnerability Assessment & Penetration Testing (VAPT)",
+      "GRC Framework Implementation",
+      "Red Team & Blue Team Exercises",
+      "Security Audits & Policy Development",
+      "Risk Advisory & Cyber Maturity Assessments",
+      "Data Protection & Privacy Readiness"
     ],
     image: "/images/cyber_security_banner.png",
-    detailedContent: "Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust. We offer Vulnerability Assessment & Penetration Testing (VAPT), GRC Framework Implementation, and Red Team & Blue Team Exercises."
+    detailedContent: "In a landscape where cyber threats evolve daily, resilience is not optional. Our cybersecurity solutions are designed to strengthen your digital perimeter, protect sensitive data, and ensure regulatory compliance and brand trust.",
+    footerText:'',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Endpoint Protection & Extended Detection and Response (XDR)",
+      "Email Security & Anti-Phishing Systems",
+      "Next-Gen Firewalls (NGFW)",
+      "Identity and Access Management",
+      "Zero Trust Architecture",
+      "Brand Protection & Digital Risk Monitoring",
+      "Security Operations Center (SOC) Enablement"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Vulnerability Assessment & Penetration Testing (VAPT)",
+      "GRC Framework Implementation",
+      "Red Team & Blue Team Exercises",
+      "Security Audits & Policy Development",
+      "Risk Advisory & Cyber Maturity Assessments",
+      "Data Protection & Privacy Readiness"
+    ]
   },
   {
     slug: "infrastructure-cloud",
-    title: "Infrastructure & Cloud",
-    description: "Secure, high-performance environments that balance scalability with operational efficiency across on-premise, hybrid, or cloud-native setups.",
+    title: "Infrastructure",
+    description: "Build secure, scalable infrastructure that powers resilient and future-ready digital transformation.",
     icon: "Cloud",
     features: [
       "Hybrid & Public Cloud Deployment",
       "Private Cloud Infrastructure",
-      "Network Architecture",
-      "Server Virtualisation",
-      "Backup & Disaster Recovery",
-      "Cloud Migration"
+      "Network Architecture & Secure Connectivity",
+      "Server Virtualisation & Containerisation",
+      "Cloud Migration & Managed Services",
+      "Remote Monitoring & Management (RMM)",
+      "Backup & Disaster Recovery"
     ],
     image: "/images/infra_and_cloud_banner.png",
-    detailedContent: "We design and implement secure, high-performance infrastructure environments. Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth."
+    detailedContent: "We design and implement secure, high-performance infrastructure environments that balance scalability with operational efficiency. Whether on-premise, hybrid, or fully cloud native, our solutions enable seamless digital operations. Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth.",
+    footerText:'Our focus is to build a resilient IT backbone that supports performance, flexibility, and long-term growth.',
+    solutionsTitle: "Includes",
+    solutions: [
+      "Hybrid & Public Cloud Deployment",
+      "Private Cloud Infrastructure",
+      "Network Architecture & Secure Connectivity",
+      "Server Virtualisation & Containerisation","Cloud Migration & Managed Services",
+      "Remote Monitoring & Management (RMM)",
+      "Backup & Disaster Recovery"
+    ],
+    servicesTitle: "",
+    services: [
+      
+    ]
+  },
+  {
+    slug: "audio-visual-solutions",
+    title: "Audio Visual Solutions",
+    description: "Create immersive collaboration spaces with intelligent audio visual solutions for every workplace.",
+    icon: "Tv",
+    features: [
+      "Smart Classrooms",
+      "Interactive Displays",
+      "LED Walls",
+      "Video Conferencing",
+      "Boardrooms",
+      "Auditoriums",
+      "Digital Signage",
+      "Command & Control Centers",
+      "Room Automation",
+      "Wireless Presentation",
+      "Professional Audio Systems",
+      "DSP",
+      "Ceiling Microphones",
+      "PTZ Cameras",
+      "AV over IP",
+      "Installation & Support"
+    ],
+    image: "/images/audio_visual.jpeg",
+    detailedContent: "We design and implement intelligent audio visual environments that enhance communication, collaboration, and user experience. From meeting rooms to large enterprise spaces, our solutions deliver seamless, reliable, and engaging AV experiences. Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.",
+    footerText:'Our focus is to create integrated AV environments that enable effective communication, seamless collaboration, and immersive experiences across every workspace.',
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Smart Classrooms",
+      "Interactive Displays",
+      "LED Walls",
+      "Video Conferencing",
+      "Boardrooms",
+      "Auditoriums",
+      "Digital Signage",
+      "Command & Control Centers"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Room Automation",
+      "Wireless Presentation",
+      "Professional Audio Systems",
+      "DSP",
+      "Ceiling Microphones",
+      "PTZ Cameras",
+      "AV over IP",
+      "Installation & Support"
+    ]
   },
   {
     slug: "ai-automation",
-    title: "AI & Intelligent Automation",
-    description: "Transition from manual processes to intelligent, automated ecosystems delivering speed, accuracy, and measurable efficiency.",
+    title: "AI & Automation",
+    description: "Accelerate innovation through intelligent automation that transforms productivity and business outcomes.",
     icon: "Zap",
     features: [
       "AI / ML Solutions",
       "Gen AI & LLMs",
+      "Conversational AI & AI Contact Centers",
+      "Smart Analytics & Predictive Insights",
+      "AI Strategy & Readiness Assessment",
+      "Intelligent Automation",
       "Robotic Process Automation (RPA)",
-      "Intelligent Analytics",
-      "Business Process Automation"
+      "Business Process Automation",
+      "Enterprise Workflow Integration",
+      "Custom Automation Frameworks"
     ],
     image: "/images/ai_banner.png",
-    detailedContent: "By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed and accuracy. Our automation programs are designed to reduce repetitive workloads and minimize errors."
-  },
- /*  {
-    slug: "enterprise-applications",
-    title: "Enterprise Applications",
-    description: "Modernize applications, integrate platforms, and improve digital experiences through agile engineering.",
-    icon: "AppWindow",
-    features: [
-      "Dynamics 365 CRM",
-      "Dynamics Business Central",
-      "Power Platform & Low Code",
-      "Agile & DevSecOps",
-      "Mobile App Development"
+    detailedContent: "We enable organizations to transition from manual processes to intelligent, automated ecosystems. By combining Artificial Intelligence with Robotic Process Automation, we deliver operational speed, accuracy, and measurable efficiency. Our automation programs are designed to reduce repetitive workloads, minimize errors, and allow teams to focus on strategic initiatives.",
+    footerText:'Our automation programs are designed to reduce repetitive workloads, minimize errors, and allow teams to focus on strategic initiatives.',
+    solutionsTitle: "Artificial Intelligence",
+    solutions: [
+      "AI / ML Solutions",
+      "Gen AI & LLMs",
+      "Conversational AI & AI Contact Centers",
+      "Smart Analytics & Predictive Insights",
+      "AI Strategy & Readiness Assessment"
     ],
-    image: "/images/enterprise_banner.png",
-    detailedContent: "We help businesses modernize applications, integrate platforms, and improve digital experiences. From CRM solutions to custom application engineering and MDM."
-  }, */
-  {
-    slug: "data-intelligence",
-    title: "Data Intelligence & Analytics",
-    description: "Transform raw information into actionable intelligence that drives informed decision-making.",
-    icon: "Database",
-    features: [
-      "Data Engineering",
-      "Competitive Intelligence",
-      "Business Dashboards",
-      "Performance Insights",
-      "Data Governance"
-    ],
-    image: "/images/data_intelligence_banner.png",
-    detailedContent: "Data is a strategic asset when structured and interpreted correctly. We provide comprehensive data analytics, reporting, and forecasting services."
-  },
-  {
-    slug: "digital-workplace",
-    title: "Digital Workplace Solutions",
-    description: "Modern workplace platforms demanding collaboration, mobility, and secure access.",
-    icon: "Monitor",
-    features: [
-      "Collaboration Platforms",
-      "DMS & Record Management",
-      "Enterprise Content Management",
-      "Secure Remote Access",
-      "Employee Experience Platforms"
-    ],
-    image: "/images/digital_workspace.png",
-    detailedContent: "Enable seamless collaboration and secure access with our modern workplace solutions, including unified communication and virtual meeting platforms."
-  },
-   {
-    slug: "managed-it-cloud",
-    title: "Managed IT and Cloud Services",
-    description: "Proactive IT management designed to reduce downtime and improve performance.",
-    icon: "Target",
-    features: [
-      "Cloud Migration & Deployment",
-      "Backup & Disaster Recovery",
-      "Remote Monitoring (RMM)",
-      "Managed IT Support",
-      "Infrastructure Optimisation"
-    ],
-    image: "/images/managed_it_and_hardware.png",
-    detailedContent: "Our managed services provide proactive oversight and support to ensure your IT operations remain uninterrupted and optimized for peak performance."
-  },
-/*  {
-    slug: "hardware-peripherals",
-    title: "Hardware & IT Peripherals",
-    description: "Enterprise-grade IT hardware sourced from globally trusted brands with expert configuration.",
-    icon: "Cpu",
-    features: [
-      "High-Performance Workstations",
-      "Enterprise Servers & Storage",
-      "Smart Boards & Interactive Displays",
-      "Meeting Room Solutions",
-      "Networking Equipment"
-    ],
-    image: "/images/managed_it_and_hardware.png",
-    detailedContent: "We supply and configure enterprise-grade hardware from globally trusted brands, ensuring authenticity, rapid delivery, and dependable after-sales support."
-  },
-  {
-    slug: "surveillance-security",
-    title: "Surveillance and Physical Security",
-    description: "Advanced physical security solutions ensuring complete visibility and control.",
-    icon: "Camera",
-    features: [
-      "CCTV Design & Installation",
-      "Access Control Systems",
-      "Video Monitoring",
-      "Compliance & Maintenance"
-    ],
-    image: "/images/surveilance_and_physical_security.png",
-    detailedContent: "Our advanced physical security solutions provide comprehensive monitoring and control, protecting your facilities with cutting-edge surveillance technology."
-  } */
+    servicesTitle: "Automation",
+    services: [
+      "Intelligent Automation",
+      "Robotic Process Automation (RPA)",
+      "Business Process Automation",
+      "Enterprise Workflow Integration",
+      "Custom Automation Frameworks"
+    ]
+  }
 ];
 
 export const INDUSTRIES: Industry[] = [
  
   {
     slug: "education",
-    title: "Education — IT, Campus Network & Cybersecurity Partner",
+    title: "Education",
     description: "Connecting and protecting campuses, classrooms & student data.",
     image: "/images/education_industry.jpg",
     details: "Connecting and protecting campuses, classrooms & student data.",
@@ -193,8 +300,8 @@ export const INDUSTRIES: Industry[] = [
       "Budget-Conscious — Right-sized licensing & lifecycle models"
     ],
     aboutText: [
-      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering campus networking, IT infrastructure, and cybersecurity for schools, colleges, universities, and multi-campus education groups across the region. We help education institutions modernise their digital learning environment while protecting student, staff, and research data.",
-      "Education institutions manage one of the most diverse and high-volume user populations of any sector — students, faculty, administrative staff, and guest devices — often on constrained budgets and lean IT teams. Our approach focuses on resilient, easy-to-manage campus infrastructure and right-sized, prioritised security investment."
+      "MindLabs Technologies designs and delivers secure, scalable, and future-ready IT ecosystems purpose-built for the evolving needs of modern education. Since 2017, we have partnered with schools, colleges, universities, and educational institutions across the UAE to transform digital learning environments while ensuring secure access, reliable connectivity, and uninterrupted academic operations.",
+      "From smart classrooms to campus-wide infrastructure, our expertise spans enterprise networking, cybersecurity, cloud solutions, classroom technology, AI and robotics education, IT infrastructure, and fully managed services. Every solution is engineered to support collaborative learning, protect student and institutional data, simplify IT management, and provide the performance, resilience, and scalability required by today’s connected educational environments."
     ],
     whatWeBring: [
       "Experience deploying campus-wide and multi-site networks for K–12 schools, colleges and universities",
@@ -316,7 +423,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "healthcare",
-    title: "Healthcare — IT, Infrastructure & Cybersecurity Partner",
+    title: "Healthcare",
     description: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector.",
     image: "/images/healthcare_industry.jpg",
     details: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector — from bedside to data center.",
@@ -331,7 +438,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "bfsi",
-    title: "BFSI — IT, Infrastructure & Cybersecurity Partner",
+    title: "BFSI",
     description: "Engineering resilient, compliant technology for banking, financial services & insurance.",
     image: "/images/bfsi_industry.jpg",
     details: "Engineering resilient, compliant technology for banking, financial services & insurance.",
@@ -352,8 +459,8 @@ export const INDUSTRIES: Industry[] = [
       "24x7x365 SOC — Coverage for transaction-critical systems"
     ],
     aboutText: [
-      "Falcon Edge Technologies is an IT systems integrator, value-added reseller (VAR), and managed services provider (MSP) delivering technology infrastructure and cybersecurity for banks, insurers, asset managers, and financial services firms across the region. We combine certified engineering talent, top-tier OEM partnerships, and a 24x7 Security Operations Centre (SOC) to keep transaction-critical systems available, compliant, and protected.",
-      "BFSI is among the most heavily regulated and consistently targeted sectors in the world. A breach or outage carries direct financial loss, regulatory penalty, and reputational risk. Our practice is purpose-built around that reality — zero-trust architecture, rigorous identity and access control, and audit-ready managed security."
+      "MindLabs Technologies designs and delivers secure, resilient, and high-performance IT ecosystems purpose-built for the demanding requirements of the banking, financial services, and insurance (BFSI) sector. Since 2017, we have partnered with financial institutions across the UAE to strengthen digital operations, safeguard sensitive financial data, and ensure uninterrupted access to mission-critical systems.",
+      "Our expertise spans enterprise networking, cybersecurity, cloud infrastructure, identity and access management, security operations, business continuity, and fully managed IT services. Every solution is engineered to support regulatory compliance, strengthen cyber resilience, protect customer and financial information, and provide the availability, scalability, and operational excellence required in today’s rapidly evolving financial landscape."
     ],
     whatWeBring: [
       "Deep familiarity with core banking, payments, and insurance policy/claims systems and their compliance obligations",
@@ -475,7 +582,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "oil-gas",
-    title: "Oil & Gas — IT, OT & Cybersecurity Partner",
+    title: "Oil & Gas",
     description: "Securing upstream, midstream & downstream operations end to end.",
     image: "/images/oil_gas_industry.jpg",
     details: "Securing upstream, midstream & downstream operations end to end.",
@@ -619,7 +726,7 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "aviation-airlines",
-    title: "Aviation & Airlines — IT, Infrastructure & Cybersecurity Partner",
+    title: "Aviation & Airlines",
     description: "Engineering resilient, compliant, always-on technology for the skies.",
     image: "/images/aviation_industry.jpg",
     details: "Engineering resilient, compliant, always-on technology for the skies.",
@@ -817,10 +924,10 @@ export const MISSION_VISION = [
 ];
 
 export const STATS = [
-  { label: 'Founded', value: '2018' },
-  { label: 'Global Offices', value: '3+' },
+  { label: 'Founded', value: '2017' },
+  { label: 'Support', value: '24/7' },
   { label: 'Industries Served', value: '7+' },
-  { label: 'Experts', value: '50+' },
+  { label: 'Projects', value: '200+' },
 ];
 
 export const HOW_WE_WORK: import('../types').StackedCard[] = [
@@ -868,55 +975,58 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
 
 export const PARTNERS: import('../types').Partner[] = [
   // Cybersecurity
-  { name: 'Fortinet', domain: 'fortinet.com' },
-  { name: 'SonicWall', domain: 'sonicwall.com' },
-  { name: 'ESET', domain: 'eset.com' },
-  { name: 'SentinelOne', domain: 'sentinelone.com' },
-  { name: 'WatchGuard', domain: 'watchguard.com' },
-  { name: 'Trend Micro', domain: 'trendmicro.com' },
-  { name: 'Sophos', domain: 'sophos.com' },
-  { name: 'ZeroFOX', domain: 'zerofox.com' },
-  { name: 'Cloudmon', domain: 'cloudmon' },
-  { name: 'BluSapphire', domain: 'blusapphire.com' },
+  { id: 1, name: 'Fortinet', domain: 'fortinet.com' },
+  { id: 2, name: 'SonicWall', domain: 'sonicwall.com' },
+  { id: 3, name: 'ESET', domain: 'eset.com' },
+  { id: 4, name: 'SentinelOne', domain: 'sentinelone.com' },
+  { id: 5, name: 'WatchGuard', domain: 'watchguard.com' },
+  { id: 6, name: 'Trend Micro', domain: 'trendmicro.com' },
+  { id: 7, name: 'Sophos', domain: 'sophos.com' },
+  { id: 8, name: 'ZeroFOX', domain: 'zerofox.com' },
+  { id: 9, name: 'Cloudmon', domain: 'cloudmon' },
+  { id: 10, name: 'BluSapphire', domain: 'blusapphire.com' },
 
-  // Infrastructure & Cloud
-  { name: 'Huawei', domain: 'huawei.com' },
-  { name: 'Dell Technologies', domain: 'dell.com' },
-  { name: 'HP', domain: 'hp.com' },
-  { name: 'Lenovo', domain: 'lenovo.com' },
-  { name: 'Citrix', domain: 'citrix.com' },
-  { name: 'Veeam', domain: 'veeam.com' },
-  { name: 'Sangfor', domain: 'sangfor.com' },
+  // Infrastructure
+  { id: 11, name: 'Huawei', domain: 'huawei.com' },
+  { id: 12, name: 'Dell Technologies', domain: 'dell.com' },
+  { id: 13, name: 'HP', domain: 'hp.com' },
+  { id: 14, name: 'Lenovo', domain: 'lenovo.com' },
+  { id: 15, name: 'Citrix', domain: 'citrix.com' },
+  { id: 16, name: 'Veeam', domain: 'veeam.com' },
+  { id: 17, name: 'Sangfor', domain: 'sangfor.com' },
 
   // Networking
-  { name: 'Cisco', domain: 'cisco.com' },
-  { name: 'TP-Link', domain: 'tp-link.com' },
+  { id: 18, name: 'Cisco', domain: 'cisco.com' },
+  { id: 19, name: 'TP-Link', domain: 'tp-link.com' },
 
   // Hardware & End User Computing
-  { name: 'ASUS', domain: 'asus.com' },
-  { name: 'Acer', domain: 'acer.com' },
-  { name: 'Samsung', domain: 'samsung.com' },
-  { name: 'LG', domain: 'lg.com' },
-  { name: 'Epson', domain: 'epson.com' },
-  { name: 'Zebra', domain: 'zebra.com' },
-  { name: 'SUNMI', domain: 'sunmi.com' },
+  { id: 20, name: 'ASUS', domain: 'asus.com' },
+  { id: 21, name: 'Acer', domain: 'acer.com' },
+  { id: 22, name: 'Samsung', domain: 'samsung.com' },
+  { id: 23, name: 'LG', domain: 'lg.com' },
+  { id: 24, name: 'Epson', domain: 'epson.com' },
+  { id: 25, name: 'Zebra', domain: 'zebra.com' },
+  { id: 26, name: 'SUNMI', domain: 'sunmi.com' },
 
   // ELV, Collaboration & Audio Visual
-  { name: 'Crestron', domain: 'crestron.com' },
-  { name: 'Extron', domain: 'extron.com' },
-  { name: 'Shure', domain: 'shure.com' },
-  { name: 'Bose', domain: 'bose.com' },
-  { name: 'Fohhn', domain: 'fohhn' },
-  { name: 'ClearOne', domain: 'clearone.com' },
-  { name: 'Yealink', domain: 'yealink.com' },
-  { name: 'Logitech', domain: 'logitech.com' },
-  { name: 'ZKTeco', domain: 'zkteco.com' },
-  { name: 'Hikvision', domain: 'hikvision.com' },
+  { id: 27, name: 'Crestron', domain: 'crestron.com' },
+  { id: 28, name: 'Extron', domain: 'extron.com' },
+  { id: 29, name: 'Shure', domain: 'shure.com' },
+  { id: 30, name: 'Bose', domain: 'bose.com' },
+  { id: 31, name: 'Fohhn', domain: 'fohhn' },
+  { id: 32, name: 'ClearOne', domain: 'clearone.com' },
+  { id: 33, name: 'Yealink', domain: 'yealink.com' },
+  { id: 34, name: 'Logitech', domain: 'logitech.com' },
+  { id: 35, name: 'ZKTeco', domain: 'zkteco.com' },
+  { id: 36, name: 'Hikvision', domain: 'hikvision.com' },
 
   // AI & Automation
-  { name: 'Microsoft', domain: 'microsoft.com' },
-  { name: 'Google', domain: 'google.com' },
-  { name: 'Anthropic', domain: 'anthropic.com' },
+  { id: 37, name: 'Microsoft', domain: 'microsoft.com' },
+  { id: 38, name: 'Google', domain: 'google.com' },
+  { id: 39, name: 'Anthropic', domain: 'anthropic.com' },
+
+  // Healthcare
+  { id: 40, name: 'apar', domain: 'apar' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [
@@ -956,16 +1066,16 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
   whoWeAre: {
     title: "ENGINEERING TRUST INTO HEALTHCARE IT",
     text: [
-      "MindLabs Technologies designs and delivers secure, scalable, and high-performance IT ecosystems purpose-built for the realities of modern healthcare. Since 2018, we have partnered with hospitals, clinics, and healthcare groups across the UAE to modernize clinical and operational technology without compromising on patient data security or system uptime.",
+      "MindLabs Technologies designs and delivers secure, scalable, and high-performance IT ecosystems purpose-built for the realities of modern healthcare. Since 2017, we have partnered with hospitals, clinics, and healthcare groups across the UAE to modernize clinical and operational technology without compromising on patient data security or system uptime.",
       "From the bedside to the data center, our scope spans clinical mobility hardware, IT infrastructure, cybersecurity, 24x7 monitored security operations, cloud and business continuity, and fully managed services — engineered to meet the compliance, availability, and operational demands unique to healthcare environments."
     ],
     stats: [
-      { value: "2018", label: "Serving healthcare clients since" },
+      { value: "2017", label: "Serving healthcare clients since" },
       { value: "24x7", label: "SOC & infrastructure monitoring" },
       { value: "UAE-wide", label: "Government to private healthcare networks" }
     ],
-    mission: "To equip healthcare providers with resilient cybersecurity, dependable infrastructure, and clinical mobility solutions that protect patient data and keep critical systems running — every hour of every day.",
-    vision: "To be the UAE's most trusted technology partner for healthcare, recognized for security-first engineering, clinical-grade reliability, and long-term partnership with every facility we serve."
+    mission: "",
+    vision: ""
   },
   whatThisMeans: [
     { title: "Regulatory Compliance", description: "Built around healthcare data protection standards", icon: "ShieldAlert" },
@@ -985,90 +1095,7 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
   ],
   offeringsFooter: "One accountable partner across hardware, security, cloud, and support — so your IT and biomedical teams manage fewer vendors and resolve issues faster.",
   details: [
-    {
-      id: "mobility",
-      title: "MEDICAL CARTS & HEALTHCARE MOBILITY",
-      description: "We deploy Ergotron medical carts, clinical workstations, and point-of-care mobility solutions that bring secure computing directly to the bedside — supporting clinicians with reliable, ergonomic, and infection-control-friendly equipment throughout the care environment.",
-      items: [
-        "Ergotron mobile medical carts & cArts",
-        "LCD pivot & height-adjustable clinical workstations",
-        "Medication administration & nursing carts",
-        "Telehealth and virtual-care mobile stations",
-        "Battery-powered point-of-care computing carts",
-        "Antimicrobial, easy-to-clean cart finishes"
-      ],
-      footer: "Designed for the realities of clinical workflows — fast roll-up access, all-shift battery life, and hygiene-conscious materials at every touchpoint."
-    },
-    {
-      id: "infra",
-      title: "IT INFRASTRUCTURE & HARDWARE SOLUTIONS",
-      description: "We design, supply, and support the physical and virtual infrastructure that hospital systems run on — built for the continuous uptime, scalability, and resilience that patient care demands.",
-      items: [
-        "Enterprise servers & storage solutions",
-        "Network architecture & secure connectivity",
-        "Server virtualisation & containerisation",
-        "End-user computing: desktops, laptops & tablets",
-        "Structured cabling & networking equipment",
-        "Hybrid, private & public cloud deployment"
-      ],
-      footer: "One partner for the full infrastructure stack — from procurement to deployment to day-two support."
-    },
-    {
-      id: "cyber",
-      title: "CYBERSECURITY SOLUTIONS",
-      description: "Healthcare data is among the most targeted information in the world. Our layered security architecture protects patient records, clinical systems, and connected medical devices against evolving threats — while supporting regulatory compliance.",
-      items: [
-        "Next-Generation Firewall (NGFW)",
-        "EDR / XDR endpoint protection",
-        "Email & network security",
-        "Privileged Access Management (PAM)",
-        "Identity & Access Management (IAM)",
-        "Vulnerability assessment & management",
-        "Brand Protection & Digital Risk Monitoring (iZOOlogic)",
-        "Security Operations Center (SOC) enablement"
-      ],
-      footer: "Built on Zero Trust principles — every user, device, and connection is verified before access is granted."
-    },
-    {
-      id: "soc",
-      title: "24X7 MANAGED SOC & SIEM MONITORING",
-      description: "Our Security Operations Center provides round-the-clock visibility across your environment, correlating signals through SIEM platforms to detect, investigate, and respond to threats before they impact patient care.",
-      items: [
-        "24x7 threat detection & monitoring",
-        "SIEM log correlation & analytics",
-        "Incident response & escalation",
-        "Cyber maturity & risk advisory"
-      ],
-      stats: [
-        { value: "24/7", label: "Continuous Monitoring" },
-        { value: "100%", label: "Logged & Auditable" },
-        { value: "Zero Trust", label: "Access Model" }
-      ]
-    },
-    {
-      id: "cloud",
-      title: "CLOUD, DATA CENTER & BUSINESS CONTINUITY",
-      description: "Clinical systems cannot afford downtime. We build resilient cloud and data center environments with continuity planning that keeps critical applications and patient records available, even through disruption.",
-      items: [
-        "Hybrid & public cloud migration",
-        "Private cloud & data center modernization",
-        "Backup & disaster recovery",
-        "Business continuity planning",
-        "Remote monitoring & management (RMM)",
-        "Infrastructure optimisation"
-      ]
-    },
-    {
-      id: "managed",
-      title: "IT MANAGED SERVICES & PROFESSIONAL SERVICES",
-      description: "From day-to-day IT operations to large-scale implementation projects, our managed and professional services give healthcare IT teams the bandwidth and expertise to focus on what matters most — patient outcomes.",
-      items: [
-        "Managed IT support & helpdesk",
-        "Project & professional services delivery",
-        "Application maintenance & support",
-        "Quality engineering & testing services"
-      ]
-    }
+  
   ],
   focusTitle: "PURPOSE-BUILT FOR HEALTHCARE",
   focusIntro: "Our solutions are shaped around the regulatory frameworks, clinical workflows, and continuous-operation demands specific to healthcare delivery across the UAE.",
@@ -1087,27 +1114,6 @@ export const HEALTHCARE_CONTENT: HealthcareContent = {
     { title: "Security-Focused Innovation", description: "Industry best practices and evolving standards keep patient data protected, backed by continuous monitoring." },
     { title: "End-to-End Capabilities", description: "From advisory to implementation and managed services — complete lifecycle support under one roof." }
   ],
-  ecosystemTitle: "TRUSTED TECHNOLOGY PARTNERS",
-  ecosystemIntro: "We work with leading global technology brands to deliver best-in-class, vendor-grade solutions across every layer of the healthcare IT stack.",
-  ecosystem: [
-    { category: "Cybersecurity", brands: ["Fortinet", "Check Point", "SentinelOne", "SonicWall", "ESET", "WatchGuard", "Trend Micro", "Sophos", "IBM QRadar", "ZeroFox", "iZOOlogic"] },
-    { category: "Infrastructure, Cloud & Data Center", brands: ["Dell", "HP", "Lenovo", "Huawei", "Nutanix", "Sangfor", "Citrix", "Veeam"] },
-    { category: "Networking", brands: ["Cisco", "Palo Alto Networks", "TP-Link"] },
-    { category: "Healthcare Mobility & End-User Computing", brands: ["Ergotron", "Hexnode", "Interceed", "ASUS", "Acer", "Samsung", "LG", "Epson", "Zebra"] },
-    { category: "Collaboration & Audio-Visual", brands: ["Crestron", "Extron", "Shure", "Bose", "ClearOne", "Yealink", "Logitech"] },
-    { category: "AI, Automation & Physical Security", brands: ["Microsoft", "Google", "ZKTeco", "Hikvision"] }
-  ],
-  trackRecordTitle: "ORGANIZATIONS THAT TRUST MINDLABS",
-  trackRecordIntro: "From government healthcare networks to leading hospital groups and universities, our client relationships span sectors that depend on uncompromising security and reliability.",
-  trackRecord: [
-    { category: "Healthcare", clients: ["Thumbay Hospital Group", "Queen Elizabeth Hospital", "EHS UAE"] },
-    { category: "Education", clients: ["Middlesex University Dubai", "University of Wollongong in Dubai"] },
-    { category: "Government & Public Sector", clients: ["Dubai World Trade Centre", "Government of Dubai", "Dubai Immigration", "Sharjah RTA", "Sharjah Museums Authority"] },
-    { category: "Real Estate", clients: ["Danube Group", "Arada Developers"] },
-    { category: "FoodTech", clients: ["Kitopi", "American-Kuwait Food Co."] },
-    { category: "Retail & eCommerce", clients: ["Brands For Less"] }
-  ],
-  trackRecordFooter: "Every engagement, regardless of sector, is held to the same security-first standard we apply across healthcare deployments.",
   cta: {
     title: "Connect With Us",
     subtitle: "Build a stronger, smarter, and more secure IT foundation for your healthcare facility with MindLabs.",
@@ -1135,7 +1141,7 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'infrastructure',
-    title: 'Infrastructure & Cloud',
+    title: 'Infrastructure',
     subtitle: 'Secure & Scalable Backbone',
     description: 'We design high-performance environments that balance scalability with operational efficiency, whether on-premise, hybrid, or cloud native.',
     features: ['Network Architecture', 'Cloud Migration & Managed Services', 'Backup & Disaster Recovery'],
@@ -1144,42 +1150,40 @@ export const SOLUTIONS_ECOSYSTEM_ITEMS: SolutionsEcosystemItem[] = [
   },
   {
     id: 'ai-automation',
-    title: 'AI & Intelligent Automation',
+    title: 'AI & Automation',
     subtitle: 'Transition to Intelligent Ecosystems',
     description: 'By combining AI with RPA, we deliver operational speed, accuracy, and measurable efficiency across your organization.',
     features: ['Gen AI & LLM Solutions', 'Robotic Process Automation (RPA)', 'Predictive Insights & Analytics'],
     img: '/images/ai_banner.png',
     reverse: false
   },
-  
   {
-    id: 'data-intelligence',
-    title: 'Data Intelligence',
-    subtitle: 'Data as a Strategic Asset',
-    description: 'We transform raw information into actionable intelligence that drives informed decision-making and business growth.',
-    features: ['Data Engineering & Architecture', 'Competitive Intelligence Dashboards', 'Governance & Compliance'],
-    img: '/images/data_intelligence_banner.png',
-    reverse: false
-  },
-  {
-    id: 'managed-services',
-    title: 'Managed IT & Hardware',
-    subtitle: 'Proactive Support & Systems',
-    description: 'Proactive IT management and enterprise-grade hardware sourced from trusted brands, backed by expert configuration.',
-    features: ['Managed IT Support', 'Infrastructure Optimization', 'High Performance Workstations'],
+    id: 'hardware-peripherals',
+    title: 'IT and Hardware',
+    subtitle: 'Enterprise-Grade Procurement',
+    description: 'We supply enterprise-grade IT hardware sourced from globally trusted brands with expert configuration and support.',
+    features: ['High-Performance Workstations', 'Enterprise Servers & Storage', 'Smart Boards & Displays'],
     img: '/images/managed_it_and_hardware.png',
     reverse: true
   },
   {
-    id: 'digital-workplace',
-    title: 'Digital Workplace Solutions',
-    subtitle: 'Modernize Collaboration',
-    description: 'Modern workplaces demand collaboration, mobility, and secure access. We equip your team with the tools to work together, anywhere.',
-    features: ['Collaboration Platforms', 'Enterprise Content Management', 'Unified Communication'],
-    img: '/images/digital_workspace.png',
+    id: 'networking',
+    title: 'Networking',
+    subtitle: 'Secure & Resilient Connectivity',
+    description: 'We build secure, scalable, and high-performing network environments to deliver connectivity, security, and resilience.',
+    features: ['Campus & Data Center Networks', 'SD-WAN & Enterprise Wi-Fi', 'Network Access Control (NAC)'],
+    img: '/images/managed_it_and_hardware.png',
     reverse: false
   },
-  
+  {
+    id: 'audio-visual',
+    title: 'Audio Visual Solutions',
+    subtitle: 'Intelligent Collaboration Spaces',
+    description: 'We design and implement audio visual environments that enhance communication, collaboration, and user experience.',
+    features: ['Smart Classrooms & LED Walls', 'Video Conferencing & Boardrooms', 'Professional Audio & DSP'],
+    img: '/images/digital_workspace.png',
+    reverse: true
+  }
 ];
 
 

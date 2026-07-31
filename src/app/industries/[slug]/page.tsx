@@ -16,10 +16,7 @@ import {
   HealthcareHero,
   HealthcareAbout,
   HealthcareOfferings,
-  HealthcareDetails,
   HealthcareFocus,
-  HealthcareEcosystem,
-  HealthcareClients,
   HealthcareCTA,
 } from "@/components/industries/healthcare";
 
@@ -71,10 +68,7 @@ export default function IndustryDetailPage() {
         <HealthcareHero />
         <HealthcareAbout />
         <HealthcareOfferings />
-        <HealthcareDetails />
         <HealthcareFocus />
-        <HealthcareEcosystem />
-        <HealthcareClients />
         <HealthcareCTA />
       </div>
     );

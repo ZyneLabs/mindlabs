@@ -201,7 +201,7 @@ export default function Hero() {
 
             <p className="hero-enter text-lg lg:text-xl text-muted-foreground font-medium leading-relaxed mb-12 max-w-[540px]">
               Empowering organizations with secure, scalable, and modern IT
-              solutions since 2018.
+              solutions since 2017.
             </p>
 
             <div className="hero-enter flex flex-wrap gap-6">

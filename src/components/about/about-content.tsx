@@ -40,7 +40,6 @@ const STRENGTHS = [
   'Wide-ranging and evolving service offerings',
   'Expertise in business transformation outsourcing',
   'History of technology innovation and implementation',
-  'Commitment to the long-term growth of our employees',
   'Proven and experienced management team'
 ];
 
@@ -69,7 +68,7 @@ export default function AboutContent() {
             </div>
           </div>
           
-          <div  className="group p-8 rounded-[24px] border-border/10 bg-background transition-all duration-700 hover:border-brand-lime/50 hover:shadow-[0_20px_50px_rgba(100,200,50,0.08)] ring-0 shadow-sm">
+          <div id="strengths" className="group p-8 rounded-[24px] border-border/10 bg-background transition-all duration-700 hover:border-brand-lime/50 hover:shadow-[0_20px_50px_rgba(100,200,50,0.08)] ring-0 shadow-sm">
             <h3 className="text-2xl font-bold font-serif mb-6">Our Strengths</h3>
             <p className="text-muted-foreground mb-8">
               We have extensive relationships with the world's leading companies and governments and work with organizations of all sizes. Our commitment to client satisfaction strengthens and extends our relationships.
@@ -90,7 +89,7 @@ export default function AboutContent() {
         </div>
 
         {/* Core Values Section */}
-        <div className="mb-20 text-center max-w-[800px] mx-auto">
+        <div id="core-values" className="mb-20 text-center max-w-[800px] mx-auto">
           <span className="text-brand-lime font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Our DNA</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-foreground tracking-tight mb-6">
             Core Values
@@ -123,7 +122,7 @@ export default function AboutContent() {
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/10 blur-[100px] rounded-full pointer-events-none"></div>
           <p className="text-lg lg:text-xl font-serif font-medium leading-relaxed relative z-10  mx-auto space-y-4 ">
             <span className="block">"By enhancing our consulting and outsourcing expertise with alliances and other capabilities, we help move clients forward in every part of their businesses, from strategic planning to day-to-day operations.</span>
-            <span className="block">With deep industry and business process expertise, broad global resources and a proven track record, Mindlabs Technologies LLC can mobilize the right people, skills and technologies to help clients improve their performance."</span>
+            <span className="block">With deep industry and business process expertise, broad global resources and a proven track record, Mindlabs Technologies LLC can mobilize technologies to help clients improve their performance."</span>
           </p>
         </div>
 
