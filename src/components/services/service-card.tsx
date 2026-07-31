@@ -26,7 +26,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
     gsap.fromTo(
       cardRef.current,
       {
-        y: 60,
+        y: 50,
         opacity: 0,
       },
       {
@@ -35,6 +35,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         duration: 0.8,
         delay: (index % 2) * 0.1,
         ease: 'power2.out',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: cardRef.current,
           start: 'top 88%',
@@ -57,7 +58,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         ref={cardRef}
         href={`/services/${service.slug}`}
         className={cn(
-          "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col md:flex-row h-full min-h-[350px] lg:min-h-[370px]",
+          "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-[border-color,box-shadow,background-color] duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col md:flex-row h-full min-h-[350px] lg:min-h-[370px]",
           colSpanClass
         )}
       >
@@ -116,7 +117,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       ref={cardRef}
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col justify-between p-3 lg:p-3.5 h-full min-h-[370px] lg:min-h-[390px]",
+        "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-[border-color,box-shadow,background-color] duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col justify-between p-3 lg:p-3.5 h-full min-h-[370px] lg:min-h-[390px]",
         colSpanClass
       )}
     >
