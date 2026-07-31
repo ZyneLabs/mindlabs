@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Robust theme-based logo display rules (vanilla CSS fallback for production) */
 .logo-light {
   display: block;

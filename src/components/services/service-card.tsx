@@ -57,17 +57,17 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         ref={cardRef}
         href={`/services/${service.slug}`}
         className={cn(
-          "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#14172b] shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-blue-500/30 dark:hover:border-brand-lime/40 flex flex-col md:flex-row h-full min-h-[350px] lg:min-h-[370px]",
+          "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col md:flex-row h-full min-h-[350px] lg:min-h-[370px]",
           colSpanClass
         )}
       >
         {/* Left Content */}
         <div className="flex flex-col justify-between p-6 lg:p-7 md:w-7/12 flex-1 z-10">
           <div>
-            <h3 className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2.5 leading-tight group-hover:text-blue-600 dark:group-hover:text-brand-lime transition-colors duration-300">
+            <h3 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-2.5 leading-tight group-hover:text-brand-lime transition-colors duration-300">
               {service.title}
             </h3>
-            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">
               {service.description}
             </p>
           </div>
@@ -77,14 +77,14 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
               {service.features.slice(0, 2).map((feature, i) => (
                 <li
                   key={i}
-                  className="text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 bg-slate-100/90 dark:bg-[#1e233d] px-3.5 py-1 rounded-full"
+                  className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border border-border bg-secondary px-3.5 py-1 rounded-full"
                 >
                   {feature}
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-2.5 text-blue-600 dark:text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px] lg:text-[11px]">
-              <span className="w-6 h-[1.5px] bg-blue-600/70 dark:bg-brand-lime/70 group-hover:w-12 transition-all duration-500"></span>
+            <div className="flex items-center gap-2.5 text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px] lg:text-[11px]">
+              <span className="w-6 h-[1.5px] bg-brand-lime/70 group-hover:w-12 transition-all duration-500"></span>
               <span>EXPLORE DETAIL</span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
 
         {/* Right Image Container */}
         <div className="p-3 md:p-3.5 md:w-5/12 h-[210px] md:h-auto flex-shrink-0">
-          <div className="relative w-full h-full rounded-[1.25rem] overflow-hidden border border-black/5 dark:border-white/10">
+          <div className="relative w-full h-full rounded-[1.25rem] overflow-hidden border border-border/40">
             <img
               src={service.image}
               alt={service.title}
@@ -116,12 +116,12 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       ref={cardRef}
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#14172b] shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-blue-500/30 dark:hover:border-brand-lime/40 flex flex-col justify-between p-3 lg:p-3.5 h-full min-h-[370px] lg:min-h-[390px]",
+        "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-border bg-card shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-brand-lime/50 flex flex-col justify-between p-3 lg:p-3.5 h-full min-h-[370px] lg:min-h-[390px]",
         colSpanClass
       )}
     >
       {/* Top Image Section */}
-      <div className="relative w-full h-[165px] lg:h-[175px] rounded-[1.25rem] overflow-hidden mb-3.5 flex-shrink-0 border border-black/5 dark:border-white/10">
+      <div className="relative w-full h-[165px] lg:h-[175px] rounded-[1.25rem] overflow-hidden mb-3.5 flex-shrink-0 border border-border/40">
         <img
           src={service.image}
           alt={service.title}
@@ -139,10 +139,10 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       {/* Bottom Content Section */}
       <div className="flex flex-col justify-between flex-1 px-2.5 pb-2 pt-0.5">
         <div>
-          <h3 className="text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-brand-lime transition-colors duration-300">
+          <h3 className="text-xl lg:text-2xl font-bold tracking-tight text-foreground mb-2 leading-snug group-hover:text-brand-lime transition-colors duration-300">
             {service.title}
           </h3>
-          <p className="text-slate-600 dark:text-slate-300 text-xs lg:text-sm leading-relaxed mb-4 line-clamp-2">
+          <p className="text-muted-foreground text-xs lg:text-sm leading-relaxed mb-4 line-clamp-2">
             {service.description}
           </p>
         </div>
@@ -152,14 +152,14 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
             {service.features.slice(0, 2).map((feature, i) => (
               <li
                 key={i}
-                className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 bg-slate-100/90 dark:bg-[#1e233d] px-3 py-1 rounded-full"
+                className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border border-border bg-secondary px-3 py-1 rounded-full"
               >
                 {feature}
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-2.5 text-blue-600 dark:text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px]">
-            <span className="w-5 h-[1.5px] bg-blue-600/70 dark:bg-brand-lime/70 group-hover:w-10 transition-all duration-500"></span>
+          <div className="flex items-center gap-2.5 text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px]">
+            <span className="w-5 h-[1.5px] bg-brand-lime/70 group-hover:w-10 transition-all duration-500"></span>
             <span>EXPLORE DETAIL</span>
           </div>
         </div>
