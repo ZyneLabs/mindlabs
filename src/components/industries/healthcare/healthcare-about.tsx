@@ -23,23 +23,7 @@ export default function HealthcareAbout() {
           </div>
         </div>
 
-        {/* ── Mission & Vision ── */}
-        <div className="grid md:grid-cols-2 gap-8 mb-24 reveal">
-          <Card className="rounded-[2rem] border-border bg-card p-10 relative overflow-hidden shadow-lg h-full">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-brand-lime/5 rounded-bl-[100px] blur-xl"></div>
-            <CardContent className="p-0">
-              <h3 className="text-xl font-bold uppercase tracking-widest text-brand-lime mb-6">Mission</h3>
-              <p className="text-lg text-foreground/80 leading-relaxed font-serif">{whoWeAre.mission}</p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-[2rem] border-border bg-card p-10 relative overflow-hidden shadow-lg h-full">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-brand-blue/5 rounded-bl-[100px] blur-xl"></div>
-            <CardContent className="p-0">
-              <h3 className="text-xl font-bold uppercase tracking-widest text-brand-blue mb-6">Vision</h3>
-              <p className="text-lg text-foreground/80 leading-relaxed font-serif">{whoWeAre.vision}</p>
-            </CardContent>
-          </Card>
-        </div>
+       
 
         {/* ── What This Means For Your Facility ── */}
         <div className="reveal">
@@ -62,7 +46,7 @@ export default function HealthcareAbout() {
                     <div className="w-12 h-12 rounded-xl bg-brand-lime/10 flex items-center justify-center mb-8 group-hover:bg-brand-lime/20 transition-colors">
                       <IconComponent className="w-6 h-6 text-brand-lime" />
                     </div>
-                    <h3 className="text-lg font-bold text-foreground mb-4 leading-snug">{item.title}</h3>
+                    <h3 className="text-lg font-bold group-hover:text-brand-lime text-foreground mb-4 leading-snug">{item.title}</h3>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-auto">{item.description}</p>
                 </div>

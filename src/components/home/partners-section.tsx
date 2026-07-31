@@ -26,9 +26,13 @@ export default function PartnersSection() {
     return () => observer.disconnect();
   }, []);
 
+  // Split partners into first 20 and second half
+  const first20Partners = PARTNERS.slice(0, 20);
+  const secondHalfPartners = PARTNERS.slice(20);
+
   // Double items for seamless marquee loop
-  const marqueeItems = [...PARTNERS, ...PARTNERS];
-  const marqueeItemsReversed = [...PARTNERS].reverse().concat([...PARTNERS].reverse());
+  const marqueeItems1 = [...first20Partners, ...first20Partners];
+  const marqueeItems2 = [...secondHalfPartners].reverse().concat([...secondHalfPartners].reverse());
 
   return (
     <section
@@ -53,7 +57,7 @@ export default function PartnersSection() {
             transition: 'opacity 0.6s ease, transform 0.6s ease',
           }}
         >
-          <span className="text-brand-blue font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
+          <span className="text-brand-lime font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
             Technology Partnerships
           </span>
           <h3 className="text-2xl lg:text-4xl font-bold font-serif text-foreground tracking-tight">
@@ -77,18 +81,20 @@ export default function PartnersSection() {
         {/* Row 1 — scrolls left */}
         <div 
           className="flex w-max animate-marquee-left will-change-transform hover:[animation-play-state:paused] items-center mb-6 md:mb-10"
-          style={{ animationDuration: `${marqueeItems.length * 1.5}s` }}
+          style={{ animationDuration: `${marqueeItems1.length * 1.5}s` }}
         >
-          {marqueeItems.map((partner, index) => (
+          {marqueeItems1.map((partner, index) => (
             <div
               key={`row1-${index}`}
-              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
+              className="flex-shrink-0 mx-4 md:mx-6"
             >
-              <CompanyLogo
-                domain={partner.domain}
-                name={partner.name}
-                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
-              />
+              <div className="bg-white rounded-xl px-5 py-3 w-44 md:w-56 h-24 md:h-28 flex items-center justify-center shadow-sm border border-white/10 hover:scale-105 transition-transform duration-300">
+                <CompanyLogo
+                  domain={partner.domain}
+                  name={partner.name}
+                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -96,18 +102,20 @@ export default function PartnersSection() {
         {/* Row 2 — scrolls right */}
         <div 
           className="flex w-max animate-marquee-right will-change-transform hover:[animation-play-state:paused] items-center"
-          style={{ animationDuration: `${marqueeItemsReversed.length * 1.5}s` }}
+          style={{ animationDuration: `${marqueeItems2.length * 1.5}s` }}
         >
-          {marqueeItemsReversed.map((partner, index) => (
+          {marqueeItems2.map((partner, index) => (
             <div
               key={`row2-${index}`}
-              className="flex-shrink-0 mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex items-center justify-center"
+              className="flex-shrink-0 mx-4 md:mx-6"
             >
-              <CompanyLogo
-                domain={partner.domain}
-                name={partner.name}
-                className="opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-500"
-              />
+              <div className="bg-white rounded-xl px-5 py-3 w-44 md:w-56 h-24 md:h-28 flex items-center justify-center shadow-sm border border-white/10 hover:scale-105 transition-transform duration-300">
+                <CompanyLogo
+                  domain={partner.domain}
+                  name={partner.name}
+                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                />
+              </div>
             </div>
           ))}
         </div>

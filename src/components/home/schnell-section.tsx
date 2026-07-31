@@ -273,7 +273,7 @@ export default function SchnellSection() {
         <section ref={slider1Ref} className="w-full">
           <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-[700px]">
-              <span className="text-brand-blue font-bold tracking-widest uppercase text-xs mb-3 sm:mb-4 block">The MindLabs Advantage</span>
+              {/* <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-3 sm:mb-4 block">The MindLabs Advantage</span> */}
               <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold font-serif text-foreground leading-[1.1] tracking-tight">
                 Why Choose <br />
                 <span className="text-muted-foreground">MindLabs?</span>

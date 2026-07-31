@@ -7,9 +7,11 @@ import { cn } from '@/core/lib/utils';
 import { StackedCard } from '@/core/types';
 import {
   Target, Heart, Shield, Zap, Flag, Eye, ArrowRight,
-  Compass, PenTool, Rocket, Settings, TrendingUp
+  Compass, PenTool, Rocket, Settings, TrendingUp,
+  Cloud, Database, Monitor, Cpu, Network, Tv
 } from 'lucide-react';
 import { Button } from '@/components/ui';
+import Link from 'next/link';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +31,12 @@ const IconMap: Record<string, React.ReactNode> = {
   Rocket: <Rocket className="w-6 h-6 lg:w-7 lg:h-7" />,
   Settings: <Settings className="w-6 h-6 lg:w-7 lg:h-7" />,
   TrendingUp: <TrendingUp className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Cloud: <Cloud className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Database: <Database className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Monitor: <Monitor className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Cpu: <Cpu className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Network: <Network className="w-6 h-6 lg:w-7 lg:h-7" />,
+  Tv: <Tv className="w-6 h-6 lg:w-7 lg:h-7" />,
 };
 
 function CardContent({ card, index, total }: { card: StackedCard; index: number; total: number }) {
@@ -37,7 +45,7 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
       {/* Content Side */}
       <div className="w-full md:w-[48%] flex flex-col justify-center items-start md:pr-6 lg:pr-8 relative z-10">
         {/* Icon */}
-        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-blue dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
+        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-lime dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
           {IconMap[card.icon]}
         </div>
 
@@ -47,16 +55,28 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
         </h5>
 
         {/* Description */}
-        <p className="text-xs sm:text-sm md:text-[14px] lg:text-[16px] text-muted-foreground leading-relaxed max-w-[480px] mb-3 sm:mb-4 md:mb-6">
+        <p className="text-xs sm:text-sm md:text-[14px] lg:text-[16px] text-muted-foreground leading-relaxed max-w-[480px] mb-3 sm:mb-4">
           {card.text}
         </p>
 
+        {/* Features */}
+        {card.features && card.features.length > 0 && (
+          <div className="flex flex-col gap-2 mb-4 sm:mb-5 md:mb-6">
+            {card.features.map((feature, idx) => (
+              <div key={idx} className="flex items-center gap-2.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-lime shrink-0" />
+                <span className="text-xs sm:text-sm text-foreground/90 font-medium leading-none">{feature}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Action Button */}
         <Button asChild className="btn-primary h-auto group px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full shrink-0">
-          <a href="#contact-section">
+          <Link href={card.link || "#contact-section"}>
             {card.button}
             <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </Button>
       </div>
 
@@ -104,7 +124,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
     const cardEls = Array.from(container.querySelectorAll('.stacked-card')) as HTMLElement[];
     if (!cardEls.length) return;
 
-    const cardHeight = 480;
+    const cardHeight = 460; // Increased to 460px to prevent text and button cutoff
     const STACK_OFFSET = 24; // Stacking vertical gap
     const containerHeight = cardHeight + (cardEls.length - 1) * STACK_OFFSET + 80;
 
@@ -127,7 +147,8 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       }
     });
 
-    const totalScroll = cardHeight * (cardEls.length - 1);
+    // Set scroll distance (totalScroll) to 600px (instead of 1380px) to prevent extra whitespace under the footer
+    const totalScroll = 600;
 
     const st = ScrollTrigger.create({
       trigger: container,

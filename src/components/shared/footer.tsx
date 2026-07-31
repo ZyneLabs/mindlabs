@@ -2,11 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { cn } from "@/core/lib/utils";
+import { SERVICES, INDUSTRIES } from "@/core/constants";
 
 const Logo = () => {
-  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -18,36 +17,26 @@ const Logo = () => {
   }
 
   return (
-    <img
-      src="/logo.png"
-      alt="MindLabs Logo"
-      width="180"
-      height="auto"
-      className={cn(
-        "block max-w-full h-auto transition-all duration-500",
-        resolvedTheme === "dark"
-          ? "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"
-          : "brightness-0 invert-0 group-hover:brightness-100 group-hover:invert-0",
-      )}
-    />
+    <>
+      <img
+        src="/logo.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="logo-light max-w-full h-auto"
+      />
+      <img
+        src="/logo-dark.png"
+        alt="MindLabs Logo"
+        width="180"
+        height="auto"
+        className="logo-dark max-w-full h-auto"
+      />
+    </>
   );
 };
 
 export default function Footer() {
-  const handleHashClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    hash: string,
-  ) => {
-    if (window.location.pathname === "/") {
-      e.preventDefault();
-      const elem = document.querySelector(hash);
-      if (elem) {
-        elem.scrollIntoView({ behavior: "smooth" });
-        window.history.pushState(null, "", `/${hash}`);
-      }
-    }
-  };
-
   return (
     <footer className="pt-8 pb-16 lg:pb-24 transition-colors duration-500 relative overflow-visible" >
       {/* Dot field texture */}
@@ -88,95 +77,74 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-10 lg:gap-24">
             <div>
               <h4 className="text-foreground font-bold mb-8 text-lg tracking-tight">
-                Expertise
+                Services
               </h4>
               <ul className="flex flex-col gap-4">
-                <li>
-                  <Link
-                    href="/services"
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    Services
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/industries"
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    Industries
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#about-section"
-                    onClick={(e) => handleHashClick(e, "#about-section")}
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
+                {SERVICES.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="text-muted-foreground hover:text-brand-lime transition-colors"
+                    >
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
               <h4 className="text-foreground font-bold mb-8 text-lg tracking-tight">
-                Support
+                Industries
               </h4>
               <ul className="flex flex-col gap-4">
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    Get in Touch
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    Support Portal
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-muted-foreground hover:text-brand-lime transition-colors"
-                  >
-                    Request Demo
-                  </Link>
-                </li>
+                {INDUSTRIES.map((industry) => (
+                  <li key={industry.slug}>
+                    <Link
+                      href={`/industries/${industry.slug}`}
+                      className="text-muted-foreground hover:text-brand-lime transition-colors"
+                    >
+                      {industry.title.split(" — ")[0]}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
               <h4 className="text-foreground font-bold mb-8 text-lg tracking-tight">
-                Legal
+                About Us
               </h4>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/about#mission"
                     className="text-muted-foreground hover:text-brand-lime transition-colors"
                   >
-                    Privacy Policy
-                  </a>
+                    Mission
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/about#vision"
                     className="text-muted-foreground hover:text-brand-lime transition-colors"
                   >
-                    Terms of Service
-                  </a>
+                    Vision
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/about#strengths"
                     className="text-muted-foreground hover:text-brand-lime transition-colors"
                   >
-                    Data Security
-                  </a>
+                    Strengths
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about#core-values"
+                    className="text-muted-foreground hover:text-brand-lime transition-colors"
+                  >
+                    Core Values
+                  </Link>
                 </li>
               </ul>
             </div>

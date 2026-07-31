@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* Robust theme-based logo display rules (vanilla CSS fallback for production) */
+.logo-light {
+  display: block;
+}
+.logo-dark {
+  display: none;
+}
+.dark .logo-light {
+  display: none !important;
+}
+.dark .logo-dark {
+  display: block !important;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0c0c20;
@@ -28,19 +42,19 @@
 }
 
 .dark {
-  --background: #0c0c20;
+  --background: #0b0d1b;
   --foreground: #ffffff;
-  --muted: #15152a;
+  --muted: #0e1022;
   --muted-foreground: #94a3b8;
-  --border: #1e293b;
-  --input: #1e293b;
-  --card: #15152a;
+  --border: #222842;
+  --input: #222842;
+  --card: #14172b;
   --card-foreground: #ffffff;
-  --accent: #1e293b;
+  --accent: #1e2440;
   --accent-foreground: #ffffff;
   --primary: #2567e8;
   --primary-foreground: #ffffff;
-  --secondary: #1e293b;
+  --secondary: #1b203a;
   --secondary-foreground: #ffffff;
   --destructive: #7f1d1d;
   --destructive-foreground: #ffffff;
@@ -106,7 +120,6 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
-    overflow-x: clip;
   }
 
   body {

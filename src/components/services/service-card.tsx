@@ -1,7 +1,15 @@
+'use client';
+
+import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGsap } from '@/core/hooks/use-gsap';
 import { Service } from '@/core/types';
 import { cn } from '@/core/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ServiceCardProps {
   service: Service;
@@ -9,67 +17,153 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service, index }: ServiceCardProps) {
-  return (
-    <Link 
-      href={`/services/${service.slug}`}
-      className={cn(
-        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card md:col-span-1",
-        index === 0 || index === 6 ? "lg:col-span-8" : 
-        index === 7 || index === 8 ? "lg:col-span-6" : 
-        "lg:col-span-4"
-      )}
-    >
-      {/* Background Image with Fixed Rounded Corners */}
-      <div className="absolute inset-0 z-0 rounded-[2rem] overflow-hidden">
-        <img 
-          src={service.image} 
-          alt={service.title} 
-          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-50 group-hover:opacity-100 group-hover:grayscale-0"
-        />
-        {/* Always-on gradient — covers full card for base readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/20"></div>
-        {/* Hover scrim — additional darkness on hover */}
-        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-      </div>
+  const cardRef = useRef<HTMLAnchorElement>(null);
 
-      {/* Content Layer */}
-      <div className="relative h-full p-10 flex flex-col z-10 justify-between">
-        <div>
-          <div className="flex items-end justify-end mb-10 w-full">
-            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-blue group-hover:text-brand-blue transition-all duration-500 backdrop-blur-md">
-              <ArrowUpRight className="w-6 h-6" />
-            </div>
+  useGsap(() => {
+    if (!cardRef.current) return;
+
+    // fadeInUp scroll entrance animation
+    gsap.fromTo(
+      cardRef.current,
+      {
+        y: 60,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay: (index % 2) * 0.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: cardRef.current,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+  }, cardRef);
+
+  // Alternating Zigzag Bento Grid logic for 6 cards:
+  // Row 1 (8 + 4 = 12 cols): Card 0 (Wide 8), Card 1 (Vertical 4)
+  // Row 2 (4 + 8 = 12 cols): Card 2 (Vertical 4), Card 3 (Wide 8)
+  // Row 3 (8 + 4 = 12 cols): Card 4 (Wide 8), Card 5 (Vertical 4)
+  const isWide = index === 0 || index === 3 || index === 4;
+  const colSpanClass = isWide ? "md:col-span-12 lg:col-span-8" : "md:col-span-6 lg:col-span-4";
+
+  if (isWide) {
+    return (
+      <Link
+        ref={cardRef}
+        href={`/services/${service.slug}`}
+        className={cn(
+          "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#14172b] shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-blue-500/30 dark:hover:border-brand-lime/40 flex flex-col md:flex-row h-full min-h-[350px] lg:min-h-[370px]",
+          colSpanClass
+        )}
+      >
+        {/* Left Content */}
+        <div className="flex flex-col justify-between p-6 lg:p-7 md:w-7/12 flex-1 z-10">
+          <div>
+            <h3 className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2.5 leading-tight group-hover:text-blue-600 dark:group-hover:text-brand-lime transition-colors duration-300">
+              {service.title}
+            </h3>
+            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
+              {service.description}
+            </p>
           </div>
 
-          <h3 className={cn(
-            "font-bold text-white mb-6 tracking-tight leading-[1.05] text-3xl",
-            index === 0 || index === 6 ? "lg:text-6xl xl:text-7xl" : "lg:text-4xl"
-          )}>
+          <div className="mt-auto pt-2">
+            <ul className="flex flex-wrap gap-2 mb-5">
+              {service.features.slice(0, 2).map((feature, i) => (
+                <li
+                  key={i}
+                  className="text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 bg-slate-100/90 dark:bg-[#1e233d] px-3.5 py-1 rounded-full"
+                >
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center gap-2.5 text-blue-600 dark:text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px] lg:text-[11px]">
+              <span className="w-6 h-[1.5px] bg-blue-600/70 dark:bg-brand-lime/70 group-hover:w-12 transition-all duration-500"></span>
+              <span>EXPLORE DETAIL</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Image Container */}
+        <div className="p-3 md:p-3.5 md:w-5/12 h-[210px] md:h-auto flex-shrink-0">
+          <div className="relative w-full h-full rounded-[1.25rem] overflow-hidden border border-black/5 dark:border-white/10">
+            <img
+              src={service.image}
+              alt={service.title}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            {/* Subtle overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/20 pointer-events-none" />
+
+            {/* Top Right Arrow Button */}
+            <div className="w-9 h-9 rounded-full bg-black/50 dark:bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white absolute top-3.5 right-3.5 group-hover:bg-black/80 group-hover:scale-110 transition-all duration-300 shadow-md">
+              <ArrowUpRight className="w-4 h-4" />
+            </div>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      ref={cardRef}
+      href={`/services/${service.slug}`}
+      className={cn(
+        "group relative rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden transition-all duration-500 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#14172b] shadow-sm dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)] hover:shadow-xl hover:border-blue-500/30 dark:hover:border-brand-lime/40 flex flex-col justify-between p-3 lg:p-3.5 h-full min-h-[370px] lg:min-h-[390px]",
+        colSpanClass
+      )}
+    >
+      {/* Top Image Section */}
+      <div className="relative w-full h-[165px] lg:h-[175px] rounded-[1.25rem] overflow-hidden mb-3.5 flex-shrink-0 border border-black/5 dark:border-white/10">
+        <img
+          src={service.image}
+          alt={service.title}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        {/* Subtle overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/20 pointer-events-none" />
+
+        {/* Top Right Arrow Button */}
+        <div className="w-9 h-9 rounded-full bg-black/50 dark:bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white absolute top-3.5 right-3.5 group-hover:bg-black/80 group-hover:scale-110 transition-all duration-300 shadow-md">
+          <ArrowUpRight className="w-4 h-4" />
+        </div>
+      </div>
+
+      {/* Bottom Content Section */}
+      <div className="flex flex-col justify-between flex-1 px-2.5 pb-2 pt-0.5">
+        <div>
+          <h3 className="text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-brand-lime transition-colors duration-300">
             {service.title}
           </h3>
-          
-          <p className="text-white/70 text-lg lg:text-xl leading-relaxed max-w-[500px] group-hover:text-white/90 transition-colors duration-500">
+          <p className="text-slate-600 dark:text-slate-300 text-xs lg:text-sm leading-relaxed mb-4 line-clamp-2">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-auto pt-3">
-          <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
-            {service.features.slice(0, 3).map((feature, i) => (
-              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-blue group-hover:border-brand-blue/50 transition-all bg-white/5 backdrop-blur-sm">
+        <div className="mt-auto">
+          <ul className="flex flex-wrap gap-1.5 mb-4">
+            {service.features.slice(0, 2).map((feature, i) => (
+              <li
+                key={i}
+                className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 bg-slate-100/90 dark:bg-[#1e233d] px-3 py-1 rounded-full"
+              >
                 {feature}
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex items-center gap-4 text-brand-blue dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px]">
-            <span className="w-10 h-[1px] bg-brand-blue/20 dark:bg-brand-lime/20 group-hover:w-24 transition-all duration-700"></span>
-            <span>Explore Detail</span>
+          <div className="flex items-center gap-2.5 text-blue-600 dark:text-brand-lime font-bold uppercase tracking-[0.2em] text-[10px]">
+            <span className="w-5 h-[1.5px] bg-blue-600/70 dark:bg-brand-lime/70 group-hover:w-10 transition-all duration-500"></span>
+            <span>EXPLORE DETAIL</span>
           </div>
         </div>
       </div>
-      
-      {/* Hover Glow & Border Enhancement */}
-      <div className="absolute inset-0 bg-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none group-hover:shadow-[inset_0_0_100px_rgba(37,103,232,0.05)]"></div>
     </Link>
   );
 }
