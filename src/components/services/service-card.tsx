@@ -22,11 +22,11 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
   useGsap(() => {
     if (!cardRef.current) return;
 
-    // fadeInUp scroll entrance animation for original card design
+    // fadeInUp scroll entrance animation
     gsap.fromTo(
       cardRef.current,
       {
-        y: 60,
+        y: 50,
         opacity: 0,
       },
       {
@@ -35,6 +35,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         duration: 0.8,
         delay: (index % 2) * 0.1,
         ease: 'power2.out',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: cardRef.current,
           start: 'top 88%',
@@ -49,7 +50,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       ref={cardRef}
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card md:col-span-1",
+        "group relative rounded-[2rem] overflow-hidden transition-[border-color,box-shadow,background-color] duration-500 h-[500px] lg:h-[550px] border border-border bg-card md:col-span-1",
         index === 0 || index === 3 || index === 4 ? "lg:col-span-8" : 
         "lg:col-span-4"
       )}
