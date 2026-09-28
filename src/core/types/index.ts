@@ -63,12 +63,14 @@ export interface Partner {
   name: string;
   domain: string;
   logo?: string;
+  src?: string;
 }
 
 export interface Client {
   name: string;
   domain: string;
   logo?: string;
+  src?: string;
 }
 
 export interface StackedCard {

@@ -4,16 +4,38 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/core/lib/utils';
 
 export interface CompanyLogoProps {
-  domain: string;
+  domain?: string;
   name: string;
   className?: string;
   alt?: string;
   src?: string;
 }
 
+const DOMAIN_LOGO_MAP: Record<string, string> = {
+  'fortinet.com': '/logos-to-change/fortinet.svg',
+  'sentinelone.com': '/logos-to-change/sentinelone.png',
+  'watchguard.com': '/logos-to-change/WatchGuard.webp',
+  'trendmicro.com': '/logos-to-change/Trend_Micro.jpg',
+  'zerofox.com': '/logos-to-change/zerofox.png',
+  'blusapphire.com': '/logos-to-change/BluSapphire.webp',
+  'veeam.com': '/logos-to-change/Veeam.jpg',
+  'tp-link.com': '/logos-to-change/TPLINk.png',
+  'asus.com': '/logos-to-change/asus.jpg',
+  'zebra.com': '/logos-to-change/zebratechnologies.webp',
+  'crestron.com': '/logos-to-change/crestron.jpg',
+  'shure.com': '/logos-to-change/shure.png',
+  'microsoft.com': '/logos-to-change/microsoft.jpg',
+  'anthropic.com': '/logos-to-change/anthropic.webp',
+  'dwtc.com': '/logos-to-change/dwtc.jpg',
+  'dubai.ae': '/logos-to-change/dubai.jpg',
+  'sharjahmuseums.ae': '/logos-to-change/sharjah-museums.png',
+  'arada.com': '/logos-to-change/arada.jpg',
+  'kitopi.com': '/logos-to-change/kitopi.png',
+  'brandsforless.ae': '/logos-to-change/brandsforless.ae.png',
+};
 
 export default function CompanyLogo({
-  domain,
+  domain = '',
   name,
   className,
   alt,
@@ -59,12 +81,12 @@ export default function CompanyLogo({
     );
   }
 
-  // Load the pre-downloaded PNG logo served directly from the public folder
-  const logoUrl = `/logos/${domain}.png`;
+  // Load priority: explicit src -> mapped logo from logos-to-change -> fallback /logos/${domain}.png
+  const logoUrl = src || DOMAIN_LOGO_MAP[domain] || (domain ? `/logos/${domain}.png` : '');
 
   return (
     <img
-      src={src||logoUrl}
+      src={logoUrl}
       alt={alt || `${name} Logo`}
       onError={() => setHasError(true)}
       loading="lazy"

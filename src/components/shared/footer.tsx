@@ -6,33 +6,14 @@ import { cn } from "@/core/lib/utils";
 import { SERVICES, INDUSTRIES } from "@/core/constants";
 
 const Logo = () => {
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return <div className="w-[180px] h-[40px]" />; // Placeholder
-  }
-
   return (
-    <>
-      <img
-        src="/logo.png"
-        alt="MindLabs Logo"
-        width="180"
-        height="auto"
-        className="logo-light max-w-full h-auto"
-      />
-      <img
-        src="/logo-dark.png"
-        alt="MindLabs Logo"
-        width="180"
-        height="auto"
-        className="logo-dark max-w-full h-auto"
-      />
-    </>
+    <img
+      src="/logo-dark.png"
+      alt="MindLabs Logo"
+      width="180"
+      height="40"
+      className="max-w-full h-auto"
+    />
   );
 };
 

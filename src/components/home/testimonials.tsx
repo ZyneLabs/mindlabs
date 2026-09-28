@@ -18,7 +18,7 @@ const getInitials = (company: string) => {
 const getCompanyLogo = (company: string) => {
   if (company.includes("World Trade")) {
     return {
-      src: "/logos/dwtc.com.png",
+      src: "/logos-to-change/dwtc.jpg",
       className: "object-contain p-1 bg-white",
     };
   }
@@ -30,7 +30,7 @@ const getCompanyLogo = (company: string) => {
   }
   if (company.includes("Kitopi")) {
     return {
-      src: "/logos/kitopi.com.png",
+      src: "/logos-to-change/kitopi.png",
       className: "object-cover p-0 bg-transparent",
     };
   }

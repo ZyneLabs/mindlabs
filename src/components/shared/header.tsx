@@ -3,45 +3,25 @@
 import Link from "next/link";
 import { Button } from "@/components/ui";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useTheme } from "next-themes";
-import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/core/lib/utils";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const Logo = () => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return <div className="w-[180px] h-[40px]" />;
-
   return (
-    <div>
-      <img
-        src="/logo.png"
-        alt="MindLabs Logo"
-        width="180"
-        height="auto"
-        className="logo-light max-w-full h-auto"
-      />
-      <img
-        src="/logo-dark.png"
-        alt="MindLabs Logo"
-        width="180"
-        height="auto"
-        className="logo-dark max-w-full h-auto"
-      />
-    </div>
+    <img
+      src="/logo-dark.png"
+      alt="MindLabs Logo"
+      width="180"
+      height="40"
+      className="max-w-full h-auto"
+    />
   );
 };
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -100,9 +80,6 @@ export default function Header() {
     { name: "About Us", href: "/about" },
   ];
 
-  const currentTheme = resolvedTheme || theme;
-  const isDarkTheme = currentTheme === "dark";
-
   if (!mounted)
     return (
       <header
@@ -153,22 +130,15 @@ export default function Header() {
                   className={cn(
                     "font-bold text-[15px] tracking-widest uppercase transition-all duration-300 relative group",
                     isActive(link.href)
-                      ? currentTheme === "light"
-                        ? "text-brand-blue"
-                        : "text-brand-lime"
-                      : currentTheme === "light"
-                        ? "text-foreground hover:text-brand-blue"
-                        : "text-white/80 hover:text-white",
+                      ? "text-brand-lime"
+                      : "text-white/80 hover:text-white",
                   )}
                 >
                   {link.name}
                   <span
                     className={cn(
-                      "absolute -bottom-2 left-0 h-0.5 transition-all duration-300 group-hover:w-full",
+                      "absolute -bottom-2 left-0 h-0.5 transition-all duration-300 group-hover:w-full bg-brand-lime",
                       isActive(link.href) ? "w-full" : "w-0",
-                      currentTheme === "light"
-                        ? "bg-brand-blue"
-                        : "bg-brand-lime",
                     )}
                   ></span>
                 </Link>
@@ -177,20 +147,10 @@ export default function Header() {
           </ul>
 
           <div className="flex items-center gap-4 lg:gap-6">
-            <ThemeToggle
-              className={cn(
-                "transition-colors duration-500",
-                currentTheme === "light" ? "text-foreground" : "text-white",
-              )}
-            />
-
             <div className="hidden sm:block">
               <Button
                 asChild
-                className={cn(
-                  "h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500",
-                  currentTheme === "light" ? "btn-primary" : "btn-lime",
-                )}
+                className="h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 btn-lime text-brand-dark hover:bg-brand-lime/90"
               >
                 <Link href="/contact">
                   Get in Touch
@@ -200,12 +160,7 @@ export default function Header() {
             </div>
 
             <button
-              className={cn(
-                "lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300",
-                currentTheme === "light"
-                  ? "bg-brand-blue text-white"
-                  : "bg-brand-lime text-brand-dark",
-              )}
+              className="lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300 bg-brand-lime text-brand-dark"
               onClick={toggleMenu}
               aria-label="Toggle menu"
             >
@@ -244,8 +199,8 @@ export default function Header() {
                   className={cn(
                     "text-5xl font-bold transition-colors duration-300",
                     isActive(link.href)
-                      ? "text-brand-blue dark:text-brand-lime"
-                      : "text-foreground hover:text-brand-blue dark:hover:text-brand-lime",
+                      ? "text-brand-lime"
+                      : "text-foreground hover:text-brand-lime",
                   )}
                 >
                   {link.name}
@@ -262,7 +217,7 @@ export default function Header() {
             >
               <Button
                 asChild
-                className="btn-primary dark:btn-lime h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300"
+                className="btn-lime text-brand-dark h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300"
               >
                 <Link href="/contact" onClick={closeMenu}>
                   Get in Touch

@@ -110,6 +110,7 @@ export default function ClientsSection() {
             >
               <div className="bg-white rounded-xl px-5 py-3 w-44 md:w-56 h-24 md:h-28 flex items-center justify-center shadow-sm border border-white/10 hover:scale-105 transition-transform duration-300">
                 <CompanyLogo
+                  src={client.src}
                   domain={client.domain}
                   name={client.name}
                   className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
