@@ -99,7 +99,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           </ul>
           <div className="mt-4 sm:mt-5 flex items-center gap-3 text-brand-lime dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px] flex-shrink-0">
             <span className="w-8 h-[1px] bg-brand-blue/20 dark:bg-brand-lime/20 group-hover:w-20 transition-all duration-700"></span>
-            <span>Explore Detail</span>
+            <span>Learn More</span>
           </div>
         </div>
       </div>
