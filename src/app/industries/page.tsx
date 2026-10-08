@@ -52,8 +52,8 @@ export default function IndustriesListPage() {
         <div className="mx-auto max-w-[1248px] px-5 relative z-10">
           <IndustryHero />
 
-          {/* Industries Grid — Bento Layout with ScrollTrigger per Card */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8">
+          {/* Industries Grid — 2 Boxes per Row Layout with ScrollTrigger per Card */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {INDUSTRIES.map((industry, index) => (
               <IndustryCard key={industry.slug} industry={industry} index={index} />
             ))}

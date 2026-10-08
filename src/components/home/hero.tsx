@@ -24,6 +24,20 @@ const INDUSTRIES = [
     ),
   },
   {
+    id: 'corporate-government',
+    label: 'Corporate & Govt',
+    slug: 'corporate-government',
+    color: '#a78bfa',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+        <path d="M3 21h18" />
+        <path d="M9 21V7l7-4v18" />
+        <path d="M3 7l6-4" />
+        <path d="M13 21V11h4v10" />
+      </svg>
+    ),
+  },
+  {
     id: 'healthcare',
     label: 'Healthcare',
     slug: 'healthcare',
@@ -77,8 +91,8 @@ const INDUSTRIES = [
 // ─── Orbit Ring Config ────────────────────────────────────────────────────────
 
 const RINGS = [
-  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2] },      // inner: Healthcare, BFSI
-  { radius: 220, duration: 32, clockwise: false, nodes: [0, 3, 4] },   // outer: Education, Oil&Gas, Aviation
+  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2, 3] },      // inner: Corporate & Govt, Healthcare, BFSI
+  { radius: 220, duration: 32, clockwise: false, nodes: [0, 4, 5] },   // outer: Education, Oil&Gas, Aviation
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -222,6 +236,26 @@ export default function Hero() {
                   <ChevronDown className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </a>
               </Button>
+            </div>
+
+            {/* SIRA Accreditation Trust Badge */}
+            <div className="hero-enter mt-10 pt-6 border-t border-border/15 flex items-center gap-4">
+              <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-md border border-border/40 shrink-0">
+                <img
+                  src="/logos/SIRA.png"
+                  alt="SIRA Security Industry Regulatory Agency"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <div className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
+                  <span>SIRA Approved Partner</span>
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-lime" />
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  Security Industry Regulatory Agency Certified
+                </span>
+              </div>
             </div>
           </div>
 

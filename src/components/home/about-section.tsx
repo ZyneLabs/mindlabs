@@ -24,10 +24,15 @@ export default function AboutSection() {
               />
             </div>
             
-            {/* Decorative Floating Element */}
-            <div className="absolute -bottom-10 -right-10 bg-brand-blue text-white p-10 rounded-[2rem] shadow-2xl z-[3] hidden md:block animate-float">
-               <div className="text-4xl font-serif font-bold mb-1">100%</div>
-               <div className="text-xs font-bold uppercase tracking-widest opacity-80">Security Focused</div>
+            {/* SIRA Accredited Floating Badge */}
+            <div className="absolute -bottom-10 -right-10 bg-white text-slate-900 p-6 lg:p-8 rounded-[2rem] shadow-2xl z-[3] hidden md:flex flex-col items-center justify-center border border-border/40 animate-float min-w-[190px]">
+               <img
+                 src="/logos/SIRA.png"
+                 alt="SIRA Security Industry Regulatory Agency"
+                 className="w-20 h-20 lg:w-24 lg:h-24 object-contain mb-2"
+               />
+               <div className="text-xs font-bold uppercase tracking-widest text-slate-900">SIRA Approved</div>
+               <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-center">Regulatory Agency</div>
             </div>
 
             <div className="absolute top-[-40px] left-[-40px] z-[1] opacity-20">

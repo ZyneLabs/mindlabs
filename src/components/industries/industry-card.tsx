@@ -48,13 +48,7 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
     <Link
       ref={cardRef}
       href={`/industries/${industry.slug}`}
-      className={cn(
-        "group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[500px] lg:h-[550px] border border-border bg-card",
-        index === 0 ? "lg:col-span-8" :
-        index === 1 ? "lg:col-span-4" :
-        index % 3 === 0 ? "lg:col-span-4" :
-        "lg:col-span-4"
-      )}
+      className="group relative rounded-[2rem] overflow-hidden transition-all duration-700 h-[480px] lg:h-[520px] border border-border bg-card w-full"
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0 rounded-[2rem] overflow-hidden">
@@ -70,18 +64,15 @@ export default function IndustryCard({ industry, index }: IndustryCardProps) {
       </div>
 
       {/* Content Layer */}
-      <div className="relative h-full p-10 flex flex-col z-10 justify-between">
+      <div className="relative h-full p-8 lg:p-10 flex flex-col z-10 justify-between">
         <div>
-          <div className="flex items-end justify-end mb-10 w-full">
+          <div className="flex items-end justify-end mb-8 lg:mb-10 w-full">
             <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
               <ArrowUpRight className="w-6 h-6" />
             </div>
           </div>
 
-          <h3 className={cn(
-            "font-bold text-white mb-6 tracking-tight leading-[1.05] text-3xl",
-            index === 0 ? " lg:text-8xl" : " lg:text-4xl"
-          )}>
+          <h3 className="font-bold text-white mb-4 lg:mb-6 tracking-tight leading-[1.05] text-2xl lg:text-4xl">
             {industry.title.split(' — ')[0]}
           </h3>
 

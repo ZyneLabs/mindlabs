@@ -150,7 +150,7 @@ export default function Header() {
             <div className="hidden sm:block">
               <Button
                 asChild
-                className="h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 btn-lime text-brand-dark hover:bg-brand-lime/90"
+                className="h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 btn-lime text-white hover:bg-brand-lime/90"
               >
                 <Link href="/contact">
                   Get in Touch

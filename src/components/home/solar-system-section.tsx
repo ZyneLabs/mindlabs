@@ -65,12 +65,12 @@ const ManufacturingIcon = () => (
 
 const INDUSTRIES: IndustryNode[] = [
   { id: 'education',     label: 'Education',          slug: 'education',         color: '#34d399', ringColor: '#34d39966', icon: <EducationIcon /> },
+  { id: 'enterprise',    label: 'Corporate & Govt',   slug: 'corporate-government', color: '#a78bfa', ringColor: '#a78bfa66', icon: <EnterpriseIcon /> },
   { id: 'healthcare',    label: 'Healthcare',        slug: 'healthcare',        color: '#22d3ee', ringColor: '#22d3ee66', icon: <HealthcareIcon /> },
   { id: 'banking',       label: 'Banking & Finance',  slug: 'bfsi',              color: '#818cf8', ringColor: '#818cf866', icon: <BankingIcon /> },
   { id: 'oil-gas',       label: 'Oil & Gas',          slug: 'oil-gas',           color: '#fb923c', ringColor: '#fb923c66', icon: <OilGasIcon /> },
-  { id: 'enterprise',    label: 'Enterprises',        color: '#a78bfa', ringColor: '#a78bfa66', icon: <EnterpriseIcon /> },
   { id: 'retail',        label: 'Retail & E-Comm',    color: '#f472b6', ringColor: '#f472b666', icon: <RetailIcon /> },
-  { id: 'government',    label: 'Government',         color: '#facc15', ringColor: '#facc1566', icon: <GovtIcon /> },
+  { id: 'aviation',      label: 'Aviation',           slug: 'aviation-airlines', color: '#facc15', ringColor: '#facc1566', icon: <GovtIcon /> },
   { id: 'real-estate',   label: 'Real Estate',        color: '#4ade80', ringColor: '#4ade8066', icon: <RealEstateIcon /> },
   { id: 'manufacturing', label: 'Manufacturing',      color: '#f87171', ringColor: '#f8717166', icon: <ManufacturingIcon /> },
 ];
