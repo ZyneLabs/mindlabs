@@ -64,6 +64,7 @@ export interface Partner {
   domain: string;
   logo?: string;
   src?: string;
+  className?: string;
 }
 
 export interface Client {
@@ -71,6 +72,7 @@ export interface Client {
   domain: string;
   logo?: string;
   src?: string;
+  className?: string;
 }
 
 export interface StackedCard {

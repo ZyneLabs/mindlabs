@@ -69,36 +69,36 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       </div>
 
       {/* Content Layer */}
-      <div className="relative h-full p-10 flex flex-col z-10 justify-between">
+      <div className="relative h-full p-6 sm:p-8 lg:p-8 flex flex-col z-10 justify-between">
         <div>
-          <div className="flex items-end justify-end mb-10 w-full">
-            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
-              <ArrowUpRight className="w-6 h-6" />
+          <div className="flex items-end justify-end mb-4 lg:mb-6 w-full">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/40 flex items-center justify-center text-white/70 group-hover:border-brand-lime group-hover:text-brand-lime transition-all duration-500 backdrop-blur-md">
+              <ArrowUpRight className="w-5 h-5 sm:w-5 sm:h-5" />
             </div>
           </div>
 
           <h3 className={cn(
-            "font-bold text-white mb-6 tracking-tight leading-[1.05] text-3xl",
-            index === 0 || index === 3 || index === 4 ? "lg:text-6xl xl:text-7xl" : "lg:text-4xl"
+            "font-bold text-white mb-3 lg:mb-4 tracking-tight leading-[1.1] text-2xl sm:text-3xl",
+            index === 0 || index === 3 || index === 4 ? "lg:text-5xl xl:text-6xl" : "lg:text-3xl xl:text-4xl"
           )}>
             {service.title}
           </h3>
           
-          <p className="text-white/70 text-lg lg:text-xl leading-relaxed max-w-[500px] group-hover:text-white/90 transition-colors duration-500">
+          <p className="text-white/70 text-sm sm:text-base leading-relaxed max-w-[500px] group-hover:text-white/90 transition-colors duration-500 line-clamp-3 lg:line-clamp-4">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-auto pt-3">
-          <ul className="flex flex-wrap gap-3 overflow-hidden max-h-[48px] group-hover:max-h-[300px] transition-all duration-700 ease-in-out">
+        <div className="mt-auto pt-2">
+          <ul className="flex flex-wrap gap-2 overflow-hidden max-h-[42px] group-hover:max-h-[220px] transition-all duration-700 ease-in-out">
             {service.features.slice(0, 3).map((feature, i) => (
-              <li key={i} className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 border border-white/20 px-4 py-2 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/50 transition-all bg-white/5 backdrop-blur-sm">
+              <li key={i} className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-white/70 border border-white/20 px-3 py-1.5 rounded-full group-hover:text-brand-lime group-hover:border-brand-lime/50 transition-all bg-white/5 backdrop-blur-sm">
                 {feature}
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex items-center gap-4 text-brand-lime dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px]">
-            <span className="w-10 h-[1px] bg-brand-blue/20 dark:bg-brand-lime/20 group-hover:w-24 transition-all duration-700"></span>
+          <div className="mt-4 sm:mt-5 flex items-center gap-3 text-brand-lime dark:text-brand-lime font-bold uppercase tracking-[0.25em] text-[10px] flex-shrink-0">
+            <span className="w-8 h-[1px] bg-brand-blue/20 dark:bg-brand-lime/20 group-hover:w-20 transition-all duration-700"></span>
             <span>Explore Detail</span>
           </div>
         </div>

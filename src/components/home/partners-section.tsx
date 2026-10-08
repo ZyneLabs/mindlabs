@@ -3,6 +3,7 @@
 import { PARTNERS } from '@/core/constants';
 import { CompanyLogo } from '@/components/shared';
 import { useRef, useEffect, useState } from 'react';
+import { cn } from '@/core/lib/utils';
 
 export default function PartnersSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -93,7 +94,7 @@ export default function PartnersSection() {
                   src={partner.src}
                   domain={partner.domain}
                   name={partner.name}
-                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                  className={cn("w-full h-full opacity-90 hover:opacity-100 transition-all duration-500", partner.className)}
                 />
               </div>
             </div>
@@ -115,7 +116,7 @@ export default function PartnersSection() {
                   src={partner.src}
                   domain={partner.domain}
                   name={partner.name}
-                  className="w-full h-full opacity-90 hover:opacity-100 transition-all duration-500"
+                  className={cn("w-full h-full opacity-90 hover:opacity-100 transition-all duration-500", partner.className)}
                 />
               </div>
             </div>
