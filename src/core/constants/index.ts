@@ -271,6 +271,67 @@ export const SERVICES: Service[] = [
       "Enterprise Workflow Integration",
       "Custom Automation Frameworks"
     ]
+  },
+  {
+    slug: "data-analytics",
+    title: "Data Analytics & Competitive Intelligence",
+    description: "Turn live web data into competitive advantage, with intelligence built for scale.",
+    icon: "TrendingUp",
+    features: [
+      "Competitor Price Monitoring & Pricing Intelligence",
+      "Product Catalog & Assortment Intelligence",
+      "Marketplace & Digital Shelf Analytics",
+      "Reviews, Ratings & Sentiment Data",
+      "Dedicated Scraping APIs for Leading Websites",
+      "Real-Time & Ready-to-Use Datasets",
+      "Global Proxy Infrastructure",
+      "Market Trend & Demand Analysis",
+      "Structured Data Feeds for AI & Analytics Pipelines"
+    ],
+    image: "/images/Syphoon_Fintech_Analytics_Dashboard.png",
+    detailedContent: "Markets move daily, and decisions based on last month's report arrive too late. Through our partner Syphoon, we give organizations a direct line to real-time web data: pricing, products, availability, reviews and market signals, collected at scale and delivered as structured, ready-to-use intelligence. Syphoon is a web data infrastructure company. It runs dedicated scraping APIs, live datasets and a global proxy network, so the data behind your decisions is accurate, current and under your control. Our focus is to help you see your market clearly, respond faster and build decisions on evidence.",
+    footerText: "Our focus is to give businesses live, reliable market visibility, so every pricing, product and growth decision is made with confidence.",
+    industriesTitle: "Industries Served",
+    industries: [
+      "eCommerce & Retail",
+      "Travel & Hospitality",
+      "Real Estate",
+      "FoodTech",
+      "Industrial & MRO",
+      "Consumer Brands"
+    ],
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Competitor Price Monitoring & Pricing Intelligence",
+      "Product Catalog & Assortment Intelligence",
+      "Marketplace & Digital Shelf Analytics",
+      "Reviews, Ratings & Sentiment Data",
+      "Dedicated Scraping APIs for Leading Websites",
+      "Real-Time & Ready-to-Use Datasets",
+      "Global Proxy Infrastructure",
+      "Market Trend & Demand Analysis",
+      "Structured Data Feeds for AI & Analytics Pipelines"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Custom Data Extraction & API Development",
+      "Data Cleaning, Structuring & Quality Assurance",
+      "Integration with Data Warehouses, BI Tools & Internal Systems",
+      "Dashboards, Reporting & Competitive Benchmarking",
+      "Responsible Data Sourcing & Compliance Guidance",
+      "Continuous Monitoring, Maintenance & Support"
+    ],
+    partner: {
+      name: "Syphoon",
+      badge: "Powered by Syphoon",
+      url: "https://syphoon.com",
+      description: "Syphoon is a web data infrastructure company running dedicated scraping APIs, live datasets and a global proxy network."
+    },
+    partnerCTA: {
+      text: "Need web data, real-time datasets or competitive intelligence? Talk to our partner Syphoon.",
+      buttonText: "Explore Syphoon",
+      url: "https://syphoon.com"
+    }
   }
 ];
 
@@ -1174,6 +1235,9 @@ export const PARTNERS: import('../types').Partner[] = [
   // AI & Automation
   { id: 44, name: 'Microsoft', domain: 'microsoft.com', src: '/logos-to-change/microsoft.jpg' },
   { id: 45, name: 'Anthropic', domain: 'anthropic.com', src: '/logos-to-change/anthropic.webp' },
+
+  // Web Data & Intelligence
+  { id: 46, name: 'Syphoon', domain: 'syphoon.com', src: '/logos/syphoon.svg' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [

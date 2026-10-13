@@ -11,6 +11,19 @@ export interface Service {
   solutions?: string[];
   servicesTitle?: string;
   services?: string[];
+  industriesTitle?: string;
+  industries?: string[];
+  partner?: {
+    name: string;
+    badge?: string;
+    url?: string;
+    description?: string;
+  };
+  partnerCTA?: {
+    text: string;
+    buttonText: string;
+    url?: string;
+  };
 }
 
 export interface IndustryRiskRow { driver: string; why: string; }

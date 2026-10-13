@@ -59,7 +59,7 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
           <div className="detail-hero-badge inline-flex items-center gap-3 bg-muted/50 backdrop-blur-xl border border-border px-5 py-2.5 rounded-full mb-10">
             <span className="w-2 h-2 bg-brand-lime rounded-full"></span>
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime dark:text-brand-lime">
-              Our Expertise
+              {service.partner ? `MindLabs × ${service.partner.name}` : "Our Expertise"}
             </span>
           </div>
 

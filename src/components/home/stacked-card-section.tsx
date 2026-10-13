@@ -8,7 +8,7 @@ import { StackedCard } from '@/core/types';
 import {
   Target, Heart, Shield, Zap, Flag, Eye, ArrowRight,
   Compass, PenTool, Rocket, Settings, TrendingUp,
-  Cloud, Database, Monitor, Cpu, Network, Tv
+  Cloud, Database, Monitor, Cpu, Network, Tv, BarChart3, LineChart
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import Link from 'next/link';
@@ -31,6 +31,8 @@ const IconMap: Record<string, React.ReactNode> = {
   Rocket: <Rocket className="w-6 h-6 lg:w-7 lg:h-7" />,
   Settings: <Settings className="w-6 h-6 lg:w-7 lg:h-7" />,
   TrendingUp: <TrendingUp className="w-6 h-6 lg:w-7 lg:h-7" />,
+  BarChart3: <BarChart3 className="w-6 h-6 lg:w-7 lg:h-7" />,
+  LineChart: <LineChart className="w-6 h-6 lg:w-7 lg:h-7" />,
   Cloud: <Cloud className="w-6 h-6 lg:w-7 lg:h-7" />,
   Database: <Database className="w-6 h-6 lg:w-7 lg:h-7" />,
   Monitor: <Monitor className="w-6 h-6 lg:w-7 lg:h-7" />,
@@ -81,10 +83,20 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
       </div>
 
       {/* Image Side (Inset) */}
-      <div className="w-full md:w-[52%] relative h-[140px] xs:h-[180px] sm:h-[240px] md:h-auto md:min-h-[220px] overflow-hidden mt-4 md:mt-0 rounded-[1rem] sm:rounded-[1.25rem] md:rounded-[1.5rem] lg:rounded-[2rem] shadow-sm shrink-0">
+      <div className={cn(
+        "w-full md:w-[52%] relative h-[180px] xs:h-[220px] sm:h-[260px] md:h-full overflow-hidden mt-4 md:mt-0 rounded-[1rem] sm:rounded-[1.25rem] md:rounded-[1.5rem] lg:rounded-[2rem] shadow-sm shrink-0 flex items-center justify-center",
+        card.img.includes('Syphoon') || card.img.includes('Analytics')
+          ? "bg-muted/40 border border-border/50 p-2 sm:p-3 md:p-4"
+          : ""
+      )}>
         <img
           loading="lazy"
-          className="w-full h-full object-cover"
+          className={cn(
+            "w-full h-full transition-transform duration-700",
+            card.img.includes('Syphoon') || card.img.includes('Analytics')
+              ? "object-contain rounded-xl sm:rounded-2xl"
+              : "object-cover"
+          )}
           src={card.img}
           alt={card.title}
         />
@@ -147,8 +159,8 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       }
     });
 
-    // Set scroll distance (totalScroll) to 600px (instead of 1380px) to prevent extra whitespace under the footer
-    const totalScroll = 600;
+    // Set scroll distance (totalScroll) dynamically based on card count to prevent whitespace
+    const totalScroll = Math.max(600, (cardEls.length - 1) * 110);
 
     const st = ScrollTrigger.create({
       trigger: container,
