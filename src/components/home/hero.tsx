@@ -201,7 +201,7 @@ export default function Hero() {
 
           {/* ── LEFT: Text ─────────────────────────────────────── */}
           <div>
-            <div className="hero-enter inline-flex items-center gap-3 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-brand-lime/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
+            <div className="hero-enter inline-flex items-center gap-3 bg-card/80 backdrop-blur-xl border border-brand-lime/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
               <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
                 Where Technology Meets Trust
@@ -218,22 +218,22 @@ export default function Hero() {
               solutions since 2017.
             </p>
 
-            <div className="hero-enter flex flex-wrap gap-6">
-              <Button asChild className="btn-lime h-auto group">
+            <div className="hero-enter flex flex-wrap gap-4 sm:gap-6">
+              <Button asChild className="btn-primary h-auto group px-7 py-3 text-sm sm:text-base font-semibold rounded-full">
                 <a href="#contact-section">
                   <span>Start Your Project</span>
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className="btn-outline h-auto group !text-foreground border-border/50 hover:bg-muted"
+                className="btn-outline h-auto group px-7 py-3 text-sm sm:text-base font-semibold rounded-full"
               >
                 <a href="#features">
-                  Our Impact
-                  <ChevronDown className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <span>Our Impact</span>
+                  <ChevronDown className="ml-2 w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
                 </a>
               </Button>
             </div>

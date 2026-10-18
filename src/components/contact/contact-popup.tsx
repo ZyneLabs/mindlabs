@@ -310,7 +310,7 @@ export default function ContactPopup() {
         {/* Right Column: Contact Form */}
         <div className="w-full md:w-[60%] p-6 sm:p-8 md:p-10 flex flex-col justify-between flex-1 min-h-0 overflow-y-auto">
           <div className="pr-8 md:pr-0">
-            <span className="text-brand-blue dark:text-brand-lime text-xs font-bold uppercase tracking-widest mb-2 block">
+            <span className="text-brand-lime text-xs font-bold uppercase tracking-widest mb-2 block">
               Send us a Message
             </span>
             <h4 className="text-2xl font-bold font-serif mb-6 text-foreground">
@@ -400,7 +400,7 @@ export default function ContactPopup() {
                 </p>
                 <Button
                   type="submit"
-                 className="btn-lime h-auto group flex gap-2 items-center"
+                  className="btn-primary h-auto px-6 py-2.5 text-sm font-semibold rounded-full group flex gap-2 items-center"
                   disabled={status.type === "loading"}
                 >
                   <span>

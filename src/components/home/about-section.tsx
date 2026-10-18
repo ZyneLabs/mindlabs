@@ -63,7 +63,7 @@ export default function AboutSection() {
             </div>
             
             <div className="mt-14">
-              <Button asChild className="btn-primary h-auto group">
+              <Button asChild className="btn-primary h-auto group px-7 py-3 text-sm sm:text-base font-semibold rounded-full">
                 <a href="/contact">
                   <span>Work With Us</span>
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />

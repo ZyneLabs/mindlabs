@@ -150,17 +150,17 @@ export default function Header() {
             <div className="hidden sm:block">
               <Button
                 asChild
-                className="h-auto px-6 py-2.5 rounded-full font-bold text-sm tracking-widest uppercase flex items-center gap-2 transition-all duration-500 btn-lime text-white hover:bg-brand-lime/90"
+                className="btn-primary h-auto px-6 py-2.5 rounded-full font-semibold text-sm  group"
               >
                 <Link href="/contact">
-                  Get in Touch
-                  <ArrowUpRight className="w-4.5 h-4.5" />
+                  <span>Get in Touch</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </Button>
             </div>
 
             <button
-              className="lg:hidden w-12 h-12 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300 bg-brand-lime text-brand-dark"
+              className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full relative z-[110] transition-all duration-300 bg-brand-blue text-white active:scale-95 shadow-md shadow-brand-blue/20"
               onClick={toggleMenu}
               aria-label="Toggle menu"
             >
@@ -217,10 +217,11 @@ export default function Header() {
             >
               <Button
                 asChild
-                className="btn-lime text-brand-dark h-auto px-14 py-6 rounded-full font-bold text-2xl transition-all duration-300"
+                className="btn-primary h-auto px-10 py-4 rounded-full font-bold text-lg group"
               >
                 <Link href="/contact" onClick={closeMenu}>
-                  Get in Touch
+                  <span>Get in Touch</span>
+                  <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </Button>
             </li>

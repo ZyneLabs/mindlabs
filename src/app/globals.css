@@ -1,16 +1,10 @@
 @import "tailwindcss";
 
-/* Robust theme-based logo display rules (vanilla CSS fallback for production) */
+/* Robust dark-theme-only logo display rules */
 .logo-light {
-  display: block;
-}
-.logo-dark {
-  display: none;
-}
-.dark .logo-light {
   display: none !important;
 }
-.dark .logo-dark {
+.logo-dark {
   display: block !important;
 }
 
@@ -145,17 +139,17 @@
     @apply flex-auto flex flex-col;
   }
   
-  /* Modern Button Styles */
+  /* Modern Button Styles - Unified with Learn More Button Design */
   .btn-primary {
-    @apply bg-brand-blue text-white px-10 py-5 rounded-full font-bold transition-all duration-500 active:scale-95 border border-transparent;
+    @apply bg-brand-blue text-white px-6 py-2.5 sm:px-7 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-brand-blue/90 hover:shadow-lg hover:shadow-brand-blue/25 active:scale-95 border border-transparent inline-flex items-center justify-center gap-2 shrink-0;
   }
   
   .btn-outline {
-    @apply bg-transparent text-foreground px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-accent border border-border active:scale-95;
+    @apply bg-transparent text-white px-6 py-2.5 sm:px-7 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-white/10 hover:border-white/40 border border-white/20 active:scale-95 inline-flex items-center justify-center gap-2 shrink-0;
   }
 
   .btn-lime {
-    @apply bg-brand-lime text-[#0c0c20] px-10 py-5 rounded-full font-bold transition-all duration-500 active:scale-95 border border-transparent;
+    @apply bg-brand-blue text-white px-6 py-2.5 sm:px-7 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-brand-blue/90 hover:shadow-lg hover:shadow-brand-blue/25 active:scale-95 border border-transparent inline-flex items-center justify-center gap-2 shrink-0;
   }
 }
 
@@ -183,11 +177,7 @@
   }
 }
 
-/* ── Ambient Gradient Mesh Backgrounds ────────────────────────────────── */
-/* Outside @layer so Tailwind v4 doesn't tree-shake these.                */
-/* Light-mode blobs have high visibility to break white blandness with    */
-/* flowing organic color washes in the brand palette.                     */
-
+/* ── Ambient Gradient Mesh Backgrounds (Pure Dark Theme) ────────────────── */
 .gradient-mesh-hero {
   position: absolute;
   inset: 0;
@@ -195,7 +185,7 @@
   overflow: visible;
   z-index: 0;
 }
-/* Blob 1 — warm peach/salmon, top-right */
+/* Blob 1 — vivid peach/salmon accent, top-right */
 .gradient-mesh-hero .blob-1 {
   position: absolute;
   width: 80%;
@@ -203,10 +193,10 @@
   top: -30%;
   right: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255,190,150,0.52) 0%, rgba(255,160,120,0.22) 35%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(255,150,100,0.30) 0%, rgba(255,120,80,0.10) 40%, transparent 70%);
   filter: blur(72px);
 }
-/* Blob 2 — soft sky blue, bottom-left */
+/* Blob 2 — deep sapphire blue, bottom-left */
 .gradient-mesh-hero .blob-2 {
   position: absolute;
   width: 72%;
@@ -214,10 +204,10 @@
   bottom: -35%;
   left: -18%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(170,210,255,0.45) 0%, rgba(190,220,255,0.18) 38%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(100,170,255,0.28) 0%, rgba(80,150,255,0.08) 42%, transparent 70%);
   filter: blur(70px);
 }
-/* Blob 3 — pale rose, centre-left */
+/* Blob 3 — warm magenta/rose, centre-left */
 .gradient-mesh-hero .blob-3 {
   position: absolute;
   width: 55%;
@@ -225,10 +215,10 @@
   top: 20%;
   left: 5%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255,210,220,0.38) 0%, rgba(255,200,210,0.12) 38%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(255,160,180,0.22) 0%, transparent 65%);
   filter: blur(75px);
 }
-/* Blob 4 — airy lavender-white, top-left */
+/* Blob 4 — electric cyan/blue, top-left */
 .gradient-mesh-hero .blob-4 {
   position: absolute;
   width: 50%;
@@ -236,25 +226,11 @@
   top: -8%;
   left: -8%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(220,232,255,0.42) 0%, rgba(210,225,255,0.14) 38%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(160,190,255,0.22) 0%, transparent 65%);
   filter: blur(68px);
 }
 
-/* Dark mode hero — more vivid so they read on dark bg */
-.dark .gradient-mesh-hero .blob-1 {
-  background: radial-gradient(ellipse at center, rgba(255,150,100,0.30) 0%, rgba(255,120,80,0.10) 40%, transparent 70%);
-}
-.dark .gradient-mesh-hero .blob-2 {
-  background: radial-gradient(ellipse at center, rgba(100,170,255,0.28) 0%, rgba(80,150,255,0.08) 42%, transparent 70%);
-}
-.dark .gradient-mesh-hero .blob-3 {
-  background: radial-gradient(ellipse at center, rgba(255,160,180,0.22) 0%, transparent 65%);
-}
-.dark .gradient-mesh-hero .blob-4 {
-  background: radial-gradient(ellipse at center, rgba(160,190,255,0.22) 0%, transparent 65%);
-}
-
-/* Section gradient mesh — prominent color washes */
+/* Section gradient mesh */
 .gradient-mesh-section {
   position: absolute;
   inset: 0;
@@ -269,7 +245,7 @@
   top: -25%;
   right: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(37,103,232,0.12) 0%, rgba(37,103,232,0.05) 35%, transparent 60%);
+  background: radial-gradient(ellipse at center, rgba(37,103,232,0.28) 0%, rgba(37,103,232,0.08) 40%, transparent 65%);
   filter: blur(55px);
 }
 .gradient-mesh-section .blob-b {
@@ -279,7 +255,7 @@
   bottom: -25%;
   left: -20%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(99,102,241,0.10) 0%, rgba(99,102,241,0.04) 35%, transparent 60%);
+  background: radial-gradient(ellipse at center, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.06) 40%, transparent 65%);
   filter: blur(60px);
 }
 .gradient-mesh-section .blob-c {
@@ -289,19 +265,8 @@
   top: 25%;
   left: 35%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(215,232,102,0.08) 0%, rgba(215,232,102,0.03) 35%, transparent 55%);
-  filter: blur(65px);
-}
-
-/* Dark mode section */
-.dark .gradient-mesh-section .blob-a {
-  background: radial-gradient(ellipse at center, rgba(37,103,232,0.28) 0%, rgba(37,103,232,0.08) 40%, transparent 65%);
-}
-.dark .gradient-mesh-section .blob-b {
-  background: radial-gradient(ellipse at center, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.06) 40%, transparent 65%);
-}
-.dark .gradient-mesh-section .blob-c {
   background: radial-gradient(ellipse at center, rgba(215,232,102,0.16) 0%, transparent 60%);
+  filter: blur(65px);
 }
 
 /* Dot grid overlay for texture */

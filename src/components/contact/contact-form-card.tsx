@@ -76,11 +76,11 @@ export default function ContactFormCard() {
 
           <Button 
             type="submit" 
-            className="w-full btn-lime py-7 text-lg group flex items-center justify-center gap-3 disabled:opacity-50"
+            className="w-full btn-primary h-auto py-4 text-base sm:text-lg font-semibold rounded-full group flex items-center justify-center gap-3 disabled:opacity-50"
             disabled={status.type === 'loading'}
           >
             <span>{status.type === 'loading' ? 'Sending...' : 'Send Message'}</span>
-            <Send className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            <Send className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
           </Button>
 
           {status.type === 'success' && (

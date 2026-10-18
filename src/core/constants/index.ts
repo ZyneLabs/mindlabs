@@ -642,7 +642,8 @@ export const INDUSTRIES: Industry[] = [
       "24x7 SOC",
       "Cloud & BC",
       "Managed Services"
-    ]
+    ],
+    ctaText: "Our healthcare specialists are ready to conduct a tailored clinical mobility, infrastructure, and compliance assessment for your organisation."
   },
   {
     slug: "bfsi",

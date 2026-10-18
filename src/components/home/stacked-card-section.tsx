@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/core/lib/utils';
 import { StackedCard } from '@/core/types';
 import {
-  Target, Heart, Shield, Zap, Flag, Eye, ArrowRight,
+  Target, Heart, Shield, Zap, Flag, Eye, ArrowRight, Check,
   Compass, PenTool, Rocket, Settings, TrendingUp,
   Cloud, Database, Monitor, Cpu, Network, Tv, BarChart3, LineChart
 } from 'lucide-react';
@@ -47,7 +47,7 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
       {/* Content Side */}
       <div className="w-full md:w-[48%] flex flex-col justify-center items-start md:pr-6 lg:pr-8 relative z-10">
         {/* Icon */}
-        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-blue/5 rounded-xl sm:rounded-2xl text-brand-lime dark:bg-brand-lime/10 dark:text-brand-lime shrink-0">
+        <div className="mb-2 sm:mb-3 md:mb-4 p-2 sm:p-2.5 md:p-3 bg-brand-lime/10 text-brand-lime rounded-xl sm:rounded-2xl shrink-0">
           {IconMap[card.icon]}
         </div>
 
@@ -63,10 +63,12 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
 
         {/* Features */}
         {card.features && card.features.length > 0 && (
-          <div className="flex flex-col gap-2 mb-4 sm:mb-5 md:mb-6">
+          <div className="flex flex-col gap-2 sm:gap-2.5 mb-4 sm:mb-5 md:mb-6">
             {card.features.map((feature, idx) => (
               <div key={idx} className="flex items-center gap-2.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-lime shrink-0" />
+                <div className="w-5 h-5 rounded-md bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 shadow-sm">
+                  <Check className="w-3 h-3 text-brand-lime" strokeWidth={2.5} />
+                </div>
                 <span className="text-xs sm:text-sm text-foreground/90 font-medium leading-none">{feature}</span>
               </div>
             ))}
@@ -74,10 +76,10 @@ function CardContent({ card, index, total }: { card: StackedCard; index: number;
         )}
 
         {/* Action Button */}
-        <Button asChild className="btn-primary h-auto group px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full shrink-0">
+        <Button asChild className="btn-primary h-auto group px-6 py-2.5 sm:px-7 sm:py-3 text-sm font-semibold rounded-full shrink-0">
           <Link href={card.link || "#contact-section"}>
             {card.button}
-            <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </Button>
       </div>
@@ -136,7 +138,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
     const cardEls = Array.from(container.querySelectorAll('.stacked-card')) as HTMLElement[];
     if (!cardEls.length) return;
 
-    const cardHeight = 460; // Increased to 460px to prevent text and button cutoff
+    const cardHeight = 480; // Ample height to prevent text and button cutoff
     const STACK_OFFSET = 24; // Stacking vertical gap
     const containerHeight = cardHeight + (cardEls.length - 1) * STACK_OFFSET + 80;
 
@@ -150,7 +152,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       card.style.left = '0';
       card.style.width = '100%';
       card.style.zIndex = String(i + 1);
-      card.style.transformOrigin = 'top center'; // Crucial for top edge alignment
+      card.style.transformOrigin = 'top center';
       
       if (i > 0) {
         gsap.set(card, { y: containerHeight });
@@ -159,8 +161,9 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       }
     });
 
-    // Set scroll distance (totalScroll) dynamically based on card count to prevent whitespace
-    const totalScroll = Math.max(600, (cardEls.length - 1) * 110);
+    // Ample scroll distance: 700px per card transition makes the scroll buttery smooth
+    const SCROLL_PER_CARD = 700;
+    const totalScroll = (cardEls.length - 1) * SCROLL_PER_CARD;
 
     const st = ScrollTrigger.create({
       trigger: container,
@@ -168,12 +171,12 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
       end: () => `+=${totalScroll}`,
       pin: true,
       pinSpacing: true,
-      scrub: 0.5,
+      scrub: 1.2, // Silky smooth inertia tracking
       snap: {
         snapTo: 1 / (cardEls.length - 1),
-        duration: { min: 0.2, max: 0.5 },
-        delay: 0.1,
-        ease: "power1.inOut"
+        duration: { min: 0.35, max: 0.75 },
+        delay: 0.15,
+        ease: "power2.out"
       },
       onUpdate: (self) => {
         const progress = self.progress;
@@ -182,8 +185,8 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
 
         cardEls.forEach((card, i) => {
           // 1. Slide In Progress
-          // For card i, it slides in when global progress goes from (i-1)/(N-1) to i/(N-1)
-          const slideProgress = Math.max(0, Math.min(1, progress * (cardEls.length - 1) - (i - 1)));
+          const numTransitions = cardEls.length - 1;
+          const slideProgress = Math.max(0, Math.min(1, progress * numTransitions - (i - 1)));
           
           if (i > 0) {
             const targetY = i * STACK_OFFSET;
@@ -192,14 +195,13 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
           }
 
           // 2. Stack (Dim & Blur) Progress
-          // How many cards have been stacked ON TOP of this card i?
-          const stackProgress = Math.max(0, progress * (cardEls.length - 1) - i);
+          const stackProgress = Math.max(0, progress * numTransitions - i);
           
-          if (slideProgress > 0) { // Only dim/blur/scale if it's already on screen
+          if (i === 0 || slideProgress > 0) {
             gsap.set(card, {
               transformOrigin: "50% 0%",
-              scale: 1 - stackProgress * 0.025, // Staggered scale down for depth
-              filter: `brightness(${1 - stackProgress * 0.1}) blur(${stackProgress * 1.5}px)`,
+              scale: 1 - stackProgress * 0.025,
+              filter: `brightness(${1 - stackProgress * 0.08}) blur(${stackProgress * 1.2}px)`,
             });
           }
         });
@@ -258,7 +260,7 @@ export default function StackedCardSection({ id, cards, header }: StackedCardSec
                       top: `${stickyTop}px`,
                       zIndex: i + 10,
                     }}
-                    className="w-full overflow-hidden rounded-[20px] sm:rounded-[32px] bg-card border border-border/50 shadow-[0_12px_24px_-6px_rgba(0,0,0,0.08)] transition-all duration-350 ease-out hover:scale-[1.005] hover:border-brand-blue/30 dark:hover:border-brand-lime/30 active:scale-[0.995]"
+                    className="w-full overflow-hidden rounded-[20px] sm:rounded-[32px] bg-card border border-border/50 shadow-[0_12px_24px_-6px_rgba(0,0,0,0.08)] transition-all duration-350 ease-out hover:scale-[1.005] hover:border-brand-lime/30 active:scale-[0.995]"
                   >
                     <CardContent card={card} index={i} total={cards.length} />
                   </div>

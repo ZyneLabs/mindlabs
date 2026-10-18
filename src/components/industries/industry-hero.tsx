@@ -52,7 +52,7 @@ export default function IndustryHero() {
     <div className="max-w-[800px] mb-24" ref={containerRef}>
       <div className="hero-badge inline-flex items-center gap-3 bg-muted/50 backdrop-blur-xl border border-border px-5 py-2.5 rounded-full mb-8 transition-colors duration-500">
         <span className="w-2 h-2 bg-brand-lime rounded-full"></span>
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime dark:text-brand-lime">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
           Industries We Serve
         </span>
       </div>

@@ -75,8 +75,8 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                     <div className="flex flex-col gap-5">
                       {industry.whatWeBring.map((item, i) => (
                         <div key={i} className="flex gap-4 items-start">
-                          <div className="w-7 h-7 rounded-lg bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5 text-brand-lime" />
+                          <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                            <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                           </div>
                           <p className="text-foreground/80 text-sm leading-snug">{item}</p>
                         </div>
@@ -224,8 +224,10 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                   <ul className="flex flex-col gap-3">
                     {section.items.map((item, j) => (
                       <li key={j} className="flex gap-3 items-start text-sm text-muted-foreground leading-snug">
-                        <ChevronRight className="w-3.5 h-3.5 text-brand-lime mt-0.5 flex-shrink-0" />
-                        {item}
+                        <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                          <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
+                        </div>
+                        <span className="text-foreground/80">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -308,8 +310,10 @@ export default function IndustryDetailContent({ industry }: IndustryDetailConten
                   <ul className="flex flex-col gap-3">
                     {phase.items.map((item, j) => (
                       <li key={j} className="flex gap-3 items-start text-sm text-muted-foreground leading-snug">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-lime mt-1.5 flex-shrink-0"></span>
-                        {item}
+                        <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                          <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
+                        </div>
+                        <span className="text-foreground/80">{item}</span>
                       </li>
                     ))}
                   </ul>

@@ -65,7 +65,7 @@ export default function IndustryDetailClient({ industry }: IndustryDetailClientP
         <HealthcareAbout />
         <HealthcareOfferings />
         <HealthcareFocus />
-        <HealthcareCTA />
+        <IndustryDetailCTA industry={industry} />
       </div>
     );
   }

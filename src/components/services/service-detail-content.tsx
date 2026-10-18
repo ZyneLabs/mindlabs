@@ -125,8 +125,8 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                   <div className="space-y-4">
                     {service.solutions.map((item, idx) => (
                       <div key={idx} className="flex gap-3 items-start">
-                        <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check className="w-3.5 h-3.5 text-brand-lime" />
+                        <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                          <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                         </div>
                         <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
                       </div>
@@ -144,8 +144,8 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                     <div className="space-y-4">
                       {service.services.map((item, idx) => (
                         <div key={idx} className="flex gap-3 items-start">
-                          <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5 text-brand-lime" />
+                          <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                            <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                           </div>
                           <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
                         </div>
@@ -163,8 +163,8 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                 <div className="space-y-4">
                   {service.features.map((item, idx) => (
                     <div key={idx} className="flex gap-3 items-start">
-                      <div className="w-6 h-6 rounded-md bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Check className="w-3.5 h-3.5 text-brand-lime" />
+                      <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+                        <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                       </div>
                       <span className="text-foreground/80 font-bold text-sm leading-relaxed">{item}</span>
                     </div>

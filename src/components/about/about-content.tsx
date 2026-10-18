@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, Shield, Users, Network, Star, Target } from 'lucide-react';
+import { Check, CheckCircle2, Shield, Users, Network, Star, Target } from 'lucide-react';
 
 const CORE_VALUES = [
     {
@@ -59,11 +59,20 @@ export default function AboutContent() {
               <p>
                 Our <span className="text-brand-lime">"high performance business" </span>strategy builds on our expertise in consulting, technology and outsourcing to help clients perform at the highest levels so they can create sustainable value for their customers and shareholders. Using our industry knowledge, service-offering expertise and technology capabilities, we identify new business and technology trends and develop solutions to help clients around the region:
               </p>
-              <ul className="list-disc pl-6 space-y-2 mt-4 text-foreground/80 font-medium">
-                <li>Enter new markets</li>
-                <li>Increase revenues in existing markets</li>
-                <li>Improve operational performance</li>
-                <li>Deliver their products and services more effectively and efficiently</li>
+              <ul className="space-y-3 mt-5">
+                {[
+                  "Enter new markets",
+                  "Increase revenues in existing markets",
+                  "Improve operational performance",
+                  "Deliver their products and services more effectively and efficiently"
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3.5">
+                    <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                      <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
+                    </div>
+                    <span className="text-foreground/90 font-medium leading-relaxed text-base">{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -77,9 +86,9 @@ export default function AboutContent() {
             </p>
             <ul className="space-y-4">
               {STRENGTHS.map((strength, index) => (
-                <li key={index} className="flex items-start gap-4">
-                  <div className="mt-1 w-6 h-6 rounded-full bg-brand-lime/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-brand-lime" />
+                <li key={index} className="flex items-start gap-3.5">
+                  <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                   </div>
                   <span className="text-foreground/90 font-medium leading-relaxed">{strength}</span>
                 </li>

@@ -70,17 +70,17 @@ export default function ServiceCTA() {
     <div className="mt-32 px-5" ref={containerRef}>
       <div className="cta-card mx-auto max-w-[1248px] bg-gradient-to-br from-brand-blue/20 to-muted rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden border border-border shadow-2xl transition-colors duration-500">
         <div className="relative z-10">
-          <h2 className="cta-item text-4xl lg:text-6xl font-bold text-foreground mb-8">
+          <h2 className="cta-item text-4xl lg:text-6xl font-bold font-serif text-foreground mb-8">
             Not sure what you need?
           </h2>
           <p className="cta-item text-xl text-muted-foreground mb-12 max-w-[600px] mx-auto leading-relaxed">
             Our technology consultants can help you map out a strategy that aligns with your business objectives.
           </p>
           <div className="cta-item inline-block">
-            <Button asChild className="btn-primary text-lg h-auto px-12 py-6 rounded-full group">
+            <Button asChild className="btn-primary h-auto px-8 py-3.5 sm:px-10 sm:py-4 text-base sm:text-lg font-semibold rounded-full group">
               <Link href="/contact">
                 Consult With Us
-                <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </Button>
           </div>

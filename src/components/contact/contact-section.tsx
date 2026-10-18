@@ -200,11 +200,11 @@ export default function ContactSection() {
                 </p>
                 <Button
                   type="submit"
-                  className="btn-lime h-auto group disabled:opacity-50"
+                  className="btn-primary h-auto group px-8 py-3.5 text-base font-semibold rounded-full disabled:opacity-50"
                   disabled={status.type === "loading"}
                 >
-                  {status.type === "loading" ? "Sending..." : "Send Message"}
-                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+                  <span>{status.type === "loading" ? "Sending..." : "Send Message"}</span>
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
 

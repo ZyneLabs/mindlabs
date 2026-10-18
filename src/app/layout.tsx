@@ -23,7 +23,8 @@ export const metadata: Metadata = {
 
 import { Header, Footer, WhatsAppButton } from "@/components/shared";
 import { ContactPopup } from "@/components/contact";
-import { ThemeProvider } from "@/components/theme-provider";
+import SmoothScroll from "@/components/smooth-scroll";
+import "lenis/dist/lenis.css";
 
 export default function RootLayout({
   children,
@@ -32,16 +33,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                localStorage.removeItem('theme');
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body
         className={`${figtree.variable} ${sora.variable} antialiased bg-background text-foreground`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
+        <SmoothScroll>
           <div className="wrapper">
             <Header />
             <main className="page">
@@ -51,7 +59,7 @@ export default function RootLayout({
             <WhatsAppButton />
             <ContactPopup />
           </div>
-        </ThemeProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

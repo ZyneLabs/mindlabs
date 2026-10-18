@@ -62,7 +62,7 @@ export default function MapSection() {
             <img 
               src="/images/full-map.webp" 
               alt="World Map" 
-              className="w-full h-auto object-contain opacity-40 filter grayscale transition-all duration-1000 group-hover:opacity-60 dark:brightness-200" 
+              className="w-full h-auto object-contain opacity-40 filter grayscale brightness-200 transition-all duration-1000 group-hover:opacity-60" 
             />
             
             {/* Connection Lines (Optional Decorative) */}

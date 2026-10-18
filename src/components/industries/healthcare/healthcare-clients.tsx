@@ -1,6 +1,6 @@
 import React from 'react';
 import { HEALTHCARE_CONTENT } from '@/core/constants';
-import { GraduationCap, HeartPulse, Building2, Landmark, Store, HelpCircle } from 'lucide-react';
+import { GraduationCap, HeartPulse, Building2, Landmark, Store, HelpCircle, Check } from 'lucide-react';
 
 const categoryIcons: Record<string, any> = {
   "Healthcare": HeartPulse,
@@ -47,8 +47,10 @@ export default function HealthcareClients() {
                   <ul className="flex flex-col gap-3">
                     {group.clients.map((client, i) => (
                       <li key={i} className="text-sm text-muted-foreground leading-snug flex gap-2.5 items-start">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-lime mt-1.5 flex-shrink-0"></span>
-                        {client}
+                        <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                          <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
+                        </div>
+                        <span className="text-foreground/80">{client}</span>
                       </li>
                     ))}
                   </ul>

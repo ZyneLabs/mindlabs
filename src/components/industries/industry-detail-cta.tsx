@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGsap } from '@/core/hooks/use-gsap';
@@ -69,15 +69,16 @@ export default function IndustryDetailCTA({ industry }: IndustryDetailCTAProps) 
               {industry.ctaText ?? 'Our sector specialists are ready to conduct a tailored discovery workshop and assessment for your organisation.'}
             </p>
             <div className="detail-cta-item flex flex-wrap gap-4 justify-center">
-              <Button asChild className="btn-primary text-lg h-auto px-12 py-6 rounded-full group">
+              <Button asChild className="btn-primary h-auto px-8 py-3.5 sm:px-10 sm:py-4 text-base sm:text-lg font-semibold rounded-full group">
                 <Link href="/contact">
-                  Request a Discovery Workshop
-                  <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <span>Request a Discovery Workshop</span>
+                  <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </Button>
-              <Button asChild className="btn-outline text-lg h-auto px-10 py-6 rounded-full">
+              <Button asChild variant="outline" className="btn-outline h-auto px-8 py-3.5 sm:px-10 sm:py-4 text-base sm:text-lg font-semibold rounded-full group">
                 <Link href="/industries">
-                  View All Industries
+                  <span>View All Industries</span>
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
             </div>

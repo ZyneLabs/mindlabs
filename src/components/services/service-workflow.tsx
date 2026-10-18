@@ -85,7 +85,7 @@ export default function ServiceWorkflow() {
         <div className="workflow-header text-center mb-16 max-w-[700px] mx-auto">
           <div className="inline-flex items-center gap-3 bg-muted/50 backdrop-blur-xl border border-border px-5 py-2.5 rounded-full mb-6">
             <span className="w-2 h-2 bg-brand-lime rounded-full" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime dark:text-brand-lime">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
               Our Process
             </span>
           </div>
