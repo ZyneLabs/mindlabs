@@ -68,7 +68,7 @@ export default function IndustryDetailHero({ industry }: IndustryDetailHeroProps
       <div className="mx-auto max-w-[1248px] px-5 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Content */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div className="detail-hero-badge inline-flex items-center gap-3 bg-muted/50 backdrop-blur-xl border border-border px-5 py-2.5 rounded-full mb-8">
               <span className="w-2 h-2 bg-brand-lime rounded-full"></span>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
@@ -76,39 +76,33 @@ export default function IndustryDetailHero({ industry }: IndustryDetailHeroProps
               </span>
             </div>
 
-            <h1 className="detail-hero-title text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-bold font-serif leading-[1.1] text-foreground mb-8">
+            <h1 className="detail-hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-bold font-serif leading-[1.12] text-foreground mb-6">
               {industry.title}
             </h1>
 
-            <p className="detail-hero-desc text-lg sm:text-xl lg:text-2xl text-muted-foreground font-medium leading-relaxed max-w-[620px]">
+            <p className="detail-hero-desc text-base sm:text-lg lg:text-xl text-muted-foreground font-medium leading-relaxed max-w-[540px]">
               {industry.description}
             </p>
           </div>
 
-          {/* Right Column: Hero Image replacing diamond */}
-          <div className="lg:col-span-5 detail-hero-image">
-            <div className="relative mx-auto max-w-[480px] lg:max-w-none">
+          {/* Right Column: Hero Image (Full Width) */}
+          <div className="lg:col-span-6 detail-hero-image w-full">
+            <div className="relative w-full">
               {/* Ambient Glow behind image */}
               <div className="absolute -inset-4 bg-brand-lime/15 rounded-[2.5rem] blur-2xl opacity-60 pointer-events-none"></div>
               
-              <div className="relative rounded-[2rem] overflow-hidden border border-border/80 bg-card shadow-2xl group">
-                <div className="aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] w-full overflow-hidden relative">
+              <div className="relative w-full rounded-[2rem] overflow-hidden shadow-2xl border border-border bg-card group">
+                <div className="relative w-full overflow-hidden bg-muted/20 p-2 sm:p-3">
                   <img
                     src={industry.image}
                     alt={industry.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-auto rounded-[1.25rem] sm:rounded-[1.5rem] object-contain block transition-transform duration-500 group-hover:scale-[1.01]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-                  
-                  {/* Subtle info overlay on bottom of image */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white/80">
-                    <span className="font-semibold tracking-wide truncate">{industry.title.split(' — ')[0]}</span>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-brand-lime bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-md border border-white/10 shrink-0 ml-2">
-                      Sector
-                    </span>
-                  </div>
                 </div>
               </div>
+
+              {/* Floating highlight */}
+              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-lime rounded-full blur-3xl opacity-20 pointer-events-none"></div>
             </div>
           </div>
         </div>
