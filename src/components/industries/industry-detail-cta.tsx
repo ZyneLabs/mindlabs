@@ -57,28 +57,28 @@ export default function IndustryDetailCTA({ industry }: IndustryDetailCTAProps) 
   }, containerRef);
 
   return (
-    <section ref={containerRef} className="py-32 px-5 bg-transparent transition-colors duration-500">
+    <section ref={containerRef} className="py-20 lg:py-28 px-5 bg-transparent transition-colors duration-500">
       <div className="mx-auto max-w-[1248px]">
-        <div className="detail-cta-box bg-gradient-to-br from-brand-lime/15 via-muted to-brand-blue/10 rounded-[2rem] p-12 lg:p-20 relative overflow-hidden border border-border shadow-2xl">
+        <div className="detail-cta-box bg-gradient-to-br from-brand-lime/15 via-muted to-brand-blue/10 rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden border border-border shadow-2xl">
           <div className="relative z-10 text-center">
-            <span className="detail-cta-item text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Ready to Get Started?</span>
-            <h2 className="detail-cta-item text-4xl lg:text-6xl font-bold text-foreground mb-8 font-serif">
+            <span className="detail-cta-item text-brand-lime font-bold tracking-widest uppercase text-[11px] mb-5 block">Ready to Get Started?</span>
+            <h2 className="detail-cta-item text-2xl sm:text-3xl lg:text-5xl font-bold text-foreground mb-4 font-serif leading-tight max-w-[760px] mx-auto">
               Let&apos;s build your <span className="text-brand-lime">{industry.title.split(' — ')[0]}</span> technology roadmap
             </h2>
-            <p className="detail-cta-item text-xl text-muted-foreground mb-12 max-w-[600px] mx-auto leading-relaxed">
+            <p className="detail-cta-item text-sm sm:text-base text-muted-foreground mb-8 max-w-[580px] mx-auto leading-relaxed">
               {industry.ctaText ?? 'Our sector specialists are ready to conduct a tailored discovery workshop and assessment for your organisation.'}
             </p>
-            <div className="detail-cta-item flex flex-wrap gap-4 justify-center">
-              <Button asChild className="btn-primary h-auto px-8 py-3.5 sm:px-10 sm:py-4 text-base sm:text-lg font-semibold rounded-full group">
+            <div className="detail-cta-item flex flex-wrap gap-3.5 justify-center items-center">
+              <Button asChild className="btn-primary h-auto px-5 py-2.5 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full group">
                 <Link href="/contact">
                   <span>Request a Discovery Workshop</span>
-                  <ArrowUpRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="ml-1.5 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="btn-outline h-auto px-8 py-3.5 sm:px-10 sm:py-4 text-base sm:text-lg font-semibold rounded-full group">
+              <Button asChild variant="outline" className="btn-outline h-auto px-5 py-2.5 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full group">
                 <Link href="/industries">
                   <span>View All Industries</span>
-                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-1.5 w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
             </div>

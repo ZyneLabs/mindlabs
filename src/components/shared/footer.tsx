@@ -19,7 +19,7 @@ const Logo = () => {
 
 export default function Footer() {
   return (
-    <footer className="pt-8 pb-16 lg:pb-24 transition-colors duration-500 relative overflow-visible" >
+    <footer className="pt-8 pb-16 lg:pb-24 transition-colors duration-500 relative overflow-hidden">
       {/* Dot field texture */}
       <div className="dot-grid-overlay" />
       {/* Decorative Gradient */}

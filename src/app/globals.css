@@ -112,7 +112,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
   }
 
@@ -182,7 +181,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: visible;
+  overflow: hidden;
   z-index: 0;
 }
 /* Blob 1 — vivid peach/salmon accent, top-right */
@@ -235,7 +234,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: visible;
+  overflow: hidden;
   z-index: 0;
 }
 .gradient-mesh-section .blob-a {
@@ -252,7 +251,7 @@
   position: absolute;
   width: 60%;
   height: 70%;
-  bottom: -25%;
+  bottom: 0%;
   left: -20%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.06) 40%, transparent 65%);
