@@ -1237,8 +1237,6 @@ export const PARTNERS: import('../types').Partner[] = [
   { id: 44, name: 'Microsoft', domain: 'microsoft.com', src: '/logos-to-change/microsoft.jpg' },
   { id: 45, name: 'Anthropic', domain: 'anthropic.com', src: '/logos-to-change/anthropic.webp' },
 
-  // Web Data & Intelligence
-  { id: 46, name: 'Syphoon', domain: 'syphoon.com', src: '/logos/syphoon.svg' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [

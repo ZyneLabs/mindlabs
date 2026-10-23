@@ -183,6 +183,8 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
 }
 /* Blob 1 — vivid peach/salmon accent, top-right */
 .gradient-mesh-hero .blob-1 {
@@ -236,12 +238,14 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
 }
 .gradient-mesh-section .blob-a {
   position: absolute;
   width: 65%;
   height: 75%;
-  top: -25%;
+  top: -10%;
   right: -20%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(37,103,232,0.28) 0%, rgba(37,103,232,0.08) 40%, transparent 65%);
@@ -251,7 +255,7 @@
   position: absolute;
   width: 60%;
   height: 70%;
-  bottom: 0%;
+  bottom: -10%;
   left: -20%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.06) 40%, transparent 65%);

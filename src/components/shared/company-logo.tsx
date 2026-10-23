@@ -32,7 +32,6 @@ const DOMAIN_LOGO_MAP: Record<string, string> = {
   'arada.com': '/logos-to-change/arada.jpg',
   'kitopi.com': '/logos-to-change/kitopi.png',
   'brandsforless.ae': '/logos-to-change/brandsforless.ae.png',
-  'syphoon.com': '/logos/syphoon.svg',
 };
 
 export default function CompanyLogo({
