@@ -4,6 +4,7 @@ import { Button, Input, Textarea, Label } from "@/components/ui";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/core/lib/utils";
+import { submitContactForm } from "@/core/services";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<{
@@ -13,21 +14,52 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
+    e.stopPropagation();
 
-    setStatus({
-      type: "loading",
-      message: "Sending your message...",
-    });
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
 
-    // Simulate a brief delay then show success
-    setTimeout(() => {
+      const firstName = String(formData.get("firstName") || "").trim();
+      const lastName = String(formData.get("lastName") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const topic = String(formData.get("topic") || "").trim();
+      const message = String(formData.get("message") || "").trim();
+
       setStatus({
-        type: "success",
-        message: "Thank you! Your message has been sent successfully.",
+        type: "loading",
+        message: "Sending your message...",
       });
-      form.reset();
-    }, 1500);
+
+      const res = await submitContactForm({
+        firstName,
+        lastName,
+        fullName: `${firstName} ${lastName}`.trim(),
+        email,
+        topic: topic || "General Inquiry",
+        message,
+        source: "Contact Section",
+      });
+
+      if (res.success) {
+        setStatus({
+          type: "success",
+          message: res.message || "Thank you! Your message has been sent successfully.",
+        });
+        form.reset();
+      } else {
+        setStatus({
+          type: "error",
+          message: res.error || "Failed to send message. Please try again or reach out directly.",
+        });
+      }
+    } catch (err) {
+      console.error("Contact section submission error:", err);
+      setStatus({
+        type: "error",
+        message: "An unexpected error occurred. Please try again.",
+      });
+    }
   };
 
   return (
@@ -120,14 +152,14 @@ export default function ContactSection() {
 
           {/* Right Panel (Form) */}
           <div className="lg:w-3/5 p-10 lg:p-20 bg-card">
-            <form className="space-y-8" onSubmit={handleSubmit}>
+            <form action="#" method="POST" className="space-y-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                     First Name
                   </Label>
                   <Input
-                    name="vorname"
+                    name="firstName"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     required
                   />
@@ -137,7 +169,7 @@ export default function ContactSection() {
                     Last Name
                   </Label>
                   <Input
-                    name="nachname"
+                    name="lastName"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     placeholder="Doe"
                     required
@@ -152,7 +184,7 @@ export default function ContactSection() {
                   </Label>
                   <Input
                     type="email"
-                    name="mail"
+                    name="email"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     placeholder="john@company.com"
                     required
@@ -164,7 +196,7 @@ export default function ContactSection() {
                   </Label>
                   <div className="relative">
                     <select
-                      name="wie"
+                      name="topic"
                       className="w-full bg-muted/50 border border-border text-foreground p-4 rounded-2xl focus:outline-none focus:border-brand-blue transition-all appearance-none cursor-pointer"
                       required
                     >
@@ -185,7 +217,7 @@ export default function ContactSection() {
                   How can we help?
                 </Label>
                 <Textarea
-                  name="nachricht"
+                  name="message"
                   rows={4}
                   className="bg-muted/50 border-border text-foreground p-6 rounded-3xl focus-visible:ring-brand-blue resize-none"
                   placeholder="Tell us about your project..."

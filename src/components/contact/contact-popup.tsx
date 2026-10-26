@@ -18,16 +18,21 @@ import {
   MapPin,
   Send,
   X,
-  ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 import { useGsap } from "@/core/hooks/use-gsap";
 import { gsap } from "gsap";
+import { submitContactForm } from "@/core/services";
 
 export default function ContactPopup() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(() => {
+    if (typeof window !== "undefined") {
+      return new URLSearchParams(window.location.search).get("contact") === "true";
+    }
+    return false;
+  });
+  const [topic, setTopic] = useState("General");
   const [status, setStatus] = useState<{
-    type: "success" | "loading" | null;
+    type: "success" | "error" | "loading" | null;
     message: string;
   }>({
     type: null,
@@ -38,7 +43,43 @@ export default function ContactPopup() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  // 1. Intercept contact link clicks globally & handle direct parameter trigger
+  // GSAP Exit Animation
+  const handleClose = () => {
+    if (!overlayRef.current || !modalRef.current) {
+      setIsOpen(false);
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setIsOpen(false);
+        setStatus({ type: null, message: "" });
+        setTopic("General");
+        if (typeof window !== "undefined" && window.location.search.includes("contact=true")) {
+          const newUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, "", newUrl);
+        }
+      },
+    });
+
+    tl.to(modalRef.current, {
+      scale: 0.95,
+      y: 20,
+      opacity: 0,
+      duration: 0.25,
+      ease: "power2.in",
+    }).to(
+      overlayRef.current,
+      {
+        opacity: 0,
+        duration: 0.2,
+        ease: "power2.in",
+      },
+      "-=0.15",
+    );
+  };
+
+  // 1. Intercept contact link clicks globally
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       // Intercept normal left-clicks only
@@ -61,12 +102,6 @@ export default function ContactPopup() {
     };
 
     window.addEventListener("click", handleGlobalClick, { capture: true });
-
-    // Handle query parameter trigger (?contact=true) on initial load
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("contact") === "true") {
-      setIsOpen(true);
-    }
 
     return () => {
       window.removeEventListener("click", handleGlobalClick, { capture: true });
@@ -94,7 +129,7 @@ export default function ContactPopup() {
 
   // 3. GSAP Entrance Animation
   useGsap(() => {
-    if (!isOpen) return;
+    if (!isOpen || !overlayRef.current || !modalRef.current) return;
 
     // Reset styles before animating
     gsap.set(overlayRef.current, { opacity: 0 });
@@ -116,38 +151,7 @@ export default function ContactPopup() {
       },
       "-=0.15",
     );
-  }, containerRef);
-
-  // 4. GSAP Exit Animation
-  const handleClose = () => {
-    if (!overlayRef.current || !modalRef.current) {
-      setIsOpen(false);
-      return;
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        setIsOpen(false);
-        setStatus({ type: null, message: "" });
-      },
-    });
-
-    tl.to(modalRef.current, {
-      scale: 0.95,
-      y: 20,
-      opacity: 0,
-      duration: 0.25,
-      ease: "power2.in",
-    }).to(
-      overlayRef.current,
-      {
-        opacity: 0,
-        duration: 0.2,
-        ease: "power2.in",
-      },
-      "-=0.15",
-    );
-  };
+  }, containerRef, [isOpen]);
 
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) {
@@ -155,23 +159,63 @@ export default function ContactPopup() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
+    e.stopPropagation();
 
-    setStatus({
-      type: "loading",
-      message: "Sending your message...",
-    });
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
 
-    // Simulate form submission delay
-    setTimeout(() => {
+      const firstName = String(formData.get("firstName") || "").trim();
+      const lastName = String(formData.get("lastName") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const selectedTopic = topic || String(formData.get("topic") || "").trim();
+      const message = String(formData.get("message") || "").trim();
+
+      if (!selectedTopic) {
+        setStatus({
+          type: "error",
+          message: "Please select a service or topic.",
+        });
+        return;
+      }
+
       setStatus({
-        type: "success",
-        message: "Thank you! Your message has been sent successfully.",
+        type: "loading",
+        message: "Sending your message...",
       });
-      form.reset();
-    }, 1500);
+
+      const res = await submitContactForm({
+        firstName,
+        lastName,
+        fullName: `${firstName} ${lastName}`.trim(),
+        email,
+        topic: selectedTopic,
+        message,
+        source: "Contact Popup",
+      });
+
+      if (res.success) {
+        setStatus({
+          type: "success",
+          message: res.message || "Thank you! Your message has been sent successfully.",
+        });
+        form.reset();
+        setTopic("General");
+      } else {
+        setStatus({
+          type: "error",
+          message: res.error || "Failed to send message. Please try again or reach out directly.",
+        });
+      }
+    } catch (err) {
+      console.error("Contact popup submission error:", err);
+      setStatus({
+        type: "error",
+        message: "An unexpected error occurred. Please try again.",
+      });
+    }
   };
 
   if (!isOpen) return null;
@@ -203,6 +247,7 @@ export default function ContactPopup() {
       >
         {/* Close Button */}
         <button
+          type="button"
           onClick={handleClose}
           className="absolute right-6 top-6 w-10 h-10 rounded-full bg-muted/40 hover:bg-muted/80 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all duration-300 z-20 group"
           aria-label="Close contact form"
@@ -236,14 +281,14 @@ export default function ContactPopup() {
               </span>
             </div>
             <h3 className="text-3xl font-bold font-serif leading-tight text-white mb-4">
-              Let's Build the <br />
+              Let&apos;s Build the <br />
               <span className="text-brand-lime-vibrant font-semibold">
                 Future Together
               </span>
             </h3>
             <p className="text-sm opacity-80 leading-relaxed max-w-[280px]">
               Secure, scalable, and modern IT solutions customized for your
-              organization's needs.
+              organization&apos;s needs.
             </p>
           </div>
 
@@ -317,7 +362,7 @@ export default function ContactPopup() {
               Request a Consultation
             </h4>
 
-            <form className="space-y-5" onSubmit={handleSubmit}>
+            <form action="#" method="POST" className="space-y-5" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">
@@ -360,7 +405,7 @@ export default function ContactPopup() {
                 <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">
                   Select Service / Topic <span className="text-red-500">*</span>
                 </Label>
-                <Select required name="topic">
+                <Select value={topic} onValueChange={setTopic} defaultValue="General" name="topic">
                   <SelectTrigger className="w-full bg-muted/50 border-border rounded-xl h-auto py-3 px-4 text-foreground focus:ring-0 focus:ring-offset-0 focus:border-brand-blue transition-colors">
                     <SelectValue placeholder="What are you interested in?" />
                   </SelectTrigger>
@@ -412,6 +457,12 @@ export default function ContactPopup() {
 
               {status.type === "success" && (
                 <div className="p-4 rounded-xl bg-green-500/10 text-green-500 border border-green-500/20 text-center font-bold text-xs animate-in fade-in slide-in-from-bottom-2 duration-300 mt-2">
+                  {status.message}
+                </div>
+              )}
+
+              {status.type === "error" && (
+                <div className="p-4 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 text-center font-bold text-xs animate-in fade-in slide-in-from-bottom-2 duration-300 mt-2">
                   {status.message}
                 </div>
               )}

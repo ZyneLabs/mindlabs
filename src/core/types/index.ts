@@ -187,4 +187,24 @@ export interface SolutionsEcosystemItem {
   reverse: boolean;
 }
 
+export interface ContactFormData {
+  firstName?: string;
+  lastName?: string;
+  fullName?: string;
+  name?: string;
+  email: string;
+  phone?: string;
+  topic?: string;
+  subject?: string;
+  message: string;
+  source?: string;
+  submittedAt?: string;
+  [key: string]: unknown;
+}
 
+export interface ContactSubmissionResponse {
+  success: boolean;
+  message?: string;
+  error?: string;
+  data?: unknown;
+}
