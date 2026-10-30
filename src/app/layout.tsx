@@ -21,10 +21,12 @@ export const metadata: Metadata = {
 
 };
 
+import Script from "next/script";
 import { Header, Footer, WhatsAppButton } from "@/components/shared";
 import { ContactPopup } from "@/components/contact";
 import SmoothScroll from "@/components/smooth-scroll";
 import "lenis/dist/lenis.css";
+
 
 export default function RootLayout({
   children,
@@ -45,7 +47,12 @@ export default function RootLayout({
             `,
           }}
         />
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+        />
       </head>
+
       <body
         className={`${figtree.variable} ${sora.variable} antialiased bg-background text-foreground`}
       >

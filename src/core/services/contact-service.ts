@@ -34,6 +34,14 @@ export async function submitContactForm(
           'Thank you! Your message has been sent successfully.',
         data: result,
       };
+    } else {
+      const errorResult = await res.json().catch(() => null);
+      return {
+        success: false,
+        error:
+          errorResult?.error ||
+          `Submission failed (${res.status}). Please try again.`,
+      };
     }
   } catch (localError) {
     console.warn(
@@ -41,6 +49,7 @@ export async function submitContactForm(
       localError
     );
   }
+
 
   // 2. Direct submission fallback
   try {

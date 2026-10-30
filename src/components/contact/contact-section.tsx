@@ -2,11 +2,15 @@
 
 import { Button, Input, Textarea, Label } from "@/components/ui";
 import { Phone, Mail, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { cn } from "@/core/lib/utils";
 import { submitContactForm } from "@/core/services";
+import { Turnstile } from "@/components/shared";
+import type { TurnstileRef } from "@/core/types";
 
 export default function ContactSection() {
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const turnstileRef = useRef<TurnstileRef>(null);
   const [status, setStatus] = useState<{
     type: "success" | "error" | "loading" | null;
     message: string;
@@ -25,6 +29,17 @@ export default function ContactSection() {
       const email = String(formData.get("email") || "").trim();
       const topic = String(formData.get("topic") || "").trim();
       const message = String(formData.get("message") || "").trim();
+      const tokenToSubmit =
+        turnstileToken ||
+        String(formData.get("cf-turnstile-response") || "").trim();
+
+      if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !tokenToSubmit) {
+        setStatus({
+          type: "error",
+          message: "Please complete the security verification challenge.",
+        });
+        return;
+      }
 
       setStatus({
         type: "loading",
@@ -38,6 +53,7 @@ export default function ContactSection() {
         email,
         topic: topic || "General Inquiry",
         message,
+        turnstileToken: tokenToSubmit,
         source: "Contact Section",
       });
 
@@ -47,11 +63,15 @@ export default function ContactSection() {
           message: res.message || "Thank you! Your message has been sent successfully.",
         });
         form.reset();
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
       } else {
         setStatus({
           type: "error",
           message: res.error || "Failed to send message. Please try again or reach out directly.",
         });
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
       }
     } catch (err) {
       console.error("Contact section submission error:", err);
@@ -59,8 +79,11 @@ export default function ContactSection() {
         type: "error",
         message: "An unexpected error occurred. Please try again.",
       });
+      turnstileRef.current?.reset();
+      setTurnstileToken("");
     }
   };
+
 
   return (
     <section
@@ -225,6 +248,18 @@ export default function ContactSection() {
                 />
               </div>
 
+              <div>
+                <Turnstile
+                  ref={turnstileRef}
+                  onSuccess={(tok) => setTurnstileToken(tok)}
+                  onError={() => setTurnstileToken("")}
+                  onExpire={() => setTurnstileToken("")}
+                  theme="dark"
+                  size="flexible"
+                  action="contact_section"
+                />
+              </div>
+
               <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
                 <p className="text-xs text-muted-foreground max-w-[300px]">
                   By submitting this form, you agree to our privacy policy and
@@ -233,12 +268,16 @@ export default function ContactSection() {
                 <Button
                   type="submit"
                   className="btn-primary h-auto group px-8 py-3.5 text-base font-semibold rounded-full disabled:opacity-50"
-                  disabled={status.type === "loading"}
+                  disabled={
+                    status.type === "loading" ||
+                    (Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !turnstileToken)
+                  }
                 >
                   <span>{status.type === "loading" ? "Sending..." : "Send Message"}</span>
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
+
 
               {status.type && status.type !== "loading" && (
                 <div

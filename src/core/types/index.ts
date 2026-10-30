@@ -199,6 +199,7 @@ export interface ContactFormData {
   message: string;
   source?: string;
   submittedAt?: string;
+  turnstileToken?: string;
   [key: string]: unknown;
 }
 
@@ -208,3 +209,6 @@ export interface ContactSubmissionResponse {
   error?: string;
   data?: unknown;
 }
+
+export * from './turnstile';
+

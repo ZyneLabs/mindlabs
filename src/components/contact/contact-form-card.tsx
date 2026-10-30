@@ -1,12 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button, Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui';
 import { Send } from 'lucide-react';
 import { submitContactForm } from '@/core/services';
+import { Turnstile } from '@/components/shared';
+import type { TurnstileRef } from '@/core/types';
 
 export default function ContactFormCard() {
   const [topic, setTopic] = useState('General Inquiry');
+  const [turnstileToken, setTurnstileToken] = useState<string>('');
+  const turnstileRef = useRef<TurnstileRef>(null);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | 'loading' | null, message: string }>({ type: null, message: '' });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -21,6 +25,17 @@ export default function ContactFormCard() {
       const email = String(formData.get('email') || '').trim();
       const selectedTopic = topic || String(formData.get('topic') || '').trim() || 'General Inquiry';
       const message = String(formData.get('message') || '').trim();
+      const tokenToSubmit =
+        turnstileToken ||
+        String(formData.get('cf-turnstile-response') || '').trim();
+
+      if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !tokenToSubmit) {
+        setStatus({
+          type: 'error',
+          message: 'Please complete the security verification challenge.',
+        });
+        return;
+      }
 
       setStatus({ 
         type: 'loading', 
@@ -33,6 +48,7 @@ export default function ContactFormCard() {
         email,
         topic: selectedTopic,
         message,
+        turnstileToken: tokenToSubmit,
         source: 'Contact Form Card',
       });
 
@@ -43,11 +59,15 @@ export default function ContactFormCard() {
         });
         form.reset();
         setTopic('General Inquiry');
+        turnstileRef.current?.reset();
+        setTurnstileToken('');
       } else {
         setStatus({
           type: 'error',
           message: res.error || 'Failed to send message. Please try again or reach out directly.',
         });
+        turnstileRef.current?.reset();
+        setTurnstileToken('');
       }
     } catch (err) {
       console.error('Contact form card submission error:', err);
@@ -55,8 +75,11 @@ export default function ContactFormCard() {
         type: 'error',
         message: 'An unexpected error occurred. Please try again.',
       });
+      turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   };
+
 
   return (
     <div className="reveal">
@@ -108,14 +131,30 @@ export default function ContactFormCard() {
             />
           </div>
 
+          <div>
+            <Turnstile
+              ref={turnstileRef}
+              onSuccess={(tok) => setTurnstileToken(tok)}
+              onError={() => setTurnstileToken('')}
+              onExpire={() => setTurnstileToken('')}
+              theme="dark"
+              size="flexible"
+              action="contact_card"
+            />
+          </div>
+
           <Button 
             type="submit" 
             className="w-full btn-primary h-auto py-4 text-base sm:text-lg font-semibold rounded-full group flex items-center justify-center gap-3 disabled:opacity-50"
-            disabled={status.type === 'loading'}
+            disabled={
+              status.type === 'loading' ||
+              (Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !turnstileToken)
+            }
           >
             <span>{status.type === 'loading' ? 'Sending...' : 'Send Message'}</span>
             <Send className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
           </Button>
+
 
           {status.type === 'success' && (
             <div className="p-4 rounded-2xl bg-green-500/10 text-green-400 border border-green-500/20 text-center font-bold text-sm animate-in fade-in slide-in-from-bottom-2">

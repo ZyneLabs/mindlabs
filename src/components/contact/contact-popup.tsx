@@ -22,15 +22,20 @@ import {
 import { useGsap } from "@/core/hooks/use-gsap";
 import { gsap } from "gsap";
 import { submitContactForm } from "@/core/services";
+import { Turnstile } from "@/components/shared";
+import type { TurnstileRef } from "@/core/types";
 
 export default function ContactPopup() {
-  const [isOpen, setIsOpen] = useState(() => {
-    if (typeof window !== "undefined") {
-      return new URLSearchParams(window.location.search).get("contact") === "true";
-    }
-    return false;
-  });
+  const [isOpen, setIsOpen] = useState(false);
   const [topic, setTopic] = useState("General");
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("contact") === "true") {
+      setIsOpen(true);
+    }
+  }, []);
+
   const [status, setStatus] = useState<{
     type: "success" | "error" | "loading" | null;
     message: string;
@@ -42,13 +47,17 @@ export default function ContactPopup() {
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const turnstileRef = useRef<TurnstileRef>(null);
 
   // GSAP Exit Animation
   const handleClose = () => {
+    turnstileRef.current?.reset();
+    setTurnstileToken("");
     if (!overlayRef.current || !modalRef.current) {
       setIsOpen(false);
       return;
     }
+
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -172,11 +181,22 @@ export default function ContactPopup() {
       const email = String(formData.get("email") || "").trim();
       const selectedTopic = topic || String(formData.get("topic") || "").trim();
       const message = String(formData.get("message") || "").trim();
+      const tokenToSubmit =
+        turnstileToken ||
+        String(formData.get("cf-turnstile-response") || "").trim();
 
       if (!selectedTopic) {
         setStatus({
           type: "error",
           message: "Please select a service or topic.",
+        });
+        return;
+      }
+
+      if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !tokenToSubmit) {
+        setStatus({
+          type: "error",
+          message: "Please complete the security verification challenge.",
         });
         return;
       }
@@ -193,6 +213,7 @@ export default function ContactPopup() {
         email,
         topic: selectedTopic,
         message,
+        turnstileToken: tokenToSubmit,
         source: "Contact Popup",
       });
 
@@ -203,11 +224,15 @@ export default function ContactPopup() {
         });
         form.reset();
         setTopic("General");
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
       } else {
         setStatus({
           type: "error",
           message: res.error || "Failed to send message. Please try again or reach out directly.",
         });
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
       }
     } catch (err) {
       console.error("Contact popup submission error:", err);
@@ -215,8 +240,11 @@ export default function ContactPopup() {
         type: "error",
         message: "An unexpected error occurred. Please try again.",
       });
+      turnstileRef.current?.reset();
+      setTurnstileToken("");
     }
   };
+
 
   if (!isOpen) return null;
 
@@ -438,6 +466,18 @@ export default function ContactPopup() {
                 />
               </div>
 
+              <div className="pt-1">
+                <Turnstile
+                  ref={turnstileRef}
+                  onSuccess={(tok) => setTurnstileToken(tok)}
+                  onError={() => setTurnstileToken("")}
+                  onExpire={() => setTurnstileToken("")}
+                  theme="dark"
+                  size="flexible"
+                  action="contact_popup"
+                />
+              </div>
+
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <p className="text-[10px] text-muted-foreground max-w-[260px] text-center sm:text-left leading-relaxed">
                   By submitting this form, you agree to our privacy policy and
@@ -445,8 +485,11 @@ export default function ContactPopup() {
                 </p>
                 <Button
                   type="submit"
-                  className="btn-primary h-auto px-6 py-2.5 text-sm font-semibold rounded-full group flex gap-2 items-center"
-                  disabled={status.type === "loading"}
+                  className="btn-primary h-auto px-6 py-2.5 text-sm font-semibold rounded-full group flex gap-2 items-center disabled:opacity-50"
+                  disabled={
+                    status.type === "loading" ||
+                    (Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !turnstileToken)
+                  }
                 >
                   <span>
                     {status.type === "loading" ? "Sending..." : "Send Message"}
@@ -454,6 +497,7 @@ export default function ContactPopup() {
                   <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
+
 
               {status.type === "success" && (
                 <div className="p-4 rounded-xl bg-green-500/10 text-green-500 border border-green-500/20 text-center font-bold text-xs animate-in fade-in slide-in-from-bottom-2 duration-300 mt-2">
