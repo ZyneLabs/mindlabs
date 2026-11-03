@@ -32,6 +32,12 @@ const Turnstile = forwardRef<TurnstileRef, TurnstileProps>(
     const widgetIdRef = useRef<string | null>(null);
     const [token, setToken] = useState<string>('');
 
+    // Store callbacks in ref to prevent widget re-initialization loops on parent state changes
+    const callbacksRef = useRef({ onSuccess, onError, onExpire });
+    useEffect(() => {
+      callbacksRef.current = { onSuccess, onError, onExpire };
+    }, [onSuccess, onError, onExpire]);
+
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
     useImperativeHandle(ref, () => ({
@@ -72,15 +78,15 @@ const Turnstile = forwardRef<TurnstileRef, TurnstileProps>(
               action,
               callback: (newToken: string) => {
                 setToken(newToken);
-                onSuccess?.(newToken);
+                callbacksRef.current.onSuccess?.(newToken);
               },
               'error-callback': (err: unknown) => {
                 setToken('');
-                onError?.(err);
+                callbacksRef.current.onError?.(err);
               },
               'expired-callback': () => {
                 setToken('');
-                onExpire?.();
+                callbacksRef.current.onExpire?.();
               },
             });
             return true;
@@ -117,7 +123,7 @@ const Turnstile = forwardRef<TurnstileRef, TurnstileProps>(
           widgetIdRef.current = null;
         }
       };
-    }, [siteKey, theme, size, action, onSuccess, onError, onExpire]);
+    }, [siteKey, theme, size, action]);
 
     if (!siteKey) {
       if (process.env.NODE_ENV !== 'production') {
