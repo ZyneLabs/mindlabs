@@ -73,7 +73,7 @@ function SlideContent({ slide, active }: { slide: SlideData, active: boolean }) 
           "transition-all duration-700 delay-400 pb-6 sm:pb-8 lg:pb-0",
           active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         )}>
-          <Button asChild className="btn-primary h-auto group">
+          <Button asChild className="btn-primary h-auto group px-6 py-2.5 sm:px-7 sm:py-3 text-sm font-semibold rounded-full">
             <a href="#contact-section">
               {slide.button}
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />

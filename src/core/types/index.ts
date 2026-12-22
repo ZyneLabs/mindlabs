@@ -11,6 +11,19 @@ export interface Service {
   solutions?: string[];
   servicesTitle?: string;
   services?: string[];
+  industriesTitle?: string;
+  industries?: string[];
+  partner?: {
+    name: string;
+    badge?: string;
+    url?: string;
+    description?: string;
+  };
+  partnerCTA?: {
+    text: string;
+    buttonText: string;
+    url?: string;
+  };
 }
 
 export interface IndustryRiskRow { driver: string; why: string; }
@@ -63,12 +76,16 @@ export interface Partner {
   name: string;
   domain: string;
   logo?: string;
+  src?: string;
+  className?: string;
 }
 
 export interface Client {
   name: string;
   domain: string;
   logo?: string;
+  src?: string;
+  className?: string;
 }
 
 export interface StackedCard {
@@ -170,4 +187,28 @@ export interface SolutionsEcosystemItem {
   reverse: boolean;
 }
 
+export interface ContactFormData {
+  firstName?: string;
+  lastName?: string;
+  fullName?: string;
+  name?: string;
+  email: string;
+  phone?: string;
+  topic?: string;
+  subject?: string;
+  message: string;
+  source?: string;
+  submittedAt?: string;
+  turnstileToken?: string;
+  [key: string]: unknown;
+}
+
+export interface ContactSubmissionResponse {
+  success: boolean;
+  message?: string;
+  error?: string;
+  data?: unknown;
+}
+
+export * from './turnstile';
 

@@ -2,10 +2,15 @@
 
 import { Button, Input, Textarea, Label } from "@/components/ui";
 import { Phone, Mail, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { cn } from "@/core/lib/utils";
+import { submitContactForm } from "@/core/services";
+import { Turnstile } from "@/components/shared";
+import type { TurnstileRef } from "@/core/types";
 
 export default function ContactSection() {
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const turnstileRef = useRef<TurnstileRef>(null);
   const [status, setStatus] = useState<{
     type: "success" | "error" | "loading" | null;
     message: string;
@@ -13,22 +18,72 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
+    e.stopPropagation();
 
-    setStatus({
-      type: "loading",
-      message: "Sending your message...",
-    });
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
 
-    // Simulate a brief delay then show success
-    setTimeout(() => {
+      const firstName = String(formData.get("firstName") || "").trim();
+      const lastName = String(formData.get("lastName") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const topic = String(formData.get("topic") || "").trim();
+      const message = String(formData.get("message") || "").trim();
+      const tokenToSubmit =
+        turnstileToken ||
+        String(formData.get("cf-turnstile-response") || "").trim();
+
+      if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !tokenToSubmit) {
+        setStatus({
+          type: "error",
+          message: "Please complete the security verification challenge.",
+        });
+        return;
+      }
+
       setStatus({
-        type: "success",
-        message: "Thank you! Your message has been sent successfully.",
+        type: "loading",
+        message: "Sending your message...",
       });
-      form.reset();
-    }, 1500);
+
+      const res = await submitContactForm({
+        firstName,
+        lastName,
+        fullName: `${firstName} ${lastName}`.trim(),
+        email,
+        topic: topic || "General Inquiry",
+        message,
+        turnstileToken: tokenToSubmit,
+        source: "Contact Section",
+      });
+
+      if (res.success) {
+        setStatus({
+          type: "success",
+          message: res.message || "Thank you! Your message has been sent successfully.",
+        });
+        form.reset();
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
+      } else {
+        setStatus({
+          type: "error",
+          message: res.error || "Failed to send message. Please try again or reach out directly.",
+        });
+        turnstileRef.current?.reset();
+        setTurnstileToken("");
+      }
+    } catch (err) {
+      console.error("Contact section submission error:", err);
+      setStatus({
+        type: "error",
+        message: "An unexpected error occurred. Please try again.",
+      });
+      turnstileRef.current?.reset();
+      setTurnstileToken("");
+    }
   };
+
 
   return (
     <section
@@ -120,14 +175,14 @@ export default function ContactSection() {
 
           {/* Right Panel (Form) */}
           <div className="lg:w-3/5 p-10 lg:p-20 bg-card">
-            <form className="space-y-8" onSubmit={handleSubmit}>
+            <form action="#" method="POST" className="space-y-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                     First Name
                   </Label>
                   <Input
-                    name="vorname"
+                    name="firstName"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     required
                   />
@@ -137,7 +192,7 @@ export default function ContactSection() {
                     Last Name
                   </Label>
                   <Input
-                    name="nachname"
+                    name="lastName"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     placeholder="Doe"
                     required
@@ -152,7 +207,7 @@ export default function ContactSection() {
                   </Label>
                   <Input
                     type="email"
-                    name="mail"
+                    name="email"
                     className="bg-muted/50 border-border text-foreground rounded-2xl h-auto p-4 focus-visible:ring-brand-blue"
                     placeholder="john@company.com"
                     required
@@ -164,7 +219,7 @@ export default function ContactSection() {
                   </Label>
                   <div className="relative">
                     <select
-                      name="wie"
+                      name="topic"
                       className="w-full bg-muted/50 border border-border text-foreground p-4 rounded-2xl focus:outline-none focus:border-brand-blue transition-all appearance-none cursor-pointer"
                       required
                     >
@@ -185,11 +240,23 @@ export default function ContactSection() {
                   How can we help?
                 </Label>
                 <Textarea
-                  name="nachricht"
+                  name="message"
                   rows={4}
                   className="bg-muted/50 border-border text-foreground p-6 rounded-3xl focus-visible:ring-brand-blue resize-none"
                   placeholder="Tell us about your project..."
                   required
+                />
+              </div>
+
+              <div>
+                <Turnstile
+                  ref={turnstileRef}
+                  onSuccess={(tok) => setTurnstileToken(tok)}
+                  onError={() => setTurnstileToken("")}
+                  onExpire={() => setTurnstileToken("")}
+                  theme="dark"
+                  size="flexible"
+                  action="contact_section"
                 />
               </div>
 
@@ -200,13 +267,17 @@ export default function ContactSection() {
                 </p>
                 <Button
                   type="submit"
-                  className="btn-lime h-auto group disabled:opacity-50"
-                  disabled={status.type === "loading"}
+                  className="btn-primary h-auto group px-8 py-3.5 text-base font-semibold rounded-full disabled:opacity-50"
+                  disabled={
+                    status.type === "loading" ||
+                    (Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !turnstileToken)
+                  }
                 >
-                  {status.type === "loading" ? "Sending..." : "Send Message"}
-                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+                  <span>{status.type === "loading" ? "Sending..." : "Send Message"}</span>
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </div>
+
 
               {status.type && status.type !== "loading" && (
                 <div

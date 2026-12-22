@@ -1,92 +1,41 @@
 import React from 'react';
-import { HEALTHCARE_CONTENT } from '@/core/constants';
-import { Mail, MapPin, Globe, Phone, ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui';
 import Link from 'next/link';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui';
 
 export default function HealthcareCTA() {
-  const { cta } = HEALTHCARE_CONTENT;
-
   return (
-    <section className="py-24 lg:py-32 bg-transparent transition-colors duration-500">
-      <div className="mx-auto max-w-[1248px] px-5">
-        
-        <div className="bg-gradient-to-br from-brand-lime/10 via-muted to-brand-blue/5 rounded-[3rem] p-10 lg:p-20 relative overflow-hidden border border-border shadow-2xl reveal">
-          <div className="relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-            
-            {/* Contact Details */}
-            <div className="lg:col-span-6">
-              <span className="text-brand-lime font-bold tracking-widest uppercase text-xs mb-6 block">Get In Touch</span>
-              <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-8 font-serif">
-                {cta.title}
-              </h2>
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
-                {cta.subtitle}
-              </p>
-
-              <div className="flex flex-col gap-6">
-                <div className="flex gap-4 items-start">
-                  <MapPin className="w-5 h-5 text-brand-lime mt-1 flex-shrink-0" />
-                  <div>
-                    <span className="text-xs font-bold text-muted-foreground uppercase block mb-1">Office Address</span>
-                    <span className="text-sm font-medium text-foreground">{cta.address}</span>
-                  </div>
-                </div>
-                <div className="flex gap-4 items-start">
-                  <Globe className="w-5 h-5 text-brand-lime mt-1 flex-shrink-0" />
-                  <div>
-                    <span className="text-xs font-bold text-muted-foreground uppercase block mb-1">Website</span>
-                    <a href={`https://${cta.website}`} target="_blank" rel="noreferrer" className="text-sm font-medium text-foreground hover:text-brand-lime transition-colors">
-                      {cta.website}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex gap-4 items-start">
-                  <Phone className="w-5 h-5 text-brand-lime mt-1 flex-shrink-0" />
-                  <div>
-                    <span className="text-xs font-bold text-muted-foreground uppercase block mb-1">Call Us</span>
-                    <a href={`tel:${cta.phone.replace(/\s+/g, '')}`} className="text-sm font-medium text-foreground hover:text-brand-lime transition-colors">
-                      {cta.phone}
-                    </a>
-                  </div>
-                </div>
-              </div>
+    <section className="py-20 lg:py-28 px-5 bg-transparent transition-colors duration-500">
+      <div className="mx-auto max-w-[1248px]">
+        <div className="detail-cta-box bg-gradient-to-br from-brand-lime/15 via-muted to-brand-blue/10 rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden border border-border shadow-2xl">
+          <div className="relative z-10 text-center">
+            <span className="detail-cta-item text-brand-lime font-bold tracking-widest uppercase text-[11px] mb-5 block">Ready to Get Started?</span>
+            <h2 className="detail-cta-item text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4 font-serif leading-tight max-w-[760px] mx-auto">
+              Let&apos;s build your <span className="text-brand-lime">Healthcare</span> technology roadmap
+            </h2>
+            <p className="detail-cta-item text-sm sm:text-base text-muted-foreground mb-8 max-w-[580px] mx-auto leading-relaxed">
+              Our healthcare specialists are ready to conduct a tailored clinical mobility, infrastructure, and compliance assessment for your organisation.
+            </p>
+            <div className="detail-cta-item flex flex-wrap gap-3.5 justify-center items-center">
+              <Button asChild className="btn-primary h-auto px-5 py-2.5 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full group">
+                <Link href="/contact">
+                  <span>Talk to our Healthcare Team</span>
+                  <ArrowUpRight className="ml-1.5 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="btn-outline h-auto px-5 py-2.5 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full group">
+                <Link href="/industries">
+                  <span>View All Industries</span>
+                  <ArrowRight className="ml-1.5 w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
             </div>
-
-            {/* Steps / Process */}
-            <div className="lg:col-span-6 flex flex-col gap-8">
-              <h3 className="font-bold text-foreground text-sm tracking-wide uppercase mb-2">Our Engagement Process</h3>
-              <div className="flex flex-col gap-8 relative pl-6 border-l border-border">
-                {cta.steps.map((step, i) => (
-                  <div key={i} className="relative">
-                    {/* Bullet marker */}
-                    <div className="absolute -left-[35px] top-1.5 w-4.5 h-4.5 rounded-full bg-brand-lime flex items-center justify-center border-4 border-muted">
-                      <span className="w-1.5 h-1.5 rounded-full bg-background"></span>
-                    </div>
-                    <span className="text-[10px] font-bold text-brand-lime uppercase tracking-widest block mb-2">Step {step.number}</span>
-                    <h4 className="text-lg font-bold text-foreground mb-2 leading-snug">{step.title}</h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{step.description}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8">
-                <Button asChild className="btn-primary text-base h-auto px-10 py-5 rounded-full group">
-                  <Link href="/contact">
-                    Talk to our Healthcare Team
-                    <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-
           </div>
 
-          {/* Background decorative blobs */}
-          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-lime opacity-10 rounded-full blur-3xl"></div>
-          <div className="absolute -top-20 -left-20 w-60 h-60 bg-brand-blue opacity-5 rounded-full blur-3xl"></div>
+          {/* Decorative ambient glowing orbs */}
+          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-lime opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -top-20 -left-20 w-60 h-60 bg-brand-blue opacity-5 rounded-full blur-3xl pointer-events-none"></div>
         </div>
-
       </div>
     </section>
   );

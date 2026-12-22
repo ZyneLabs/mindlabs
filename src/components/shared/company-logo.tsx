@@ -4,16 +4,38 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/core/lib/utils';
 
 export interface CompanyLogoProps {
-  domain: string;
+  domain?: string;
   name: string;
   className?: string;
   alt?: string;
   src?: string;
 }
 
+const DOMAIN_LOGO_MAP: Record<string, string> = {
+  'fortinet.com': '/logos-to-change/fortinet.svg',
+  'sentinelone.com': '/logos-to-change/sentinelone.png',
+  'watchguard.com': '/logos-to-change/WatchGuard.webp',
+  'trendmicro.com': '/logos-to-change/Trend_Micro.jpg',
+  'zerofox.com': '/logos-to-change/zerofox.png',
+  'blusapphire.com': '/logos-to-change/BluSapphire.webp',
+  'veeam.com': '/logos-to-change/Veeam.jpg',
+  'tp-link.com': '/logos-to-change/TPLINk.png',
+  'asus.com': '/logos-to-change/asus.jpg',
+  'zebra.com': '/logos-to-change/zebratechnologies.webp',
+  'crestron.com': '/logos-to-change/crestron.jpg',
+  'shure.com': '/logos-to-change/shure.png',
+  'microsoft.com': '/logos-to-change/microsoft.jpg',
+  'anthropic.com': '/logos-to-change/anthropic.webp',
+  'dwtc.com': '/logos-to-change/dwtc.jpg',
+  'dubai.ae': '/logos-to-change/dubai.jpg',
+  'sharjahmuseums.ae': '/logos-to-change/sharjah-museums.png',
+  'arada.com': '/logos-to-change/arada.jpg',
+  'kitopi.com': '/logos-to-change/kitopi.png',
+  'brandsforless.ae': '/logos-to-change/brandsforless.ae.png',
+};
 
 export default function CompanyLogo({
-  domain,
+  domain = '',
   name,
   className,
   alt,
@@ -25,11 +47,11 @@ export default function CompanyLogo({
   const getGradientClass = (companyName: string) => {
     const hash = companyName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
     const gradients = [
-      'from-brand-blue/10 to-brand-blue/20 text-brand-blue border-brand-blue/15 dark:from-brand-blue/20 dark:to-brand-blue/30',
-      'from-brand-lime/10 to-brand-lime/20 text-brand-lime border-brand-lime/15 dark:from-brand-lime/20 dark:to-brand-lime/30',
-      'from-blue-500/10 to-indigo-600/20 text-indigo-400 border-indigo-500/15 dark:from-blue-500/20 dark:to-indigo-600/30',
-      'from-emerald-500/10 to-teal-500/20 text-emerald-400 border-emerald-500/15 dark:from-emerald-500/20 dark:to-teal-500/30',
-      'from-purple-500/10 to-pink-500/20 text-purple-400 border-purple-500/15 dark:from-purple-500/20 dark:to-pink-500/30',
+      'from-brand-blue/20 to-brand-blue/30 text-brand-blue border-brand-blue/20',
+      'from-brand-lime/20 to-brand-lime/30 text-brand-lime border-brand-lime/20',
+      'from-blue-500/20 to-indigo-600/30 text-indigo-400 border-indigo-500/20',
+      'from-emerald-500/20 to-teal-500/30 text-emerald-400 border-emerald-500/20',
+      'from-purple-500/20 to-pink-500/30 text-purple-400 border-purple-500/20',
     ];
     return gradients[hash % gradients.length];
   };
@@ -59,12 +81,12 @@ export default function CompanyLogo({
     );
   }
 
-  // Load the pre-downloaded PNG logo served directly from the public folder
-  const logoUrl = `/logos/${domain}.png`;
+  // Load priority: explicit src -> mapped logo from logos-to-change -> fallback /logos/${domain}.png
+  const logoUrl = src || DOMAIN_LOGO_MAP[domain] || (domain ? `/logos/${domain}.png` : '');
 
   return (
     <img
-      src={src||logoUrl}
+      src={logoUrl}
       alt={alt || `${name} Logo`}
       onError={() => setHasError(true)}
       loading="lazy"

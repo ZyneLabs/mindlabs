@@ -271,6 +271,67 @@ export const SERVICES: Service[] = [
       "Enterprise Workflow Integration",
       "Custom Automation Frameworks"
     ]
+  },
+  {
+    slug: "data-analytics",
+    title: "Data Analytics & Competitive Intelligence",
+    description: "Turn live web data into competitive advantage, with intelligence built for scale.",
+    icon: "TrendingUp",
+    features: [
+      "Competitor Price Monitoring & Pricing Intelligence",
+      "Product Catalog & Assortment Intelligence",
+      "Marketplace & Digital Shelf Analytics",
+      "Reviews, Ratings & Sentiment Data",
+      "Dedicated Scraping APIs for Leading Websites",
+      "Real-Time & Ready-to-Use Datasets",
+      "Global Proxy Infrastructure",
+      "Market Trend & Demand Analysis",
+      "Structured Data Feeds for AI & Analytics Pipelines"
+    ],
+    image: "/images/Syphoon_Fintech_Analytics_Dashboard.png",
+    detailedContent: "Markets move daily, and decisions based on last month's report arrive too late. Through our partner Syphoon, we give organizations a direct line to real-time web data: pricing, products, availability, reviews and market signals, collected at scale and delivered as structured, ready-to-use intelligence. Syphoon is a web data infrastructure company. It runs dedicated scraping APIs, live datasets and a global proxy network, so the data behind your decisions is accurate, current and under your control. Our focus is to help you see your market clearly, respond faster and build decisions on evidence.",
+    footerText: "Our focus is to give businesses live, reliable market visibility, so every pricing, product and growth decision is made with confidence.",
+    industriesTitle: "Industries Served",
+    industries: [
+      "eCommerce & Retail",
+      "Travel & Hospitality",
+      "Real Estate",
+      "FoodTech",
+      "Industrial & MRO",
+      "Consumer Brands"
+    ],
+    solutionsTitle: "Solutions",
+    solutions: [
+      "Competitor Price Monitoring & Pricing Intelligence",
+      "Product Catalog & Assortment Intelligence",
+      "Marketplace & Digital Shelf Analytics",
+      "Reviews, Ratings & Sentiment Data",
+      "Dedicated Scraping APIs for Leading Websites",
+      "Real-Time & Ready-to-Use Datasets",
+      "Global Proxy Infrastructure",
+      "Market Trend & Demand Analysis",
+      "Structured Data Feeds for AI & Analytics Pipelines"
+    ],
+    servicesTitle: "Services",
+    services: [
+      "Custom Data Extraction & API Development",
+      "Data Cleaning, Structuring & Quality Assurance",
+      "Integration with Data Warehouses, BI Tools & Internal Systems",
+      "Dashboards, Reporting & Competitive Benchmarking",
+      "Responsible Data Sourcing & Compliance Guidance",
+      "Continuous Monitoring, Maintenance & Support"
+    ],
+    partner: {
+      name: "Syphoon",
+      badge: "Powered by Syphoon",
+      url: "https://syphoon.com",
+      description: "Syphoon is a web data infrastructure company running dedicated scraping APIs, live datasets and a global proxy network."
+    },
+    partnerCTA: {
+      text: "Need web data, real-time datasets or competitive intelligence? Talk to our partner Syphoon.",
+      buttonText: "Explore Syphoon",
+      url: "https://syphoon.com"
+    }
   }
 ];
 
@@ -422,6 +483,153 @@ export const INDUSTRIES: Industry[] = [
     ctaText: "Let's discuss a tailored assessment for your institution."
   },
   {
+    slug: "corporate-government",
+    title: "Corporate & Government",
+    description: "Secure, compliant, and connected technology for enterprises and public-sector organizations.",
+    image: "/images/corporate-government.png",
+    details: "Secure, compliant, and connected technology for enterprises and public-sector organizations.",
+    icon: "Building2",
+    features: [
+      "Multi-Site SD-WAN & Network Fabric",
+      "UAE IA & ISO 27001 Compliance",
+      "Zero Trust & Identity (IAM / PAM)",
+      "High-Availability Data Centre & Cloud",
+      "24x7x365 SOC & SIEM Monitoring",
+      "Workplace & Command-Centre AV",
+      "VAPT & Cyber Resilience",
+      "Backup & Ransomware Recovery"
+    ],
+    tagline: "Secure, compliant, and connected technology for enterprises and public-sector organizations",
+    badges: [
+      "Compliance-Aligned — Controls mapped to UAE and sector frameworks",
+      "Zero-Trust Ready — Identity-first architecture for sensitive environments",
+      "24x7x365 SOC — Continuous coverage for mission-critical services"
+    ],
+    aboutText: [
+      "MindLabs Technologies designs and delivers secure, scalable, and high-performance IT ecosystems purpose-built for the demands of corporate enterprises and government entities. Since 2017, we have partnered with organizations across the UAE to modernize digital operations, protect sensitive information, and keep critical services running without interruption.",
+      "Our expertise spans enterprise networking, cybersecurity, cloud and data centre infrastructure, identity and access management, security operations, audio-visual and collaboration technology, AI and automation, and fully managed IT services. Every solution is engineered to support regulatory compliance, strengthen cyber resilience, enable secure hybrid working, and deliver the reliability that corporate and public-sector operations require."
+    ],
+    whatWeBring: [
+      "Experience deploying secure, multi-site networks and infrastructure for large enterprises and public-sector entities",
+      "Security architectures aligned to UAE national and emirate-level information security requirements and ISO 27001",
+      "OEM-certified engineers across networking, security, data centre, collaboration, and end-user computing",
+      "Managed security services built around audit readiness, data protection, and incident response",
+      "Experience supporting hybrid workforces, multiple offices, and citizen- or customer-facing digital services"
+    ],
+    whyNeedTitle: "Why Corporate & Government Needs a Specialised Technology Partner",
+    whyNeedIntro: "Corporate and government organizations combine high-value data, strict governance, and very low tolerance for service disruption:",
+    riskTable: [
+      { driver: "Targeted & persistent threats", why: "Government entities and large enterprises are frequent targets of sophisticated, targeted attacks aimed at sensitive data and critical services." },
+      { driver: "Heavy regulatory obligation", why: "UAE IA standards, emirate-level information security regulations, data-protection law, and ISO 27001 require documented, audited controls." },
+      { driver: "Citizen & customer data protection", why: "Personal, financial, and confidential records demand strong access control, encryption, and data-loss prevention." },
+      { driver: "Hybrid & distributed workforce", why: "Remote staff, multiple offices, and mobile devices expand the perimeter and complicate consistent policy enforcement." },
+      { driver: "Always-available services", why: "Public e-services, internal platforms, and communications must stay available; outages carry operational and reputational cost." },
+      { driver: "Legacy systems & modernization", why: "Older applications and infrastructure are harder to secure and must be modernized without disrupting operations." },
+      { driver: "Vendor & supply-chain exposure", why: "Outsourced services, contractors, and third-party integrations introduce risk outside direct organizational control." }
+    ],
+    solutionsIntro: "Our recommended stack, with representative best-fit OEM brands per category:",
+    solutionsTable: [
+      { category: "Core Networking (LAN/WAN/SD-WAN)", useCase: "Resilient, segmented connectivity across HQ, branches, and service centres", brands: "Cisco, Fortinet, Aruba (HPE)" },
+      { category: "Data Centre & Compute", useCase: "High-availability hosting for ERP, e-services, and mission-critical applications", brands: "Dell Technologies, HPE, Lenovo" },
+      { category: "Storage & Backup/DR", useCase: "Protected, auditable data retention with tested recovery", brands: "Dell EMC, NetApp, Veeam, Commvault" },
+      { category: "Virtualization & Private/Hybrid Cloud", useCase: "Compliant hosting for sensitive workloads, with data-residency controls where required", brands: "VMware (Broadcom), Microsoft Azure, AWS" },
+      { category: "Workplace & End-User Computing", useCase: "Standardised, centrally managed devices for office and remote staff", brands: "Dell, HP, Lenovo, Apple, Microsoft" },
+      { category: "Audio Visual & Collaboration", useCase: "Boardrooms, command centres, conference rooms, and secure video collaboration", brands: "Crestron, Logitech, Poly, Microsoft Teams, Cisco Webex" },
+      { category: "Network Security (Firewall/NGFW)", useCase: "Perimeter protection and segmentation for sensitive networks and public-facing services", brands: "Fortinet, Palo Alto Networks, SonicWall, Sophos" },
+      { category: "Identity & Access (IAM/PAM)", useCase: "Zero-trust access control for staff, contractors, and privileged administrators", brands: "CyberArk, Okta, Microsoft Entra ID, BeyondTrust" },
+      { category: "Endpoint & Email Security", useCase: "Protection against phishing, ransomware, and targeted attacks", brands: "CrowdStrike, SentinelOne, Microsoft Defender, Proofpoint" },
+      { category: "AI & Automation", useCase: "Workflow automation, intelligent document processing, and AI-assisted service desks", brands: "Microsoft, OpenAI, Anthropic, UiPath" }
+    ],
+    infraIntro: "Corporate and government infrastructure must deliver strong compliance evidence, consistent security across sites, and high availability for essential services. Our recommended approach:",
+    infraSections: [
+      {
+        title: "1. Secure Multi-Site Network Fabric",
+        items: [
+          "Redundant SD-WAN connectivity between HQ, branches, and data centres — Cisco / Fortinet SD-WAN",
+          "Network segmentation separating sensitive systems, public-facing services, guest access, and IoT/building systems",
+          "Secure Wi-Fi and network access control across offices and service centres"
+        ]
+      },
+      {
+        title: "2. Data Centre, Cloud & Compute",
+        items: [
+          "High-availability data centre design for ERP, e-services, and core applications with defined RPO/RTO targets",
+          "Private or hybrid cloud for regulated workloads, with data-residency controls where mandated",
+          "Phased modernization of legacy infrastructure to limit operational disruption"
+        ]
+      },
+      {
+        title: "3. Workplace & Collaboration Technology",
+        items: [
+          "Standardised, centrally managed endpoints with mobile device management for hybrid workforces",
+          "Boardroom, meeting-room, and command-centre AV with secure, integrated collaboration platforms"
+        ]
+      },
+      {
+        title: "4. Business Continuity & Disaster Recovery",
+        items: [
+          "Tested DR/BCP programme for critical systems and citizen- or customer-facing services",
+          "Geo-redundant backup with immutable copies to support recovery from ransomware"
+        ]
+      }
+    ],
+    managedSecurityIntro: "The combination of regulatory scrutiny, sensitive data, and targeted threats makes a comprehensive, audit-ready managed security model essential. Our recommended prioritisation:",
+    managedSecurityTable: [
+      { service: "SOC (Security Operations Centre)", priority: "Critical", why: "24/7 monitoring across networks, endpoints, and public-facing services, with structured incident response and reporting." },
+      { service: "SIEM", priority: "Critical", why: "Centralised log correlation to detect intrusion patterns and support audit and investigation requirements." },
+      { service: "IAM (Identity & Access Management)", priority: "Critical", why: "Enforces least-privilege, zero-trust access across staff, contractors, and partners." },
+      { service: "PAM (Privileged Access Management)", priority: "Critical", why: "Controls and records administrative access to critical systems, a key control against both external attack and insider misuse." },
+      { service: "Email & Anti-Phishing Protection", priority: "High", why: "Phishing and impersonation remain leading entry points for attacks on enterprises and government bodies." },
+      { service: "VAPT (Vulnerability Assessment & Penetration Testing)", priority: "High", why: "Regular testing of applications, networks, and e-services, often required for compliance and audits." },
+      { service: "WAF (Web Application Firewall)", priority: "High", why: "Protects public portals, e-services, and APIs from web-based attacks." },
+      { service: "DLP (Data Loss Prevention)", priority: "High", why: "Protects confidential, personal, and classified information from accidental or malicious exfiltration." },
+      { service: "NAC (Network Access Control)", priority: "High", why: "Controls which devices can connect across offices, branches, and shared facilities." },
+      { service: "Backup & Ransomware Recovery Readiness", priority: "Critical", why: "Tested, immutable backups to restore critical services quickly after an incident." },
+      { service: "DDoS Protection", priority: "Medium", why: "Keeps public-facing services available during volumetric attacks." }
+    ],
+    approachIntro: "Given the regulatory and threat profile of corporate and government environments, we recommend a phased programme that establishes compliance and identity controls first, then moves into continuous managed operations:",
+    approach: [
+      {
+        phase: "Phase 1 (0–3 months) — Compliance Baseline & Quick Wins",
+        items: [
+          "Gap assessment against applicable UAE and emirate-level security standards and ISO 27001",
+          "Baseline VAPT across public-facing and internal critical systems",
+          "Deploy or validate backup and recovery, plus email security and anti-phishing protection"
+        ]
+      },
+      {
+        phase: "Phase 2 (3–6 months) — Identity & Network Hardening",
+        items: [
+          "Implement IAM with zero-trust policies across staff, contractors, and third-party access",
+          "Deploy PAM for all administrative access to critical systems",
+          "Roll out NAC and network segmentation across offices and branches"
+        ]
+      },
+      {
+        phase: "Phase 3 (6–12 months) — Managed Operations & Continuous Assurance",
+        items: [
+          "Transition to 24/7 managed SOC with compliance-aligned detection use cases",
+          "Establish a recurring VAPT cycle aligned to audit and regulatory calendars",
+          "Introduce DLP and extend automation to reduce manual effort and human error"
+        ]
+      }
+    ],
+    suggestions: [
+      "Map every security investment to a named requirement: Linking controls explicitly to the applicable standard speeds up both budget approval and audit outcomes.",
+      "Prioritise identity and privileged access: Compromised or misused credentials are the common thread in the most damaging incidents.",
+      "Secure the hybrid workforce by default: Apply the same policy and monitoring to remote users and branch offices as to headquarters.",
+      "Modernize legacy systems in phases: Protect them with segmentation and monitoring while migration is planned, rather than waiting for a full replacement.",
+      "Hold vendors to the same standard: Run contractors and third-party integrations through the same access-governance and security review as internal systems."
+    ],
+    whyPartner: [
+      "A single accountable partner across hardware, networking, infrastructure, collaboration, and managed security",
+      "OEM-certified engineering teams with experience delivering for enterprise and public-sector clients",
+      "24x7x365 SOC with structured incident response and reporting practices",
+      "Flexible commercial models: project-based deployment, managed services, or co-managed arrangements"
+    ],
+    ctaText: "Let's discuss a tailored compliance and security assessment for your organization."
+  },
+  {
     slug: "healthcare",
     title: "Healthcare",
     description: "Secure, compliant, and always-on technology foundations for the UAE's healthcare sector.",
@@ -434,7 +642,8 @@ export const INDUSTRIES: Industry[] = [
       "24x7 SOC",
       "Cloud & BC",
       "Managed Services"
-    ]
+    ],
+    ctaText: "Our healthcare specialists are ready to conduct a tailored clinical mobility, infrastructure, and compliance assessment for your organisation."
   },
   {
     slug: "bfsi",
@@ -872,7 +1081,6 @@ export const INDUSTRIES: Industry[] = [
   }
 ];
 
-
 export const WHY_CHOOSE_US = [
   {
     title: 'Strategic Expertise',
@@ -975,73 +1183,78 @@ export const HOW_WE_WORK: import('../types').StackedCard[] = [
 
 export const PARTNERS: import('../types').Partner[] = [
   // Cybersecurity
-  { id: 1, name: 'Fortinet', domain: 'fortinet.com' },
-  { id: 2, name: 'SonicWall', domain: 'sonicwall.com' },
-  { id: 3, name: 'ESET', domain: 'eset.com' },
-  { id: 4, name: 'SentinelOne', domain: 'sentinelone.com' },
-  { id: 5, name: 'WatchGuard', domain: 'watchguard.com' },
-  { id: 6, name: 'Trend Micro', domain: 'trendmicro.com' },
-  { id: 7, name: 'Sophos', domain: 'sophos.com' },
-  { id: 8, name: 'ZeroFOX', domain: 'zerofox.com' },
-  { id: 9, name: 'Cloudmon', domain: 'cloudmon' },
-  { id: 10, name: 'BluSapphire', domain: 'blusapphire.com' },
+  { id: 1, name: 'Fortinet', domain: 'fortinet.com', src: '/logos-to-change/fortinet.svg' },
+  { id: 2, name: 'SonicWall', domain: 'sonicwall.com', src: '/logos/sonicwall.com.png' },
+  { id: 3, name: 'ESET', domain: 'eset.com', src: '/logos/eset.com.png' },
+  { id: 4, name: 'SentinelOne', domain: 'sentinelone.com', src: '/logos-to-change/sentinelone.png' },
+  { id: 5, name: 'WatchGuard', domain: 'watchguard.com', src: '/logos-to-change/WatchGuard.webp' },
+  { id: 6, name: 'Trend Micro', domain: 'trendmicro.com', src: '/logos-to-change/Trend_Micro.jpg' },
+  { id: 7, name: 'Sophos', domain: 'sophos.com', src: '/logos/sophos.com.png' },
+  { id: 8, name: 'ZeroFOX', domain: 'zerofox.com', src: '/logos-to-change/zerofox.png' },
+  { id: 9, name: 'Cloudmon', domain: 'cloudmon', src: '/logos/cloudmon.png' },
+  { id: 10, name: 'BluSapphire', domain: 'blusapphire.com', src: '/logos-to-change/BluSapphire.webp' },
 
-  // Infrastructure
-  { id: 11, name: 'Huawei', domain: 'huawei.com' },
-  { id: 12, name: 'Dell Technologies', domain: 'dell.com' },
-  { id: 13, name: 'HP', domain: 'hp.com' },
-  { id: 14, name: 'Lenovo', domain: 'lenovo.com' },
-  { id: 15, name: 'Citrix', domain: 'citrix.com' },
-  { id: 16, name: 'Veeam', domain: 'veeam.com' },
-  { id: 17, name: 'Sangfor', domain: 'sangfor.com' },
-
-  // Networking
-  { id: 18, name: 'Cisco', domain: 'cisco.com' },
-  { id: 19, name: 'TP-Link', domain: 'tp-link.com' },
+  // Infrastructure & Networking
+  { id: 11, name: 'Huawei', domain: 'huawei.com', src: '/logos/huawei.com.png' },
+  { id: 12, name: 'Dell Technologies', domain: 'dell.com', src: '/logos/dell.com.png' },
+  { id: 13, name: 'HP', domain: 'hp.com', src: '/logos/hp.com.png' },
+  { id: 14, name: 'Lenovo', domain: 'lenovo.com', src: '/logos/lenovo.com.png' },
+  { id: 15, name: 'Citrix', domain: 'citrix.com', src: '/logos/citrix.com.png' },
+  { id: 16, name: 'Veeam', domain: 'veeam.com', src: '/logos-to-change/Veeam.jpg' },
+  { id: 17, name: 'Sangfor', domain: 'sangfor.com', src: '/logos/sangfor.com.png' },
+  { id: 18, name: 'Cisco', domain: 'cisco.com', src: '/logos/cisco.com.png' },
+  { id: 19, name: 'TP-Link', domain: 'tp-link.com', src: '/logos-to-change/TPLINk.png' },
+  { id: 20, name: 'Panduit', domain: 'panduit.com', src: '/logos/panduit.png' },
+  { id: 21, name: 'Extell Systems', domain: 'extellsystems.com', src: '/logos/extell.jpg' },
 
   // Hardware & End User Computing
-  { id: 20, name: 'ASUS', domain: 'asus.com' },
-  { id: 21, name: 'Acer', domain: 'acer.com' },
-  { id: 22, name: 'Samsung', domain: 'samsung.com' },
-  { id: 23, name: 'LG', domain: 'lg.com' },
-  { id: 24, name: 'Epson', domain: 'epson.com' },
-  { id: 25, name: 'Zebra', domain: 'zebra.com' },
-  { id: 26, name: 'SUNMI', domain: 'sunmi.com' },
+  { id: 22, name: 'Apple', domain: 'apple.com', src: '/logos/apple.png' },
+  { id: 23, name: 'MSI', domain: 'msi.com', src: '/logos/msi-logo.png' },
+  { id: 24, name: 'ASUS', domain: 'asus.com', src: '/logos-to-change/asus.jpg' },
+  { id: 25, name: 'Acer', domain: 'acer.com', src: '/logos/acer.com.png' },
+  { id: 26, name: 'Samsung', domain: 'samsung.com', src: '/logos/samsung.com.png' },
+  { id: 27, name: 'LG', domain: 'lg.com', src: '/logos/lg.com.png' },
+  { id: 28, name: 'Epson', domain: 'epson.com', src: '/logos/epson.com.png' },
+  { id: 29, name: 'Zebra', domain: 'zebra.com', src: '/logos-to-change/zebratechnologies.webp' },
+  { id: 30, name: 'SUNMI', domain: 'sunmi.com', src: '/logos/sunmi.com.png' },
 
   // ELV, Collaboration & Audio Visual
-  { id: 27, name: 'Crestron', domain: 'crestron.com' },
-  { id: 28, name: 'Extron', domain: 'extron.com' },
-  { id: 29, name: 'Shure', domain: 'shure.com' },
-  { id: 30, name: 'Bose', domain: 'bose.com' },
-  { id: 31, name: 'Fohhn', domain: 'fohhn' },
-  { id: 32, name: 'ClearOne', domain: 'clearone.com' },
-  { id: 33, name: 'Yealink', domain: 'yealink.com' },
-  { id: 34, name: 'Logitech', domain: 'logitech.com' },
-  { id: 35, name: 'ZKTeco', domain: 'zkteco.com' },
-  { id: 36, name: 'Hikvision', domain: 'hikvision.com' },
+  { id: 31, name: 'BenQ', domain: 'benq.com', src: '/logos/benq.png' },
+  { id: 32, name: 'Clevertouch', domain: 'clevertouch.com', src: '/logos/clevertouch.png' },
+  { id: 33, name: 'PeopleLink', domain: 'peoplelinkvc.com', src: '/logos/peoplelink.png' },
+  { id: 34, name: 'Crestron', domain: 'crestron.com', src: '/logos-to-change/crestron.jpg' },
+  { id: 35, name: 'Extron', domain: 'extron.com', src: '/logos/extron.com.png' },
+  { id: 36, name: 'Shure', domain: 'shure.com', src: '/logos-to-change/shure.png' },
+  { id: 37, name: 'Bose', domain: 'bose.com', src: '/logos/bose.com.png' },
+  { id: 38, name: 'Fohhn', domain: 'fohhn', src: '/logos/fohhn.png' },
+  { id: 39, name: 'ClearOne', domain: 'clearone.com', src: '/logos/clearone.com.png' },
+  { id: 40, name: 'Yealink', domain: 'yealink.com', src: '/logos/yealink.com.png' },
+  { id: 41, name: 'Logitech', domain: 'logitech.com', src: '/logos/logitech.com.png' },
+  { id: 42, name: 'ZKTeco', domain: 'zkteco.com', src: '/logos/zkteco.com.png' },
+  { id: 43, name: 'Hikvision', domain: 'hikvision.com', src: '/logos/hikvision.com.png' },
 
   // AI & Automation
-  { id: 37, name: 'Microsoft', domain: 'microsoft.com' },
-  { id: 38, name: 'Google', domain: 'google.com' },
-  { id: 39, name: 'Anthropic', domain: 'anthropic.com' },
+  { id: 44, name: 'Microsoft', domain: 'microsoft.com', src: '/logos-to-change/microsoft.jpg' },
+  { id: 45, name: 'Anthropic', domain: 'anthropic.com', src: '/logos-to-change/anthropic.webp' },
 
-  // Healthcare
-  { id: 40, name: 'apar', domain: 'apar' },
 ];
 
 export const CLIENTS: import('../types').Client[] = [
-  { name: 'Dubai World Trade Centre', domain: 'dwtc.com' },
-  { name: 'Government of Dubai', domain: 'dubai.ae' },
-  { name: 'RTA (Roads and Transport Authority)', domain: 'rta.ae' },
-  { name: 'Sharjah Museums Authority', domain: 'sharjahmuseums.ae' },
-  { name: 'Danube Group', domain: 'aldanube.com' },
-  { name: 'Arada', domain: 'arada.com' },
-  { name: 'Kitopi', domain: 'kitopi.com' },
-  { name: 'American-Kuwait Food Co.', domain: 'americana-group.com' },
-  { name: 'Thumbay Hospital', domain: 'thumbayhospital.com' },
-  { name: 'Brands For Less', domain: 'brandsforless.ae' },
+  { name: 'Dubai World Trade Centre', domain: 'dwtc.com', src: '/logos-to-change/dwtc.jpg' },
+  { name: 'Government of Dubai', domain: 'dubai.ae', src: '/logos-to-change/dubai.jpg' },
+  { name: 'RTA (Roads and Transport Authority)', domain: 'rta.ae', src: '/logos/rta.ae.png' },
+  { name: 'Sharjah Museums Authority', domain: 'sharjahmuseums.ae', src: '/logos-to-change/sharjah-museums.png' },
+  { name: 'Innovo Build LLC', domain: 'innovogroup.com', src: '/logos/innovo-build-llc.png' },
+  { name: 'Danube Group', domain: 'aldanube.com', src: '/logos/aldanube.com.png' },
+  { name: 'Arada', domain: 'arada.com', src: '/logos-to-change/arada.jpg' },
+  { name: 'Kitopi', domain: 'kitopi.com', src: '/logos-to-change/kitopi.png' },
+  { name: 'American-Kuwait Food Co.', domain: 'americana-group.com', src: '/logos/americana-group.com.png' },
+  { name: 'Thumbay Hospital', domain: 'thumbayhospital.com', src: '/logos/thumbayhospital.com.png' },
+  { name: 'Brands For Less', domain: 'brandsforless.ae', src: '/logos-to-change/brandsforless.ae.png' },
+  { name: 'North London Collegiate School Dubai', domain: 'nlcsdubai.ae', src: '/logos/north-london-collegiate-school-dubai.png' },
 ];
 export const EDUCATION_CLIENTS = [
+  { src: '/logos/north-london-collegiate-school-dubai.png', name: 'North London Collegiate School Dubai' },
   { src: '/logos/ajman uni.png', name: 'Ajman University' },
   { src: '/logos/athena edy.png', name: 'Athena EDY' },
   { src: '/logos/elizabeth school.png', name: 'Elizabeth School' },
@@ -1051,9 +1264,9 @@ export const EDUCATION_CLIENTS = [
   { src: '/logos/symbiosis-logo.png', name: 'Symbiosis' },
   { src: '/logos/UD.png', name: 'University of Dubai' },
   { src: '/logos/UOWD.webp', name: 'University of Wollongong Dubai' },
-  { src: '/logos/habitat-schools.png',name:'Habitat Schools'},
-  { src: '/logos/taaleem.png',name:'Taaleem'},
-  { src: '/logos/new-indian-model-school.png',name:'New Indian Model School'},  
+  { src: '/logos/habitat-schools.png', name: 'Habitat Schools' },
+  { src: '/logos/taaleem.png', name: 'Taaleem' },
+  { src: '/logos-to-change/new-indian-model-school.png', name: 'New Indian Model School' },  
 ];
 
 

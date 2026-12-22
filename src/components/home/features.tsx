@@ -69,9 +69,7 @@ const FeatureCard = ({
 
 export default function Features() {
   const containerRef = useRef<HTMLElement>(null);
-  const educationIndustry = INDUSTRIES.find((ind) => ind.slug === "education");
-  const otherIndustries = INDUSTRIES.filter((ind) => ind.slug !== "education");
-  const orderedIndustries = educationIndustry ? [educationIndustry, ...otherIndustries] : INDUSTRIES;
+  const orderedIndustries = INDUSTRIES;
 
   useGsap(() => {
     if (!containerRef.current) return;
@@ -103,7 +101,7 @@ export default function Features() {
           y: 0,
           opacity: 1,
           duration: 0.8,
-          delay: (i % 3) * 0.1,
+          delay: (i % 2) * 0.1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: card,
@@ -144,17 +142,14 @@ export default function Features() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {orderedIndustries.map((industry, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {orderedIndustries.map((industry) => (
             <FeatureCard
               key={industry.slug}
               title={industry.title}
               description={industry.description}
               image={industry.image}
               slug={industry.slug}
-              className={cn(
-                index === 0 && "lg:col-span-2"
-              )}
             />
           ))}
         </div>

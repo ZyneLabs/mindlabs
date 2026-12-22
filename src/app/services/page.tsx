@@ -53,8 +53,8 @@ export default function ServicesListPage() {
         <div className="mx-auto max-w-[1248px] px-5 relative z-10">
           <ServiceHero />
 
-          {/* Services Grid - Bento Layout with ScrollTrigger fadeInUp per Card */}
-          <div className="grid md:grid-cols-3 lg:grid-cols-12 gap-8">
+          {/* Services Grid - 2 cards, 3 cards, 2 cards layout */}
+          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-8">
             {coreServices.map((service, index) => (
               <ServiceCard key={service.slug} service={service} index={index} />
             ))}

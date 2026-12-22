@@ -56,8 +56,8 @@ export default function HealthcareDetails() {
                   <div className="flex flex-col gap-4">
                     {section.items.map((item, i) => (
                       <div key={i} className="flex gap-4 items-start">
-                        <div className="w-7 h-7 rounded-lg bg-brand-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-lime/20 transition-colors">
-                          <Check className="w-3.5 h-3.5 text-brand-lime" />
+                        <div className="w-6 h-6 rounded-lg bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm group-hover:bg-brand-lime/20 group-hover:border-brand-lime/40 transition-colors">
+                          <Check className="w-3.5 h-3.5 text-brand-lime" strokeWidth={2.5} />
                         </div>
                         <span className="text-sm text-foreground/80 leading-snug">{item}</span>
                       </div>

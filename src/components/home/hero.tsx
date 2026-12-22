@@ -24,6 +24,20 @@ const INDUSTRIES = [
     ),
   },
   {
+    id: 'corporate-government',
+    label: 'Corporate & Govt',
+    slug: 'corporate-government',
+    color: '#a78bfa',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+        <path d="M3 21h18" />
+        <path d="M9 21V7l7-4v18" />
+        <path d="M3 7l6-4" />
+        <path d="M13 21V11h4v10" />
+      </svg>
+    ),
+  },
+  {
     id: 'healthcare',
     label: 'Healthcare',
     slug: 'healthcare',
@@ -77,8 +91,8 @@ const INDUSTRIES = [
 // ─── Orbit Ring Config ────────────────────────────────────────────────────────
 
 const RINGS = [
-  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2] },      // inner: Healthcare, BFSI
-  { radius: 220, duration: 32, clockwise: false, nodes: [0, 3, 4] },   // outer: Education, Oil&Gas, Aviation
+  { radius: 110, duration: 18, clockwise: true,  nodes: [1, 2, 3] },      // inner: Corporate & Govt, Healthcare, BFSI
+  { radius: 220, duration: 32, clockwise: false, nodes: [0, 4, 5] },   // outer: Education, Oil&Gas, Aviation
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -187,7 +201,7 @@ export default function Hero() {
 
           {/* ── LEFT: Text ─────────────────────────────────────── */}
           <div>
-            <div className="hero-enter inline-flex items-center gap-3 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-brand-lime/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
+            <div className="hero-enter inline-flex items-center gap-3 bg-card/80 backdrop-blur-xl border border-brand-lime/20 px-5 py-2.5 rounded-full mb-10 shadow-md">
               <span className="w-2 h-2 bg-brand-lime rounded-full animate-pulse" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">
                 Where Technology Meets Trust
@@ -204,24 +218,44 @@ export default function Hero() {
               solutions since 2017.
             </p>
 
-            <div className="hero-enter flex flex-wrap gap-6">
-              <Button asChild className="btn-lime h-auto group">
+            <div className="hero-enter flex flex-wrap gap-4 sm:gap-6">
+              <Button asChild className="btn-primary h-auto group px-7 py-3 text-sm sm:text-base font-semibold rounded-full">
                 <a href="#contact-section">
                   <span>Start Your Project</span>
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className="btn-outline h-auto group !text-foreground border-border/50 hover:bg-muted"
+                className="btn-outline h-auto group px-7 py-3 text-sm sm:text-base font-semibold rounded-full"
               >
                 <a href="#features">
-                  Our Impact
-                  <ChevronDown className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <span>Our Impact</span>
+                  <ChevronDown className="ml-2 w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
                 </a>
               </Button>
+            </div>
+
+            {/* SIRA Accreditation Trust Badge */}
+            <div className="hero-enter mt-10 pt-6 border-t border-border/15 flex items-center gap-4">
+              <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-md border border-border/40 shrink-0">
+                <img
+                  src="/logos/SIRA.png"
+                  alt="SIRA Security Industry Regulatory Agency"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <div className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
+                  <span>SIRA Approved Partner</span>
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-lime" />
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  Security Industry Regulatory Agency Certified
+                </span>
+              </div>
             </div>
           </div>
 
